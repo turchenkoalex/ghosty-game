@@ -1,7 +1,7 @@
 {
 	"name": "FarCity",
 	"plugin-id": "Sprite",
-	"sid": 178909984086888,
+	"sid": 664218983829792,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6069739,
+						"imageSpriteId": 5444573,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 703940606350234,
+				"sid": 677406010420426,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

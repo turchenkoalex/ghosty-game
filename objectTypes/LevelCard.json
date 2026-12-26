@@ -1,7 +1,7 @@
 {
 	"name": "LevelCard",
 	"plugin-id": "Sprite",
-	"sid": 957481343480810,
+	"sid": 976470276494656,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5643529,
+						"imageSpriteId": 1489401,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 356141,
+						"imageSpriteId": 4958233,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 800822133506883,
+				"sid": 754636525435823,
 				"name": "Forest",
 				"isLooping": false,
 				"isPingPong": false,
@@ -59,7 +59,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3477240,
+						"imageSpriteId": 6208985,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -73,13 +73,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2755238,
+						"imageSpriteId": 1343024,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 586125564149952,
+				"sid": 282997933277491,
 				"name": "City",
 				"isLooping": false,
 				"isPingPong": false,

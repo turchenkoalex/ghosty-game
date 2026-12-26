@@ -20,8 +20,14 @@ W=CHUNKS*FIELD_W*2; HOUSE_X=W-314; ARENA_X=HOUSE_X-1250; CALM_X=ARENA_X-900;   #
 H=480; VIEW=854
 rnd=random.Random(2026)         # расстановка
 ids=random.Random(1)
-sid=lambda:ids.randrange(10**14,10**15)
 load=lambda p:json.load(open(p))
+def sids(o): return {o['sid']}.union(*map(sids,o.values())) if isinstance(o,dict) and 'sid' in o else set().union(*map(sids,o.values() if isinstance(o,dict) else o)) if isinstance(o,(dict,list)) else set()
+# занятые номера: скрипты, листы событий и Ghost переживают пересборку, их sid повторять нельзя
+used=sids(load('project.c3proj')['rootFileFolders']['script'])|sids(load('eventSheets/Event sheet 1.json'))|sids(load('objectTypes/Ghost.json'))
+def sid():
+    while True:
+        n=ids.randrange(10**14,10**15)
+        if n not in used: used.add(n); return n
 def save(p,o): open(p,'w',newline='').write(json.dumps(o,indent='\t',ensure_ascii=False))
 
 def object_type(name,anims,origin=(.5,.5)):
@@ -175,6 +181,8 @@ save('objectTypes/Audio.json',{"name":"Audio","plugin-id":"Audio","sid":sid(),"s
 p['rootFileFolders']['sound']['items']=[{"name":f,"type":"audio/webm; codecs=opus","sid":sid(),"file-info":{"purpose":"none"}} for f in sorted(os.listdir('sounds')) if f.endswith('.webm')]
 p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"application/font-woff","sid":364018275930461,"file-info":{"purpose":"none"}}]
 scripts=p['rootFileFolders']['script']['items']
+for i,s in enumerate(scripts):
+    if any(s['sid']==o['sid'] for o in scripts[:i]): s['sid']=sid()
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
 p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+['Keyboard','Mouse','Audio']

@@ -1,7 +1,7 @@
 {
 	"name": "Trap",
 	"plugin-id": "Sprite",
-	"sid": 720798841266585,
+	"sid": 573856733940773,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2747042,
+						"imageSpriteId": 5440728,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 974339251900003,
+				"sid": 928814545841658,
 				"name": "Closed",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4655255,
+						"imageSpriteId": 5649469,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 743981576887005,
+				"sid": 140813209805179,
 				"name": "Open",
 				"isLooping": false,
 				"isPingPong": false,
