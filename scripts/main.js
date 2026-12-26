@@ -39,7 +39,7 @@ function tick(runtime) {
 	}
 
 	updateSpirits(ghost, dt);
-	updateProgress(ghost);
+	updateProgress(ghost, dt);
 	updateSparks(dt);
 	updateWeather(dt);
 	if (isEnding()) {
