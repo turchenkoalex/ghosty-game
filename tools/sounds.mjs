@@ -47,7 +47,11 @@ for(let i=0;i<4;i++){tone(b,t+i*beat,.16,u=>130*2**(-2*u),i%2?.2:.4,{a:.01,loop:
 [n+12,n+15+(n%2?0:1),n+19].forEach(k=>pad(b,t,4*beat,k,.03,true))}
 [[0,69],[.75,72],[1.5,71],[2,69],[4,76],[5,74],[6,72],[8,69],[8.75,72],[9.5,77],[10,76],[12,74],[13,71],[14,67]].forEach(([t,n])=>{for(const o of[0,16,32,48])tone(b,(t+o)*beat,beat*.8,f(n+(o>=32?12:0)),o>=32?.09:.14,{a:.02,p:1.5,h:[1,.5,.33,.2],loop:true})});return b},
 // Новые звуки добавлять в конец: шум общий, иначе прежние слегка изменятся
-caw(){const b=make(.75);[[0,1],[.36,.8]].forEach(([t,v])=>{tone(b,t,.3,u=>620+130*Math.sin(u*Math.PI)-170*u,.3*v,{a:.12,p:1,h:[1,.8,.9,.6,.4,.25],vib:.03});noise(b,t,.28,2600,.5*v,{a:.15,p:1.2})});return b}};
+caw(){const b=make(.75);[[0,1],[.36,.8]].forEach(([t,v])=>{tone(b,t,.3,u=>620+130*Math.sin(u*Math.PI)-170*u,.3*v,{a:.12,p:1,h:[1,.8,.9,.6,.4,.25],vib:.03});noise(b,t,.28,2600,.5*v,{a:.15,p:1.2})});return b},
+thunder(){const b=make(3);noise(b,0,.35,u=>2600-2000*u,1.3,{a:.02,p:1.5});noise(b,.05,2.9,u=>420-300*u,3,{a:.06,p:1.4});[.5,.95,1.5].forEach((t,i)=>noise(b,t,1,200,2.2-.5*i,{a:.25,p:1.6}));return b},
+// Дождь по кругу: конец переходит в начало плавным наложением
+rain(){const n=6*SR,x=SR,s=new Float32Array(n+x);let l=0,h=0;for(let i=0;i<s.length;i++){const w=rnd();l+=(w-l)*.35;h+=(l-h)*.04;s[i]=l-h}const b=make(6);for(let i=0;i<n;i++){const k=i<x?i/x:1;b[i]=i<x?s[i]*Math.sqrt(k)+s[n+i]*Math.sqrt(1-k):s[i]}
+for(let i=0;i<70;i++){const p=1400+900*Math.abs(rnd());tone(b,Math.abs(rnd())*6,.03,u=>p*(1+.4*u),.12,{a:.1,p:2,loop:true})}return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

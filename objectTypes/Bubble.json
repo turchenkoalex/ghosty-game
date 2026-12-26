@@ -1,7 +1,7 @@
 {
 	"name": "Bubble",
 	"plugin-id": "Sprite",
-	"sid": 291057896498987,
+	"sid": 761363181278454,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6185643,
+						"imageSpriteId": 1148720,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 195339857555253,
+				"sid": 229129655897701,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

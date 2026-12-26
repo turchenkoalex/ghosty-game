@@ -34,6 +34,8 @@ let parts = [];
 let orbs = [];
 
 const isFighting = () => state !== "wait" && state !== "dead";
+// Для погоды: calm, fight, won
+export const bossPhase = () => state === "dead" ? "won" : isFighting() && state !== "dying" ? "fight" : "calm";
 export const arenaX = () => center;
 export const arenaCenter = () => (isFighting() ? center : null);
 

@@ -2,12 +2,14 @@
 
 const VOLUME = {              // дБ
 	caw: -9, beam: -14, poof: -11, woo: -20, hurt: -8, heal: -9, poison: -9, talk: -16, pop: -12, start: -9, saved: -9,
-	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6
+	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6, thunder: -5
 };
+const AMBIENCE_VOLUME = { rain: -21 };
 const MUSIC_VOLUME = { forest: -17, boss: -15 };
 
 let runtime;
 let track = "";
+let background = "";
 let wasMute = false;
 
 export function setupAudio(rt) {
@@ -30,6 +32,17 @@ export function music(name) {
 		runtime.callFunction("playMusic", name, MUSIC_VOLUME[name]);
 	else
 		runtime.callFunction("stopMusic");
+}
+
+// Фоновый шум поверх музыки, пустое имя плавно выключает
+export function ambience(name) {
+	if (name === background)
+		return;
+	background = name;
+	if (name)
+		runtime.callFunction("playAmbience", name, AMBIENCE_VOLUME[name]);
+	else
+		runtime.callFunction("stopAmbience");
 }
 
 export function updateAudio() {

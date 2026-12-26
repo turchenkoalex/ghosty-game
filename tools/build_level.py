@@ -64,6 +64,8 @@ object_type('Spirit',{**{k:(v,8) for k,v in spirits.items()},'Crow':([crow(i) fo
 people={k+s:[resident(k,i,s!='') for i in range(8)] for k in AN for s in('','Evil')}
 kin={k:[family(k.lower(),i) for i in range(8)] for k in('Grandpa','Mom','Kid')}
 offers={'Good':([offer(False)],0),'Poison':([offer(True)],0)}
+SC=[storm_cloud(i) for i in range(2)]; RN=rain(); BO=bolt(4); RY=sun_rays(); RB=rainbow(); SH=C(8,8); SH.rect(0,0,8,8,'262b45'); FL=C(8,8); FL.rect(0,0,8,8,'e8ecff')
+for n,f in(('StormCloud',SC),('Rain',[RN]),('Bolt',[BO]),('SunRays',[RY]),('Rainbow',[RB]),('StormShade',[SH]),('Flash',[FL])): object_type(n,{'Default':(f,0)})
 HS=house(); BB=bubble(); TAIL=bubble_tail(); HT=heart(); DM=C(8,8); DM.rect(0,0,8,8,'2f2338')
 object_type('Resident',{k:(v,7) for k,v in people.items()},(.5,.5))
 object_type('Family',{k:(v,8) for k,v in kin.items()})
@@ -143,7 +145,11 @@ title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
 hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
-layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Boss',1,[inst('Boss',ARENA_X+240,200,BOSS[0],anim='Idle',locked=False)]),main,layer('Talk',1,talk),layer('HUD',0,hud)]
+def cover(name,c): i=inst(name,VIEW/2,H/2,c); i['world'].update(width=VIEW,height=H); return i
+sky_layer=tiles('Sky',S,0); sky_layer['instances']+=[inst('SunRays',192,252,RY),inst('Rainbow',520,300,RB)]
+weather=[cover('StormShade',SH),inst('Bolt',427,190,BO),cover('Flash',FL)]+[inst('StormCloud',x,46-8*(n%2),SC[n%2],frame=n%2) for n,x in enumerate((60,300,540,790))]
+drops=[inst('Rain',214+428*i,240+480*j,RN) for j in(-1,0) for i in range(3)]
+layout['layers']=[sky_layer,layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Weather',0,weather),layer('Boss',1,[inst('Boss',ARENA_X+240,200,BOSS[0],anim='Idle',locked=False)]),main,layer('Rain',0,drops),layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
 
@@ -159,7 +165,7 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse','Audio']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain','Keyboard','Mouse','Audio']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

@@ -240,3 +240,43 @@ def spirit(kind,i):
         else:
             c.rect(X+f-4,Y+5,8,1,q['o']); c.rect(X+f-1,Y+5,1,4,'f4e6d4'); c.rect(X+f+1,Y+5,1,4,'f4e6d4'); c.ell(X-6,Y-13,.9,5,'c08a88'); c.ell(X+6,Y-11,.9,3.5,'c08a88')
     n=C(40,44); n.blit(c,0,bob); return n
+
+# ---- погода
+def storm_cloud(seed):
+    r=random.Random(seed); c=C(180,56)
+    bl=[(18+i*18+r.uniform(-4,4),22+r.uniform(-5,8),r.uniform(17,24),r.uniform(13,19)) for i in range(9)]
+    c.rect(6,0,168,22,'3d3f56')
+    for col,dy,k in(('343449',0,1),('3d3f56',-4,.93),('4b4e68',-9,.75)):
+        for a,b,rx,ry in bl: c.ell(a,b+dy,rx*k,ry*k,col)
+    return c
+def rain(w=214,h=240):
+    """Бесшовная плитка: капли заворачиваются через края"""
+    r=random.Random(3); c=C(w,h)
+    for i in range(95):
+        x,y,n=r.randrange(w),r.randrange(h),r.choice((5,7,10)); col=r.choice(('a9bdd6','c6d6e8','8ea3c0'))
+        for k in range(n): c.put((x-round(k*170/760))%w,(y+k)%h,col)
+    return c
+def bolt(seed):
+    r=random.Random(seed); c=C(70,150)
+    def branch(x,y,end,w,drift):
+        while y<end:
+            nx=max(4,min(65,x+r.uniform(-9,9)+drift)); ny=min(end,y+r.uniform(7,14)); n=int((ny-y)*3)
+            for k in range(n+1):
+                X=x+(nx-x)*k/n; Y=y+(ny-y)*k/n; c.rect(round(X)-w//2,round(Y),w,1,'fffbe6' if w>1 else 'd8dcff')
+            x,y=nx,ny
+            if w>1 and r.random()<.35: branch(x,y,min(end,y+r.uniform(22,45)),1,r.choice((-5,5)))
+    branch(35,0,148,3,0); c.outline('b3b8f0'); return c
+def sun_rays():
+    c=C(220,220)
+    for y in range(220):
+        for x in range(220):
+            dx,dy=x-109.5,y-109.5; d=math.hypot(dx,dy); a=(math.atan2(dy,dx)/(2*math.pi)*12)%1
+            if 30<d<108 and abs(a-.5)<.17 and (d-30)/78*16<B[y%4][x%4]+1: c.put(x,y,'fff3cf')
+    return c
+def rainbow():
+    c=C(330,170)
+    for y in range(170):
+        for x in range(330):
+            d=math.hypot(x-164.5,(y-166)); k=int((162-d)/5)
+            if 0<=k<7 and d<=162: c.put(x,y,('e88f86','f0b183','f5dd92','a9d79a','8fcfd0','93abdc','b59ad6')[k])
+    return c

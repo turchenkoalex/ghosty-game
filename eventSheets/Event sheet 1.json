@@ -299,6 +299,81 @@
 				}
 			],
 			"sid": 232075920075151
+		},
+		{
+			"functionName": "playAmbience",
+			"functionDescription": "Включить фоновый шум по кругу",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "name",
+					"type": "string",
+					"initialValue": "\"\"",
+					"comment": "",
+					"sid": 248345660827496
+				},
+				{
+					"name": "volume",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 794212866119281
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 526659432387598,
+					"parameters": {
+						"tag": "\"ambience\""
+					}
+				},
+				{
+					"id": "play-by-name",
+					"objectClass": "Audio",
+					"sid": 409750125055885,
+					"parameters": {
+						"folder": "sounds",
+						"audio-file-name": "name",
+						"loop": "looping",
+						"volume": "volume",
+						"stereo-pan": "0",
+						"tag-optional": "\"ambience\""
+					}
+				}
+			],
+			"sid": 680448444368466
+		},
+		{
+			"functionName": "stopAmbience",
+			"functionDescription": "Плавно выключить фоновый шум",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 126953039995777,
+					"parameters": {
+						"tag": "\"ambience\"",
+						"db": "-60",
+						"duration": "0.6",
+						"ending": "stop"
+					}
+				}
+			],
+			"sid": 628241522435339
 		}
 	],
 	"sid": 585082337221493

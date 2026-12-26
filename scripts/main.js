@@ -8,6 +8,7 @@ import { setupSparks, updateSparks } from "./sparks.js";
 import { setupBoss, updateBoss } from "./boss.js";
 import { setupCheckpoint, updateCheckpoint } from "./checkpoint.js";
 import { setupCrows, updateCrows } from "./crows.js";
+import { setupWeather, updateWeather } from "./weather.js";
 import { setupCamera, updateCamera } from "./camera.js";
 import { setupTitle, updateTitle, isTitle } from "./title.js";
 import { setupProgress, updateProgress } from "./progress.js";
@@ -17,7 +18,7 @@ runOnStartup(runtime => {
 	runtime.addEventListener("beforeprojectstart", () => {
 		// Срабатывает и при первом запуске, и при перезапуске уровня
 		runtime.getLayout("Layout 1").addEventListener("beforelayoutstart", () => {
-			for (const setup of [setupAudio, setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCrows, setupCamera, setupTitle, setupEnding])
+			for (const setup of [setupAudio, setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCrows, setupWeather, setupCamera, setupTitle, setupEnding])
 				setup(runtime);
 		});
 		runtime.addEventListener("tick", () => tick(runtime));
@@ -40,6 +41,7 @@ function tick(runtime) {
 	updateSpirits(ghost, dt);
 	updateProgress(ghost);
 	updateSparks(dt);
+	updateWeather(dt);
 	if (isEnding()) {
 		updateEnding(runtime, ghost, dt);
 		return;

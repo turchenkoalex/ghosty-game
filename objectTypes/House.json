@@ -1,7 +1,7 @@
 {
 	"name": "House",
 	"plugin-id": "Sprite",
-	"sid": 325637730259152,
+	"sid": 859368542563013,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5325790,
+						"imageSpriteId": 2944540,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 142135814769864,
+				"sid": 339849997251387,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

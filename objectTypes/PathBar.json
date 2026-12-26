@@ -1,7 +1,7 @@
 {
 	"name": "PathBar",
 	"plugin-id": "Sprite",
-	"sid": 716576623826565,
+	"sid": 752973049252031,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 908704,
+						"imageSpriteId": 6098766,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 526979181695958,
+				"sid": 650335150280276,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
