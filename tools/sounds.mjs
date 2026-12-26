@@ -17,7 +17,7 @@ const pad=(b,t,d,n,v,loop)=>{for(const k of[.997,1.003])tone(b,t,d,f(n)*k,v,{a:.
 
 const S={
 beam(){const b=make(.5);tone(b,0,.48,u=>1500*2**(-1.6*u)+60*Math.sin(u*90),.3,{p:1.3,h:[1,.4,.25]});tone(b,0,.4,u=>750*2**(-1.2*u),.25,{h:[1,.5]});noise(b,0,.3,5000,.35);return b},
-poof(){const b=make(.7);noise(b,0,.45,u=>900+3500*u,.9,{p:1.6});[76,81,88].forEach((n,i)=>tone(b,.08+i*.07,.4,f(n),.16,{a:.01,p:3}));return b},
+poof(){const b=make(.7);noise(b,0,.45,u=>1100-700*u,1.1,{a:.15,p:1.6});tone(b,0,.5,u=>300+260*u,.16,{a:.2,p:1.5});[72,79].forEach((n,i)=>tone(b,.1+i*.1,.48,f(n),.1,{a:.12,p:2}));return b},
 woo(){const b=make(.7);tone(b,0,.68,u=>330+170*Math.sin(u*Math.PI),.3,{a:.25,p:1.2,h:[1,.2],vib:.02});return b},
 hurt(){const b=make(.4);tone(b,0,.38,u=>420*2**(-1.8*u),.5,{a:.01,h:[1,.5,.3]});noise(b,0,.12,1800,.8);return b},
 heal(){const b=make(.8);[72,76,79,84].forEach((n,i)=>pluck(b,i*.08,n,.3));return b},
