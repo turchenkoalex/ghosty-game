@@ -34,14 +34,6 @@
 					"parameters": {
 						"control": "left"
 					}
-				},
-				{
-					"id": "set-mirrored",
-					"objectClass": "Ghost",
-					"sid": 575349100357589,
-					"parameters": {
-						"state": "mirrored"
-					}
 				}
 			],
 			"sid": 676078795021098,
@@ -75,14 +67,6 @@
 					"behaviorType": "8Direction",
 					"parameters": {
 						"control": "right"
-					}
-				},
-				{
-					"id": "set-mirrored",
-					"objectClass": "Ghost",
-					"sid": 707032320255117,
-					"parameters": {
-						"state": "not-mirrored"
 					}
 				}
 			],
