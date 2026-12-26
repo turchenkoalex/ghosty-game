@@ -17,7 +17,12 @@
 	"uniqueId": "zyi5wx0k2lo",
 	"objectTypes": {
 		"items": [
-			"Ghost"
+			"Ghost",
+			"Sky",
+			"Cloud",
+			"Hills",
+			"Trees",
+			"Field"
 		],
 		"subfolders": []
 	},
