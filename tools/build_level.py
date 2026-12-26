@@ -78,17 +78,17 @@ for n,c in(('PathBar',PB),('PathGhost',PG),('PathHome',PH),('Bubble',BB),('Bubbl
 
 # ---- где дух почти скрыт кроной (рога и уши могут торчать, в укрытии дух прозрачен): {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
+bits=lambda xs:sum(1<<x for x in xs)                 # строка пикселей одним числом: пересечение считается сразу для всей строки
 for t,c in enumerate(trees):
+    crown=[bits(x for x in range(c.w) if c.p[y][x] is not None) for y in range(c.h)]
     for k,v in spirits.items():
-        m={(x,y) for f in v for y in range(44) for x in range(40) if f.p[y][x]}; m|={(39-x,y) for x,y in m}
+        rows=[{x for f in v for x in range(40) if f.p[y][x]} for y in range(44)]
+        rows=[(y,bits(r|{39-x for x in r})<<60) for y,r in enumerate(rows) if r]; total=sum(bin(r).count('1') for _,r in rows)
         best=(0,0,0)
         for dx in range(-14,15,2):
             for cy in range(20,c.h-20,2):
-                n=0
-                for x,y in m:
-                    X=x-20+dx+c.w//2; Y=y-22+cy
-                    n+=0<=X<c.w and 0<=Y<c.h and c.p[Y][X] is not None
-                if n/len(m)>best[0]: best=(n/len(m),dx,cy-c.h)
+                n=sum(bin(r>>(80-dx-c.w//2)&crown[y-22+cy]).count('1') for y,r in rows if 0<=y-22+cy<c.h)
+                if n/total>best[0]: best=(n/total,dx,cy-c.h)
         if best[0]>=.85: hide[t,k]=best[1:]
 missing=set(spirits)-{k for _,k in hide}; assert not missing,f'негде спрятать: {missing}'
 

@@ -9,7 +9,7 @@ import { clearCheckpoint } from "./checkpoint.js";
 import { stopTalking } from "./residents.js";
 
 const TRIGGER = 440;                  // px до дома, где начинается сцена
-export const MEETING = { x: -262, y: 380 };  // место встречи: x от дома, y на сцене
+const MEETING = { x: -262, y: 380 };  // место встречи: x от дома, y на сцене
 const LINE_TIME = 2.8;
 const SCRIPT = [
 	["Grandpa", "Внучок! Наконец-то ты дома!"],
@@ -17,6 +17,8 @@ const SCRIPT = [
 	["Mom", "Мы так тебя ждали, родной!"],
 	["Ghost", "Я дома!"]
 ];
+
+export const finishX = runtime => runtime.objects.House.getFirstInstance().x + MEETING.x;
 
 let house, cast, time, hearts, nextHeart;
 let active = false;

@@ -1,6 +1,6 @@
 // Призрак: направление взгляда, жизни, лечение и отрава, отбрасывание, неуязвимость, гибель
 
-import { sound, music } from "./audio.js";
+import { sound } from "./audio.js";
 
 const INVULNERABLE_TIME = 2;
 const KNOCKBACK_SPEED = 620;
@@ -50,8 +50,7 @@ export function updateGhost(runtime, ghost, dt) {
 		ghost.opacity = Math.max(0, 1 - death / DEATH_TIME);
 		if (death >= DEATH_TIME) {
 			death = -Infinity;   // перезапуск запрашивается один раз
-			music("forest");
-			runtime.goToLayout("Layout 1");
+			runtime.goToLayout(runtime.layout.name);
 		}
 		return;
 	}

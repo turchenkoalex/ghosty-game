@@ -1,6 +1,7 @@
 """Пиксельная графика фона, деревьев, духов и эффектов. Рисуется кодом, без зависимостей."""
-import zlib,struct,math,random
+import zlib,struct,math,random,functools
 R=random.Random(7)
+@functools.lru_cache(None)
 def hx(s): return tuple(int(s[i:i+2],16) for i in(0,2,4))
 B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]
 class C:
@@ -21,7 +22,7 @@ class C:
             for x in range(o.w):
                 if o.p[y][x]: s.put(x+ox,y+oy,o.p[y][x])
     def outline(s,c):
-        e=[(x,y) for y in range(s.h) for x in range(s.w) if s.p[y][x] is None and any(0<=x+a<s.w and 0<=y+b<s.h and s.p[y+b][x+a] for a,b in((1,0),(-1,0),(0,1),(0,-1)))]
+        e={(x+a,y+b) for y,r in enumerate(s.p) for x,v in enumerate(r) if v for a,b in((1,0),(-1,0),(0,1),(0,-1)) if 0<=x+a<s.w and 0<=y+b<s.h and s.p[y+b][x+a] is None}
         for x,y in e: s.put(x,y,c)
     def save(s,fn):
         raw=b''.join(b'\0'+b''.join(bytes(c)+b'\xff' if c else b'\0\0\0\0' for c in r) for r in s.p)

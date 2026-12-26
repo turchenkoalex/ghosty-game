@@ -1,7 +1,5 @@
 // Камера: следует за призраком, на время боя с боссом встаёт над ареной
 
-import { arenaCenter } from "./boss.js";
-
 const BLEND = 3;       // скорость перехода между режимами
 
 let locked = false;
@@ -14,8 +12,8 @@ export function setupCamera(runtime) {
 	x = runtime.objects.Ghost.getFirstInstance().x;
 }
 
-export function updateCamera(runtime, ghost, dt) {
-	const center = arenaCenter();
+// center: центр арены во время боя, иначе null
+export function updateCamera(runtime, ghost, dt, center) {
 	const target = center ?? ghost.x;
 	if (locked !== (center !== null)) {
 		locked = center !== null;

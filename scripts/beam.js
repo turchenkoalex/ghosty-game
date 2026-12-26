@@ -1,8 +1,6 @@
 // Зелёный луч из грибка. Мышь: стреляет в курсор. Пробел: туда, куда смотрит призрак.
 
 import { face, isAlive } from "./ghost.js";
-import { evaporateAlong } from "./spirits.js";
-import { hitBoss } from "./boss.js";
 import { sound, vary } from "./audio.js";
 import { burst } from "./sparks.js";
 
@@ -12,13 +10,15 @@ const HIT_RADIUS = 42;
 const MUZZLE = { x: 22, y: 6 };   // грибок относительно центра призрака
 const LAYER = "Layer 0";
 
-let beam, glow, length;
+let beam, glow, length, targets;
 let firing = 0;
 let cooldown = 0;
 let byMouse = false;
 let shot = 0;              // номер выстрела: босс получает один удар за выстрел
 
-export function setupBeam(runtime) {
+// targets: evaporateAlong(a, b, radius) испаряет духов, hitBoss(runtime, a, b, shot) ранит босса уровня
+export function setupBeam(runtime, level) {
+	targets = level;
 	beam = runtime.objects.Beam.getFirstInstance();
 	glow = runtime.objects.BeamGlow.getFirstInstance();
 	length = beam.width;
@@ -75,7 +75,7 @@ export function updateBeam(runtime, ghost, dt) {
 	glow.opacity = beam.opacity;
 
 	const end = { x: x + Math.cos(angle) * reach, y: y + Math.sin(angle) * reach };
-	for (const hit of evaporateAlong({ x, y }, end, HIT_RADIUS))
+	for (const hit of targets.evaporateAlong({ x, y }, end, HIT_RADIUS))
 		burst(runtime, hit.x, hit.y);
-	hitBoss(runtime, { x, y }, end, shot);
+	targets.hitBoss(runtime, { x, y }, end, shot);
 }

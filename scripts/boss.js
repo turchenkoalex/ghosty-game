@@ -5,6 +5,7 @@ import { face, hurtGhost, isAlive } from "./ghost.js";
 import { sound, music, vary } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { burst } from "./sparks.js";
+import { distanceToSegment } from "./geometry.js";
 
 // Места духов на олене: смещение от центра босса, когда он смотрит вправо
 const SEATS = {
@@ -232,12 +233,6 @@ function clearOrbs(isDone) {
 		o.inst.destroy();
 		return false;
 	});
-}
-
-function distanceToSegment(p, a, b) {
-	const lx = b.x - a.x, ly = b.y - a.y;
-	const t = Math.max(0, Math.min(1, ((p.x - a.x) * lx + (p.y - a.y) * ly) / (lx * lx + ly * ly || 1)));
-	return Math.hypot(p.x - a.x - lx * t, p.y - a.y - ly * t);
 }
 
 // Луч сбивает снаряды и один раз за выстрел ранит босса
