@@ -1,7 +1,7 @@
 {
 	"name": "Flash",
 	"plugin-id": "Sprite",
-	"sid": 610027438085718,
+	"sid": 736064969147375,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 372286,
+						"imageSpriteId": 2598796,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 179322347023105,
+				"sid": 278128373444585,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "Bolt",
 	"plugin-id": "Sprite",
-	"sid": 775376985086915,
+	"sid": 134564387144791,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6697173,
+						"imageSpriteId": 3881962,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 472827266592590,
+				"sid": 689854587182016,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

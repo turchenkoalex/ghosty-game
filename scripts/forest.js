@@ -3,6 +3,8 @@
 import { isTitle, setupTitle, updateTitle } from "./title.js";
 import { updateGhost, hurtGhost } from "./ghost.js";
 import { setupSpirits, updateSpirits, findAttacker, evaporateAlong, retreatAll } from "./spirits.js";
+import { setupCoins, updateCoins } from "./coins.js";
+import { setupPickups, updatePickups } from "./pickups.js";
 import { updateBeam, delayBeam } from "./beam.js";
 import { setupResidents, updateResidents } from "./residents.js";
 import { setupBoss, updateBoss, hitBoss, arenaX, arenaCenter } from "./boss.js";
@@ -17,29 +19,29 @@ import { setupEnding, checkEnding, updateEnding, isEnding, finishX } from "./end
 
 export const forest = {
 	evaporateAlong, hitBoss, arenaX, retreatAll, finishX,
-	before: [setupSpirits, setupResidents, setupBoss],
+	before: [setupSpirits, setupResidents, setupCoins, setupPickups, setupBoss],
 	after: [setupCrows, setupWeather, setupTitle, setupEnding],
 
 	start() {
-		if (!isTitle())
-			music("forest");
+		if (isTitle())
+			return;
+		delayBeam();
+		music("forest");
 	},
 
 	tick(runtime, ghost, dt) {
 		if (isTitle()) {
+			// Лес тоже запускается заново: призрак получает всё купленное в магазине
 			const layout = updateTitle(runtime, ghost, dt);
-			if (layout === runtime.layout.name) {
-				delayBeam();
-				music("forest");
-			} else if (layout) {
+			if (layout)
 				runtime.goToLayout(layout);
-			}
 			return;
 		}
 
 		updateSpirits(ghost, dt);
 		updateProgress(ghost, dt, isEnding());
 		updateSparks(dt);
+		updateCoins(dt);
 		updateWeather(dt);
 		if (isEnding()) {
 			updateEnding(runtime, ghost, dt);
@@ -49,6 +51,7 @@ export const forest = {
 		updateGhost(runtime, ghost, dt);
 		updateBeam(runtime, ghost, dt);
 		updateBoss(runtime, ghost, dt);
+		updatePickups(runtime, ghost, dt);
 		updateCheckpoint(ghost, dt);
 		updateCrows(runtime, ghost, dt);
 		updateResidents(runtime, ghost, dt);

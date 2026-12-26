@@ -57,7 +57,21 @@ export function say(runtime, inst, text, ghost, hint = "") {
 	const y = isBelow
 		? Math.min(runtime.layout.height - SCREEN_GAP - bubble.height / 2, inst.y + reach)
 		: Math.max(60 + bubble.height / 2, inst.y - reach);
-	const down = isBelow ? -1 : 1;
+	place(inst, text, x, y, isBelow ? -1 : 1, hint);
+}
+
+// Облачко на заданном месте, над говорящим
+export function sayAt(inst, text, x, y) {
+	if (speaker !== inst)
+		current = "";
+	speaker = inst;
+	place(inst, text, x, y, 1, "");
+}
+
+// down: 1 хвостик вниз, -1 вверх
+function place(inst, text, x, y, down, hint) {
+	const half = bubble.width / 2;
+	const tailHeight = Math.abs(tail.height);
 	bubble.setPosition(x, y);
 	tail.setPosition(Math.max(x - half + 24, Math.min(x + half - 24, inst.x)), y + down * (bubble.height / 2 + tailHeight / 2 - 2));
 	tail.height = tailHeight * down;

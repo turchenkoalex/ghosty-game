@@ -1,7 +1,7 @@
 {
 	"name": "SunRays",
 	"plugin-id": "Sprite",
-	"sid": 299521139666463,
+	"sid": 461691236445251,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 334671,
+						"imageSpriteId": 3412644,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 358513242178564,
+				"sid": 748345391884887,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

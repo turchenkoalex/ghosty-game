@@ -9,7 +9,7 @@ import { clearCheckpoint } from "./checkpoint.js";
 import { resetTitle } from "./title.js";
 import { arenaX, isDefeated, getHunter } from "./huntboss.js";
 import { getPrisoners, stopTalking } from "./prisoners.js";
-import { forgetLabCoins } from "./labcoins.js";
+import { forgetPickups } from "./pickups.js";
 import { clamp } from "./geometry.js";
 
 const NEXT_LAYOUT = "Layout 1";    // там стартовый экран с выбором уровня
@@ -195,7 +195,7 @@ export function updateEscape(runtime, ghost, dt) {
 	if (end > 1.3 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
 		clearCheckpoint();
-		forgetLabCoins();
+		forgetPickups(runtime);
 		resetTitle();
 		runtime.goToLayout(NEXT_LAYOUT);
 	}

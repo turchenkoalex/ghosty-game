@@ -1,7 +1,7 @@
 {
 	"name": "Trees",
 	"plugin-id": "Sprite",
-	"sid": 963742672030085,
+	"sid": 543152913880589,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3369953,
+						"imageSpriteId": 6000396,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 783915271066246,
+				"sid": 767865760152613,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

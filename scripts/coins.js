@@ -1,39 +1,54 @@
-// Монетки: копятся между уровнями, гибелями и запусками игры. Тратить их пока не на что (задумка: мерч для призрака)
+// Монетки: копятся между уровнями, гибелями и запусками игры. Тратятся в магазине (shop.js)
 
 import { sound } from "./audio.js";
+import { has } from "./goods.js";
 
 const KEY = "coins";
 const BUMP_TIME = 0.3;
+const LIFE_STEP = 42;         // четвёртая жизнь сдвигает монетки вправо
 
 let runtime, icon, label, iconSize;
 let total = 0;
-let isLoaded = false;
 let bump = 0;
 
-export function setupCoins(rt) {
+export const getCoins = () => total;
+
+export async function loadCoins(rt) {
+	runtime = rt;
+	total += Number(await runtime.storage.getItem(KEY).catch(() => 0)) || 0;
+}
+
+export function setupCoins(rt, level) {
 	runtime = rt;
 	icon = runtime.objects.CoinIcon.getFirstInstance();
 	label = runtime.objects.CoinText.getFirstInstance();
 	iconSize = icon.width;
 	bump = 0;
+	if (!level.isScreen && has("life"))
+		for (const inst of [icon, label, runtime.objects.CoinPlate.getFirstInstance()]) inst.x += LIFE_STEP;
 	show();
-	if (!isLoaded) {
-		isLoaded = true;
-		runtime.storage.getItem(KEY).then(saved => {
-			// Прибавляет, а не заменяет: монетку могли взять раньше, чем прочиталась копилка
-			total += Number(saved) || 0;
-			show();
-		}).catch(() => {});
-	}
 }
 
 const show = () => { label.text = String(total); };
 
 export function addCoins(count) {
-	total += count;
+	change(count);
 	bump = BUMP_TIME;
-	show();
 	sound("coin");
+}
+
+// Возвращает false, если монеток не хватает
+export function spendCoins(count) {
+	if (total < count)
+		return false;
+	change(-count);
+	bump = BUMP_TIME;
+	return true;
+}
+
+function change(delta) {
+	total += delta;
+	show();
 	runtime.storage.setItem(KEY, total).catch(() => {});
 }
 

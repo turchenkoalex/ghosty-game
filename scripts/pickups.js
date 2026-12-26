@@ -1,4 +1,4 @@
-// Монетки, разбросанные по лаборатории: собираются касанием. После гибели взятые не возвращаются
+// Монетки, разбросанные по лесу и лаборатории: собираются касанием. После гибели взятые не возвращаются
 
 import { isAlive } from "./ghost.js";
 import { addCoins } from "./coins.js";
@@ -10,22 +10,24 @@ const FLY_TIME = 0.25;
 let coins = [];
 let picked = new Set();
 
-export function setupLabCoins(runtime) {
+const prefix = runtime => `${runtime.layout.name}:`;
+
+export function setupPickups(runtime) {
 	coins = [];
-	for (const inst of runtime.objects.LabCoin.getAllInstances()) {
-		const id = `${inst.x},${inst.y}`;
+	for (const inst of runtime.objects.LooseCoin.getAllInstances()) {
+		const id = `${prefix(runtime)}${inst.x},${inst.y}`;
 		inst.isVisible = !picked.has(id);
 		if (inst.isVisible)
 			coins.push({ inst, id, y: inst.y, fly: 0 });
 	}
 }
 
-// Новое прохождение: монетки снова на местах
-export function forgetLabCoins() {
-	picked = new Set();
+// Новое прохождение: монетки этого уровня снова на местах
+export function forgetPickups(runtime) {
+	picked = new Set([...picked].filter(id => !id.startsWith(prefix(runtime))));
 }
 
-export function updateLabCoins(runtime, ghost, dt) {
+export function updatePickups(runtime, ghost, dt) {
 	coins = coins.filter(c => {
 		const { inst } = c;
 		if (c.fly === 0) {

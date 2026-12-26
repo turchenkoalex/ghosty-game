@@ -6,7 +6,7 @@ import { setupNets, updateNets } from "./nets.js";
 import { updateBeam, delayBeam } from "./beam.js";
 import { setupPrisoners, updatePrisoners } from "./prisoners.js";
 import { setupCoins, updateCoins } from "./coins.js";
-import { setupLabCoins, updateLabCoins } from "./labcoins.js";
+import { setupPickups, updatePickups } from "./pickups.js";
 import { setupHuntBoss, updateHuntBoss, hitHunter, arenaX, arenaCenter } from "./huntboss.js";
 import { setupEscape, updateRemote, updateEscape, isEscaping } from "./escape.js";
 import { updateCheckpoint } from "./checkpoint.js";
@@ -24,7 +24,7 @@ export const lab = {
 	evaporateAlong: breakAlong,
 	hitBoss: hitHunter,
 	finishX: arenaX,
-	before: [setupNets, setupRobots, setupPrisoners, setupCoins, setupLabCoins, setupHuntBoss],
+	before: [setupNets, setupRobots, setupPrisoners, setupCoins, setupPickups, setupHuntBoss],
 	after: [setupEscape],
 
 	start() {
@@ -52,7 +52,7 @@ export const lab = {
 		updateBeam(runtime, ghost, dt);
 		updateHuntBoss(runtime, ghost, dt);
 		updateNets(runtime, ghost, dt);
-		updateLabCoins(runtime, ghost, dt);
+		updatePickups(runtime, ghost, dt);
 		updateCheckpoint(ghost, dt);
 		// На арене говорят охотник и пульт, пленники молчат
 		updatePrisoners(runtime, ghost, dt, arenaCenter() !== null);

@@ -1,0 +1,10 @@
+{
+	"name": "ShopText",
+	"plugin-id": "Text",
+	"sid": 747535748030221,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

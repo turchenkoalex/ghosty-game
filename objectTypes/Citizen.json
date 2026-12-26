@@ -1,7 +1,7 @@
 {
 	"name": "Citizen",
 	"plugin-id": "Sprite",
-	"sid": 579005827890592,
+	"sid": 722438405214168,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5996488,
+						"imageSpriteId": 1313791,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4913248,
+						"imageSpriteId": 3582903,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6363346,
+						"imageSpriteId": 1343697,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2940792,
+						"imageSpriteId": 252367,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3133134,
+						"imageSpriteId": 1543461,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,7 +90,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6784969,
+						"imageSpriteId": 6928768,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -104,7 +104,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5498076,
+						"imageSpriteId": 2282993,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -118,13 +118,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3204915,
+						"imageSpriteId": 3185044,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 446085898789172,
+				"sid": 243124879788478,
 				"name": "Postman",
 				"isLooping": true,
 				"isPingPong": false,
@@ -143,7 +143,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3997108,
+						"imageSpriteId": 5045731,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -157,7 +157,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5118580,
+						"imageSpriteId": 6694763,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -171,7 +171,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2955915,
+						"imageSpriteId": 2508746,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -185,7 +185,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4563816,
+						"imageSpriteId": 3563750,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -199,7 +199,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4357571,
+						"imageSpriteId": 2263594,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -213,7 +213,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1507587,
+						"imageSpriteId": 4409968,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -227,7 +227,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 343876,
+						"imageSpriteId": 2509853,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -241,13 +241,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1344491,
+						"imageSpriteId": 6303541,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 873765202459049,
+				"sid": 878357255341472,
 				"name": "Baker",
 				"isLooping": true,
 				"isPingPong": false,
@@ -266,7 +266,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1954990,
+						"imageSpriteId": 2395753,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -280,7 +280,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4820903,
+						"imageSpriteId": 3736484,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -294,7 +294,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1219103,
+						"imageSpriteId": 2917762,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -308,7 +308,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1045911,
+						"imageSpriteId": 6617929,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -322,7 +322,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1648539,
+						"imageSpriteId": 4175136,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -336,7 +336,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6528398,
+						"imageSpriteId": 1907445,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -350,7 +350,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3548630,
+						"imageSpriteId": 6101755,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -364,13 +364,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6206572,
+						"imageSpriteId": 4221965,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 156412762075323,
+				"sid": 906347476252690,
 				"name": "Student",
 				"isLooping": true,
 				"isPingPong": false,
@@ -389,7 +389,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6909268,
+						"imageSpriteId": 3666186,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -403,7 +403,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 932337,
+						"imageSpriteId": 866527,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -417,7 +417,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4677729,
+						"imageSpriteId": 640571,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -431,7 +431,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5815300,
+						"imageSpriteId": 1186074,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -445,7 +445,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2329098,
+						"imageSpriteId": 1829224,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -459,7 +459,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6094984,
+						"imageSpriteId": 1354963,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -473,7 +473,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 997057,
+						"imageSpriteId": 2022906,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -487,13 +487,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1814167,
+						"imageSpriteId": 6225071,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 175180231531689,
+				"sid": 216264876956193,
 				"name": "Granny",
 				"isLooping": true,
 				"isPingPong": false,
@@ -512,7 +512,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5402783,
+						"imageSpriteId": 2224194,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -526,7 +526,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4891709,
+						"imageSpriteId": 1406213,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -540,7 +540,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4515573,
+						"imageSpriteId": 4124745,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -554,7 +554,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5477367,
+						"imageSpriteId": 6598686,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -568,7 +568,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 758478,
+						"imageSpriteId": 930072,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -582,7 +582,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 710786,
+						"imageSpriteId": 3448144,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -596,7 +596,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6762335,
+						"imageSpriteId": 5549745,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -610,13 +610,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1923521,
+						"imageSpriteId": 6169204,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 675869959654380,
+				"sid": 200386283477172,
 				"name": "Lady",
 				"isLooping": true,
 				"isPingPong": false,
@@ -635,7 +635,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3724632,
+						"imageSpriteId": 3687690,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -649,7 +649,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 283285,
+						"imageSpriteId": 5232921,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -663,7 +663,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5052291,
+						"imageSpriteId": 526748,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -677,7 +677,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3187886,
+						"imageSpriteId": 4710345,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -691,7 +691,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4182508,
+						"imageSpriteId": 1931041,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -705,7 +705,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6058247,
+						"imageSpriteId": 4583595,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -719,7 +719,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6873399,
+						"imageSpriteId": 3638979,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -733,13 +733,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2480287,
+						"imageSpriteId": 3008351,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 773374423250616,
+				"sid": 216161367828152,
 				"name": "Boy",
 				"isLooping": true,
 				"isPingPong": false,

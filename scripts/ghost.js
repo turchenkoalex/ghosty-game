@@ -1,7 +1,9 @@
 // Призрак: направление взгляда, жизни, лечение и отрава, отбрасывание, неуязвимость, гибель
 
 import { sound } from "./audio.js";
+import { has } from "./goods.js";
 
+const BASE_LIVES = 3;         // четвёртый грибок покупается в магазине
 const INVULNERABLE_TIME = 2;
 const KNOCKBACK_SPEED = 620;
 const KNOCKBACK_FADE = 6;     // чем больше, тем короче отлёт
@@ -15,12 +17,17 @@ let poisoned = 0;
 let invulnerable = 0;
 let knock = { x: 0, y: 0 };
 let death = 0;
+let bubble = false;           // пузырь из магазина, гасит один удар
 
+export const hasBubble = () => bubble;
 export const isAlive = () => death === 0;
 export const isHealthy = () => lives === slots.length;
 
 export function setupGhost(runtime) {
 	slots = runtime.objects.Life.getAllInstances().sort((a, b) => a.x - b.x);
+	if (!has("life"))
+		for (const extra of slots.splice(BASE_LIVES)) extra.destroy();
+	bubble = has("bubble");
 	lives = slots.length;
 	lifeSize = slots[0].width;
 	poisoned = 0;
@@ -117,10 +124,15 @@ export function hurtGhost(ghost, from) {
 	if (!isAlive() || invulnerable > 0)
 		return false;
 
-	sound("hurt");
-	loseLife(ghost);
-	if (!isAlive())
-		return true;
+	if (bubble) {
+		bubble = false;
+		sound("pop", 0.7);
+	} else {
+		sound("hurt");
+		loseLife(ghost);
+		if (!isAlive())
+			return true;
+	}
 
 	const dx = ghost.x - from.x;
 	const dy = ghost.y - from.y;

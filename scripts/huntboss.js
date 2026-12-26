@@ -1,6 +1,7 @@
 // Босс лаборатории: охотник за привидениями. Стреляет сетями, засасывает пылесосом, раскидывает ловушки и прыгает.
 // wait -> intro -> walk -> (nets | suck | traps | windup -> leap) -> walk ... -> down (сидит оглушённый, дальше escape.js)
 
+import { award } from "./goods.js";
 import { face, hurtGhost, isAlive } from "./ghost.js";
 import { sound, music, vary, ambience } from "./audio.js";
 import { say, hush } from "./speech.js";
@@ -285,6 +286,7 @@ export function hitHunter(runtime, from, to, shot) {
 		for (const side of [-1, 1]) callDrone(runtime, center + side * 340, 70 + random(0, 40));
 	}
 	if (health === 0) {
+		award("hunter");
 		const ghost = runtime.objects.Ghost.getFirstInstance();
 		stopWind();
 		hush();

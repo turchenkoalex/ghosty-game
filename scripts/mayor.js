@@ -1,6 +1,7 @@
 // Босс города: дух мэра у ратуши. Кидается мусором веером, роняет мусор с неба, бросается сам и зовёт охрану.
 // wait -> intro -> hover -> (throw | windup -> charge | rain) -> hover ... -> dying -> dead
 
+import { award } from "./goods.js";
 import { hurtGhost, isAlive } from "./ghost.js";
 import { sound, music, vary } from "./audio.js";
 import { say, hush } from "./speech.js";
@@ -225,6 +226,7 @@ export function hitMayor(runtime, from, to, shot) {
 		for (const side of [-1, 1]) summon(runtime, center + side * 340, 110);
 	}
 	if (health === 0) {
+		award("mayor");
 		boss.setAnimation("Angry");
 		enter("dying", DYING_TIME);
 		clearTrash(runtime);

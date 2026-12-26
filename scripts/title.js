@@ -1,13 +1,13 @@
-// Стартовый экран: название, управление и выбор уровня (мышь, клавиши 1–3, стрелки и Enter).
+// Стартовый экран: название, управление, выбор уровня и вход в магазин (мышь, клавиши 1–4, стрелки и Enter).
 // Показывается при запуске игры и после финала последнего уровня
 
 import { sound } from "./audio.js";
 
-const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel", "LevelCard", "LevelName"];
-const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome"];
-const GHOST_SPOT = { x: 190, y: 72 };          // рядом с названием, чтобы не закрывать карточки
-const START = { x: 427, y: 240 };
-const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3"];      // карточки слева направо
+const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel", "LevelCard", "LevelName", "ShopSign", "ShopSignText"];
+const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome", "CoinPlate", "CoinIcon", "CoinText"];
+const GHOST_SPOT = { x: 190, y: 82 };          // рядом с названием, чтобы не закрывать карточки
+const SHOP = "Shop";
+const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3", SHOP];      // карточки слева направо и вывеска магазина
 const LAYER = "HUD";
 
 let isStarted = false;        // переживает перезапуск уровня
@@ -28,6 +28,7 @@ export function resetTitle() {
 
 export function setupTitle(runtime) {
 	cards = runtime.objects.LevelCard.getAllInstances().sort((a, b) => a.x - b.x);
+	cards.push(runtime.objects.ShopSign.getFirstInstance());
 	toggle(runtime, TITLE_TYPES, !isStarted);
 	toggle(runtime, HUD_TYPES, isStarted);
 	runtime.objects.Ghost.getFirstInstance().behaviors["8Direction"].isEnabled = isStarted;
@@ -38,7 +39,7 @@ function toggle(runtime, types, isVisible) {
 		for (const inst of runtime.objects[type].getAllInstances()) inst.isVisible = isVisible;
 }
 
-// Возвращает имя выбранного уровня в момент старта, до этого null
+// Возвращает имя выбранного уровня или магазина в момент выбора, до этого null
 export function updateTitle(runtime, ghost, dt) {
 	clock += dt;
 	ghost.setPosition(GHOST_SPOT.x, GHOST_SPOT.y + Math.sin(clock * 2) * 6);
@@ -72,9 +73,7 @@ export function updateTitle(runtime, ghost, dt) {
 	if (!isStarting)
 		return null;
 
-	isStarted = true;
-	ghost.setPosition(START.x, START.y);
-	sound("start");
-	setupTitle(runtime);
+	isStarted = LAYOUTS[selected] !== SHOP;
+	sound(isStarted ? "start" : "pop");
 	return LAYOUTS[selected];
 }

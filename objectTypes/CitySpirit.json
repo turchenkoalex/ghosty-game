@@ -1,7 +1,7 @@
 {
 	"name": "CitySpirit",
 	"plugin-id": "Sprite",
-	"sid": 608696222230175,
+	"sid": 201369496700515,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2647993,
+						"imageSpriteId": 4185888,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 889019,
+						"imageSpriteId": 740998,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3663735,
+						"imageSpriteId": 3486842,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2158480,
+						"imageSpriteId": 5266078,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4317280,
+						"imageSpriteId": 4378763,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,7 +90,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4773943,
+						"imageSpriteId": 6779277,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -104,7 +104,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1823115,
+						"imageSpriteId": 4950973,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -118,13 +118,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2869139,
+						"imageSpriteId": 5003960,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 481302571018107,
+				"sid": 145167704010474,
 				"name": "Clerk",
 				"isLooping": true,
 				"isPingPong": false,
@@ -143,7 +143,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4372486,
+						"imageSpriteId": 3051332,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -157,13 +157,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6673492,
+						"imageSpriteId": 3945788,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 757683599203025,
+				"sid": 313648880665361,
 				"name": "ClerkThrow",
 				"isLooping": true,
 				"isPingPong": false,
@@ -182,7 +182,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4136199,
+						"imageSpriteId": 2611165,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -196,7 +196,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 978186,
+						"imageSpriteId": 5938433,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -210,7 +210,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1188199,
+						"imageSpriteId": 5899333,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -224,7 +224,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5574195,
+						"imageSpriteId": 5486144,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -238,7 +238,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6934042,
+						"imageSpriteId": 146196,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -252,7 +252,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3863227,
+						"imageSpriteId": 4636328,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -266,7 +266,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4493503,
+						"imageSpriteId": 1107007,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -280,13 +280,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4786263,
+						"imageSpriteId": 6994302,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 754556601289424,
+				"sid": 677012976235885,
 				"name": "Granny",
 				"isLooping": true,
 				"isPingPong": false,
@@ -305,7 +305,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5982815,
+						"imageSpriteId": 6365119,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -319,13 +319,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4462736,
+						"imageSpriteId": 2747042,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 134078570992587,
+				"sid": 974339251900003,
 				"name": "GrannyThrow",
 				"isLooping": true,
 				"isPingPong": false,
@@ -344,7 +344,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2543818,
+						"imageSpriteId": 4655255,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -358,7 +358,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6334233,
+						"imageSpriteId": 5511053,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -372,7 +372,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1417279,
+						"imageSpriteId": 4898017,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -386,7 +386,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1777505,
+						"imageSpriteId": 4725283,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -400,7 +400,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3206736,
+						"imageSpriteId": 2469839,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -414,7 +414,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3365169,
+						"imageSpriteId": 4509280,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -428,7 +428,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4471116,
+						"imageSpriteId": 3551380,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -442,13 +442,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2819757,
+						"imageSpriteId": 4646965,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 561056567535299,
+				"sid": 559705458804661,
 				"name": "Builder",
 				"isLooping": true,
 				"isPingPong": false,
@@ -467,7 +467,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2997251,
+						"imageSpriteId": 5156395,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -481,13 +481,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1160041,
+						"imageSpriteId": 5384531,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 173029798134920,
+				"sid": 446507572170835,
 				"name": "BuilderThrow",
 				"isLooping": true,
 				"isPingPong": false,
@@ -506,7 +506,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 465530,
+						"imageSpriteId": 3896031,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -520,7 +520,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2620744,
+						"imageSpriteId": 2632607,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -534,7 +534,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6936284,
+						"imageSpriteId": 1198435,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -548,7 +548,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6802197,
+						"imageSpriteId": 4347297,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -562,7 +562,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5561965,
+						"imageSpriteId": 3826079,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -576,7 +576,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4576847,
+						"imageSpriteId": 5017969,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -590,7 +590,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2731088,
+						"imageSpriteId": 1277146,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -604,13 +604,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3602983,
+						"imageSpriteId": 4713687,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 458935993172877,
+				"sid": 283489483522712,
 				"name": "Cook",
 				"isLooping": true,
 				"isPingPong": false,
@@ -629,7 +629,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3057958,
+						"imageSpriteId": 2220168,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -643,13 +643,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2387316,
+						"imageSpriteId": 5440728,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 943000398094003,
+				"sid": 928814545841658,
 				"name": "CookThrow",
 				"isLooping": true,
 				"isPingPong": false,
@@ -668,7 +668,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6378988,
+						"imageSpriteId": 5649469,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -682,7 +682,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4462936,
+						"imageSpriteId": 4847184,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -696,7 +696,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4303169,
+						"imageSpriteId": 404085,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -710,7 +710,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 172237,
+						"imageSpriteId": 3190054,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -724,7 +724,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4513484,
+						"imageSpriteId": 3630497,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -738,7 +738,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1122269,
+						"imageSpriteId": 3473385,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -752,7 +752,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1347859,
+						"imageSpriteId": 2461854,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -766,13 +766,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2760117,
+						"imageSpriteId": 5628025,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 918311161400398,
+				"sid": 945566941880409,
 				"name": "Punk",
 				"isLooping": true,
 				"isPingPong": false,
@@ -791,7 +791,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2831103,
+						"imageSpriteId": 5717651,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -805,13 +805,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6682596,
+						"imageSpriteId": 253769,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 745264408527761,
+				"sid": 201867599452039,
 				"name": "PunkThrow",
 				"isLooping": true,
 				"isPingPong": false,

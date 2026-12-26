@@ -6,6 +6,7 @@ import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { retreatAll } from "./spirits.js";
 import { clearCheckpoint } from "./checkpoint.js";
+import { forgetPickups } from "./pickups.js";
 import { stopTalking } from "./residents.js";
 
 const TRIGGER = 440;                  // px до дома, где начинается сцена
@@ -79,6 +80,7 @@ export function updateEnding(runtime, ghost, dt) {
 	if (t > 1.4 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
 		clearCheckpoint();
+		forgetPickups(runtime);
 		runtime.goToLayout("Layout 2");
 	}
 }

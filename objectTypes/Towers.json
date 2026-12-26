@@ -1,7 +1,7 @@
 {
 	"name": "Towers",
 	"plugin-id": "Sprite",
-	"sid": 242567316728659,
+	"sid": 824222614061947,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 932838,
+						"imageSpriteId": 758478,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 452058403486328,
+				"sid": 181981713621669,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -3,14 +3,18 @@
 import { face, isAlive } from "./ghost.js";
 import { sound, vary } from "./audio.js";
 import { burst } from "./sparks.js";
+import { has } from "./goods.js";
 
 const FIRE_TIME = 0.4;
 const COOLDOWN = 0.45;
 const HIT_RADIUS = 42;
+const QUICK_COOLDOWN = 0.36;      // с улучшениями из магазина
+const WIDE = 1.35;
 const MUZZLE = { x: 22, y: 6 };   // грибок относительно центра призрака
 const LAYER = "Layer 0";
 
 let beam, glow, length, targets;
+let pause, radius;
 let firing = 0;
 let cooldown = 0;
 let byMouse = false;
@@ -22,6 +26,10 @@ export function setupBeam(runtime, level) {
 	beam = runtime.objects.Beam.getFirstInstance();
 	glow = runtime.objects.BeamGlow.getFirstInstance();
 	length = beam.width;
+	pause = has("quick") ? QUICK_COOLDOWN : COOLDOWN;
+	radius = HIT_RADIUS * (has("wide") ? WIDE : 1);
+	if (has("wide"))
+		beam.height *= WIDE;
 	beam.isVisible = glow.isVisible = false;
 	firing = cooldown = 0;
 }
@@ -46,7 +54,7 @@ export function updateBeam(runtime, ghost, dt) {
 			sound("beam", vary());
 			byMouse = mouse;
 			firing = FIRE_TIME;
-			cooldown = FIRE_TIME + COOLDOWN;
+			cooldown = FIRE_TIME + pause;
 		}
 	}
 
@@ -75,7 +83,7 @@ export function updateBeam(runtime, ghost, dt) {
 	glow.opacity = beam.opacity;
 
 	const end = { x: x + Math.cos(angle) * reach, y: y + Math.sin(angle) * reach };
-	for (const hit of targets.evaporateAlong({ x, y }, end, HIT_RADIUS, shot))
+	for (const hit of targets.evaporateAlong({ x, y }, end, radius, shot))
 		burst(runtime, hit.x, hit.y);
 	targets.hitBoss(runtime, { x, y }, end, shot);
 }

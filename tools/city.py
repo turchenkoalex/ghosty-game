@@ -28,7 +28,7 @@ def build(ctx):
     traps={'Closed':([trap(False)],0),'Open':([trap(True)],0)}; cone=[trap_light(i) for i in range(4)]; wind=[suction(i) for i in range(4)]
     plain=lambda f,speed=0:{'Default':(f,speed)}
     for n,a,o in(('CitySky',plain([sky_]),(.5,.5)),('FarCity',plain([far]),(.5,.5)),('Towers',plain([mid]),(.5,.5)),('Street',plain([road]),(.5,.5)),('Building',plain(houses),(.5,1)),('Prop',plain(props),(.5,1)),
-        ('CityHall',plain([hall]),(.5,1)),('CitySpirit',ghosts,(.5,.5)),('Trash',junk,(.5,.5)),('Citizen',people,(.5,.5)),('Gift',gifts,(.5,.5)),('CoinIcon',plain([gifts['Coin'][0][0]]),(.5,.5)),('DropSign',plain([g.SIGN]),(.5,.5)),
+        ('CityHall',plain([hall]),(.5,1)),('CitySpirit',ghosts,(.5,.5)),('Trash',junk,(.5,.5)),('Citizen',people,(.5,.5)),('Gift',gifts,(.5,.5)),('DropSign',plain([g.SIGN]),(.5,.5)),
         ('Mayor',boss,(.5,.5)),('Hunter',man,(.5,.5)),('Trap',traps,(.5,.5)),('TrapLight',plain(cone,10),(.5,1)),('Suction',plain(wind,14),(0,.5))): g.object_type(n,a,o)
 
     plate=name_plate(); g.object_type('NamePlate',{'Default':([plate],0),'Wide':([name_plate(210)],0)})
@@ -75,13 +75,12 @@ def build(ctx):
     # ---- слои
     T=g.text_inst; away=lambda n,c,**k:inst(n,-900,-300,c,visible=False,**k)
     ghost=copy.deepcopy(g.ghost); g_uid=inst('Ghost',0,0,g.SIGN); ghost.update(uid=g_uid['uid'],sid=g_uid['sid'],world={**ghost['world'],'x':300,'y':240})
-    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',wind[0],origin=(0,.5)),ghost,away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Trash',junk['Can'][0][0],anim='Can')]
+    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',wind[0],origin=(0,.5)),ghost,*g.wardrobe(300,240),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Trash',junk['Can'][0][0],anim='Can')]
     arena=[inst('Mayor',ARENA_X+230,200,boss['Idle'][0][0],anim='Idle',locked=False),away('DropSign',g.SIGN),away('TrapLight',cone[0],origin=(.5,1)),away('Trap',traps['Closed'][0][0],anim='Closed'),away('Hunter',man['Stand'][0][0],anim='Stand')]
     talk=[inst('Bubble',-900,-300,g.BB),inst('BubbleTail',-900,-300,g.TAIL),T('BubbleText',-900,-300,296,62,20,'4a3540'),T('HintText',-900,-300,296,24,16,'a3563f')]
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)
-    coins=T('CoinText',214,34,60,34,26,'5a4148','0',align='left')
-    g.save('objectTypes/CoinText.json',{"name":"CoinText","plugin-id":"Text","sid":g.sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
-    hud=[inst('Life',34+i*42,34,g.L) for i in range(3)]+[inst('CoinIcon',164,34,gifts['Coin'][0][0]),coins,inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,g.CG,anim='City'),inst('PathGhost',516,28,g.PG),
+    coins=T('CoinText',214,34,60,34,26,'fff6e4','0',align='left')
+    hud=[inst('Life',34+i*42,34,g.L) for i in range(4)]+[inst('CoinPlate',185,34,g.CP),inst('CoinIcon',164,34,gifts['Coin'][0][0]),coins,inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,g.CG,anim='City'),inst('PathGhost',516,28,g.PG),
         T('Toast',656,72,300,36,20,'fff6e4','Путь сохранён'),inst('NamePlate',VIEW/2,128,plate),T('TitleName',VIEW/2,112,600,90,66,'a3563f','Город'),T('TitleSub',VIEW/2,162,600,44,26,'5a4148','Уровень 2'),
         dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Пойман!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Охотник везёт призрака в лабораторию\nEnter — бежать!')]
     tile=lambda n,c,p:g.tiles(n,c,p,width=W); sky_layer=tile('CitySky',sky_,0); sky_layer.update(name='Sky',isTransparent=False)
@@ -91,4 +90,4 @@ def build(ctx):
     layout['layers']=[sky_layer,g.layer('Clouds',.1,clouds),tile('FarCity',far,.2),tile('Towers',mid,.5),tile('Street',road,1),g.layer('Buildings',1,B),g.layer('Props',1,P),g.layer('Citizens',1,Z),g.layer('Spirits',1,E),g.layer('Boss',1,arena),main,g.layer('Talk',1,talk),g.layer('HUD',0,hud)]
     g.save('layouts/Layout 2.json',layout)
     print(f'город {W}x{H}, домов {len(B)}, духов {len(E)}, горожан {len(GIFTS)}')
-    return ['CitySpirit','Trash','Mayor','DropSign','Citizen','Gift','CoinIcon','CoinText','NamePlate','Hunter','Trap','TrapLight','Suction','CityHall','Building','Prop','Street','Towers','FarCity','CitySky']
+    return ['CitySpirit','Trash','Mayor','DropSign','Citizen','Gift','NamePlate','Hunter','Trap','TrapLight','Suction','CityHall','Building','Prop','Street','Towers','FarCity','CitySky']

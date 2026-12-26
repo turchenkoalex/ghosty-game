@@ -1,7 +1,7 @@
 {
 	"name": "CrowSign",
 	"plugin-id": "Sprite",
-	"sid": 510658444737612,
+	"sid": 280401339077000,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1823735,
+						"imageSpriteId": 1328610,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 641668631517370,
+				"sid": 909335199047867,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

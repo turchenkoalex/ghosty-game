@@ -61,25 +61,16 @@ def build(ctx):
         while x<CALM_X:
             i=inst('Robot',round(x),y,bots['Drone'][0][0],anim='Drone',locked=False); i['tags']=tag; E.append(i); x+=gap[0]+(gap[1]-gap[0])*x/W+rnd.randint(-120,120)
 
-    # ---- монетки: дуги, волны и ряды
-    M=[]; x=760
-    while x<ARENA_X-560:
-        n=rnd.choice((3,4,5)); y=rnd.randint(130,320); shape=rnd.randrange(3)
-        for i in range(n):
-            dy=(-44*math.sin(math.pi*i/(n-1)),30*(-1)**i,0)[shape]; M.append(inst('LabCoin',x+i*46,round(y+dy),C(18,18),locked=False))
-        x+=n*46+rnd.randint(*COIN_GAP)
-    CP=C(46,17); CP.rect(1,1,44,15,'5a4760'); CP.outline('2f2338'); g.object_type('CoinPlate',plain([CP]))   # подложка: стены то тёмные, то светлые
-    from city_art import coin
-    g.object_type('LabCoin',plain([coin(i) for i in range(6)],9))
+    M=g.loose_coins(rnd,760,ARENA_X-560,COIN_GAP)
 
     # ---- слои
     T=g.text_inst; big=lambda n:C(*n); away=lambda n,c,**k:inst(n,-900,-300,c,visible=False,**k)
     ghost=copy.deepcopy(g.ghost); q=inst('Ghost',0,0,g.SIGN); ghost.update(uid=q['uid'],sid=q['sid'],world={**ghost['world'],'x':300,'y':270})
-    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),ghost,away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
+    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),ghost,*g.wardrobe(300,270),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
     arena=[inst('ExitDoor',DOOR_X,FLOOR_Y-24,doors['Closed'][0][0],anim='Closed',origin=(.5,1)),away('TrapLight',big((96,120)),origin=(.5,1)),away('Trap',big((36,22)),anim='Closed'),inst('Hunter',ARENA_X+240,348,big((84,84)),anim='Stand',locked=False),away('Remote',pads['Ready'][0][0],anim='Ready'),away('DropSign',g.SIGN)]
     talk=[inst('Bubble',-900,-300,g.BB),inst('BubbleTail',-900,-300,g.TAIL),T('BubbleText',-900,-300,296,62,20,'4a3540'),T('HintText',-900,-300,296,24,16,'a3563f')]
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)
-    hud=[inst('Life',34+i*42,34,g.L) for i in range(3)]+[inst('CoinPlate',185,34,CP),inst('CoinIcon',164,34,C(18,18)),T('CoinText',214,34,60,34,26,'fff6e4','0',align='left'),inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,C(20,19),anim='Lab'),inst('PathGhost',516,28,g.PG),
+    hud=[inst('Life',34+i*42,34,g.L) for i in range(4)]+[inst('CoinPlate',185,34,g.CP),inst('CoinIcon',164,34,C(18,18)),T('CoinText',214,34,60,34,26,'fff6e4','0',align='left'),inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,C(20,19),anim='Lab'),inst('PathGhost',516,28,g.PG),
         T('Toast',656,72,300,36,20,'a3563f','Путь сохранён'),inst('NamePlate',VIEW/2,128,C(210,62),anim='Wide'),T('TitleName',VIEW/2,112,600,90,66,'a3563f','Лаборатория'),T('TitleSub',VIEW/2,162,600,44,26,'5a4148','Уровень 3. Побег!'),
         dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Свобода!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Все призраки снова на воле\nEnter — выбор уровня')]
     back=g.tiles('FarHall',far,.5,width=W); back['isTransparent']=False
@@ -88,4 +79,4 @@ def build(ctx):
     layout['layers']=[back,g.layer('Walls',1,wall),g.layer('Props',1,P),g.layer('Cells',1,cells),g.layer('Coins',1,M),g.layer('Robots',1,ropes+E),g.layer('Boss',1,arena),main,g.layer('Talk',1,talk),g.layer('HUD',0,hud)]
     g.save('layouts/Layout 3.json',layout)
     print(f'лаборатория {W}x{H}, роботов {len(E)}, клеток {len(spots)}, монеток {len(M)}')
-    return ['Robot','Cable','Net','Prisoner','CellBars','Cell','LabCoin','CoinPlate','Remote','ExitDoor','LabProp','Gate','LabWall','Basement','FarHall']
+    return ['Robot','Cable','Net','Prisoner','CellBars','Cell','Remote','ExitDoor','LabProp','Gate','LabWall','Basement','FarHall']

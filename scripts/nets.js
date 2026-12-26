@@ -1,6 +1,7 @@
 // Сети: не ранят, но спутывают. Призрак не может лететь, пока не вырвется; нажатия клавиш движения ускоряют. Луч работает и в сети
 
 import { isAlive } from "./ghost.js";
+import { has } from "./goods.js";
 import { sound, vary } from "./audio.js";
 import { burst } from "./sparks.js";
 import { distance, distanceToSegment } from "./geometry.js";
@@ -11,6 +12,7 @@ const HIT_RADIUS = 42;
 const BEAM_RADIUS = 34;
 const SNARE_TIME = 1.6;
 const STRUGGLE = 0.25;             // на столько секунд сокращает плен каждое нажатие
+const AGILE = 2;                   // во столько раз быстрее с Ловкостью из магазина
 const IMMUNITY = 1.5;              // после плена сети пролетают мимо
 const SIZE = { fly: 60, snare: 116 };
 const LAYER = "Layer 0";
@@ -63,11 +65,12 @@ export function updateNets(runtime, ghost, dt) {
 
 	if (snare <= 0)
 		return;
+	const speed = has("agile") ? AGILE : 1;
 	const now = new Set(KEYS.filter(key => runtime.keyboard.isKeyDown(key)));
 	for (const key of now)
-		if (!pressed.has(key)) snare -= STRUGGLE;
+		if (!pressed.has(key)) snare -= STRUGGLE * speed;
 	pressed = now;
-	snare -= dt;
+	snare -= dt * speed;
 	cover.setPosition(ghost.x + Math.sin(snare * 40) * 3, ghost.y);
 	if (snare <= 0 || !isAlive())
 		release(runtime, ghost);

@@ -1,13 +1,13 @@
-// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (все уровни сразу) или с номером уровня
+// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (все уровни сразу) или с номером уровня; второй аргумент up даёт призраку все улучшения магазина
 import fs from 'fs';import{execFile}from'child_process';import{promisify}from'util';
 const LEVEL=+process.argv[2];
-if(!LEVEL){const out=await Promise.all([1,2,3].map(n=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,n])));out.forEach((o,i)=>console.log(`Уровень ${i+1}\n${o.stdout}`));process.exit()}
+if(!LEVEL){const out=await Promise.all([1,2,3].flatMap(n=>[[n],[n,'up']]).map(a=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,...a])));out.forEach((o,i)=>console.log(`Уровень ${(i>>1)+1}${i%2?', все улучшения':''}\n${o.stdout}`));process.exit()}
 const BOSS=[,'Boss','Mayor','Hunter'][LEVEL],FOES=[,['Spirit','Orb'],['CitySpirit','Trash'],['Robot','Net']][LEVEL],HELPER=[,'Resident','Citizen','Prisoner'][LEVEL];
 const isBeaten=b=>!b.isVisible||b.animationName=='Down';     // охотник после победы остаётся на сцене
 const P=new URL('../',import.meta.url).pathname;
 const L=JSON.parse(fs.readFileSync(P+'layouts/Layout '+LEVEL+'.json','utf8'));
 class I{constructor(t,w,p={},tags=''){this.t=t;Object.assign(this,{x:w.x,y:w.y,width:w.width,height:w.height,opacity:1,isVisible:true,angle:0,animationName:p['initial-animation']||'',text:'',_g:tags.split(' '),behaviors:{},uid:I.n=(I.n||0)+1})}
-setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}moveToLayer(){}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
+setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}addChild(){}moveToLayer(){}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
 let R,cb;globalThis.runOnStartup=f=>cb=f;
 await import(P+'scripts/main.js');
 const{clearCheckpoint}=await import(P+'scripts/checkpoint.js');
@@ -17,12 +17,13 @@ R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarte
 objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const q=size[n],i=new I(n,{x,y,width:q.width,height:q.height});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:()=>R.m.x,getMouseY:()=>R.m.y},
 layout:{getLayer:n=>n,name:'Layout '+LEVEL,width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
-gameTime:0,storage:{getItem:async()=>null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
+gameTime:0,storage:{getItem:async k=>k=='goods'&&process.argv[3]=='up'?{owned:['quick','wide','life','bubble','agile']}:null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};
-cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(LEVEL==1&&R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();R.keys.clear()}return h}
+cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(LEVEL==1&&R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();return make()}return h}
+make();await new Promise(r=>setTimeout(r,20));       // покупки читаются из хранилища один раз
 function run(bot,max=400){const h=make();const g=R.pool.Ghost[0],mv=g.behaviors['8Direction'];const life=()=>R.pool.Life.filter((l,i)=>l.opacity>0.99).length;
-let t=0,hits=[],prev=3,bossAt=null,bossDead=null,maxX=0;
+let t=0,hits=[],prev=life(),bossAt=null,bossDead=null,maxX=0;
 for(;t<max&&!R.restarted;t+=R.dt){R.keys.clear();R.m.down=false;const[dx,dy]=bot(g,R,t);
 if(mv.isEnabled){const n=Math.hypot(dx,dy)||1;for(const[a,d]of[['vectorX',dx/n],['vectorY',dy/n]]){if(d)mv[a]+=Math.sign(d*260-mv[a])*Math.min(Math.abs(d*260-mv[a]),500*R.dt*(Math.sign(d)!=Math.sign(mv[a])?1.7:1));else mv[a]-=Math.sign(mv[a])*Math.min(Math.abs(mv[a]),350*R.dt)}
 if(dx<0)R.keys.add('KeyA');if(dx>0)R.keys.add('KeyD');
