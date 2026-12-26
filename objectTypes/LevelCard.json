@@ -1,7 +1,7 @@
 {
 	"name": "LevelCard",
 	"plugin-id": "Sprite",
-	"sid": 976470276494656,
+	"sid": 448761485238534,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1489401,
+						"imageSpriteId": 4977414,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4958233,
+						"imageSpriteId": 6208985,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 754636525435823,
+				"sid": 782586903879956,
 				"name": "Forest",
 				"isLooping": false,
 				"isPingPong": false,
@@ -59,7 +59,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6208985,
+						"imageSpriteId": 2297681,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -73,7 +73,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1343024,
+						"imageSpriteId": 3953655,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -81,6 +81,45 @@
 				],
 				"sid": 282997933277491,
 				"name": "City",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 84,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1262826,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 84,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6630222,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 596161991123042,
+				"name": "Lab",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

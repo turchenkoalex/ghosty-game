@@ -16,7 +16,7 @@ let cooldown = 0;
 let byMouse = false;
 let shot = 0;              // номер выстрела: босс получает один удар за выстрел
 
-// targets: evaporateAlong(a, b, radius) испаряет духов, hitBoss(runtime, a, b, shot) ранит босса уровня
+// targets: evaporateAlong(a, b, radius, shot) испаряет духов, hitBoss(runtime, a, b, shot) ранит босса уровня
 export function setupBeam(runtime, level) {
 	targets = level;
 	beam = runtime.objects.Beam.getFirstInstance();
@@ -75,7 +75,7 @@ export function updateBeam(runtime, ghost, dt) {
 	glow.opacity = beam.opacity;
 
 	const end = { x: x + Math.cos(angle) * reach, y: y + Math.sin(angle) * reach };
-	for (const hit of targets.evaporateAlong({ x, y }, end, HIT_RADIUS))
+	for (const hit of targets.evaporateAlong({ x, y }, end, HIT_RADIUS, shot))
 		burst(runtime, hit.x, hit.y);
 	targets.hitBoss(runtime, { x, y }, end, shot);
 }

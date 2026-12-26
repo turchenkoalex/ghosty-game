@@ -8,8 +8,9 @@ import { setupCheckpoint } from "./checkpoint.js";
 import { setupCamera } from "./camera.js";
 import { forest } from "./forest.js";
 import { city } from "./city.js";
+import { lab } from "./lab.js";
 
-const LEVELS = { "Layout 1": forest, "Layout 2": city };
+const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab };
 
 let level = null;
 

@@ -24,14 +24,14 @@ def build(ctx):
     people={k:([person(k,i) for i in range(8)],7) for k in CT}
     junk={k:([trash(k)],0) for k in TRASH}; gifts={'Coin':([coin(i) for i in range(6)],9),'Mushroom':g.offers['Good']}
     boss={'Idle':([mayor(i) for i in range(6)],8),'Angry':([mayor(i,True) for i in range(6)],12)}
-    man={p:([hunter(i,p) for i in range(4)],s) for p,s in(('Stand',5),('Walk',7),('Suck',14))}
+    man={p:([hunter(i,p) for i in range(4)],s) for p,s in(('Stand',5),('Walk',7),('Suck',14))}; man['Down']=([hunter_down(i) for i in range(4)],7)
     traps={'Closed':([trap(False)],0),'Open':([trap(True)],0)}; cone=[trap_light(i) for i in range(4)]; wind=[suction(i) for i in range(4)]
     plain=lambda f,speed=0:{'Default':(f,speed)}
     for n,a,o in(('CitySky',plain([sky_]),(.5,.5)),('FarCity',plain([far]),(.5,.5)),('Towers',plain([mid]),(.5,.5)),('Street',plain([road]),(.5,.5)),('Building',plain(houses),(.5,1)),('Prop',plain(props),(.5,1)),
         ('CityHall',plain([hall]),(.5,1)),('CitySpirit',ghosts,(.5,.5)),('Trash',junk,(.5,.5)),('Citizen',people,(.5,.5)),('Gift',gifts,(.5,.5)),('CoinIcon',plain([gifts['Coin'][0][0]]),(.5,.5)),('DropSign',plain([g.SIGN]),(.5,.5)),
         ('Mayor',boss,(.5,.5)),('Hunter',man,(.5,.5)),('Trap',traps,(.5,.5)),('TrapLight',plain(cone,10),(.5,1)),('Suction',plain(wind,14),(0,.5))): g.object_type(n,a,o)
 
-    plate=name_plate(); g.object_type('NamePlate',plain([plate]))
+    plate=name_plate(); g.object_type('NamePlate',{'Default':([plate],0),'Wide':([name_plate(210)],0)})
     # ---- дома: вплотную или с просветом, где видны высотки
     homes=[]; B=[]; P=[]; x=-40; prev=None
     while x<HALL_X-420:
@@ -83,7 +83,7 @@ def build(ctx):
     g.save('objectTypes/CoinText.json',{"name":"CoinText","plugin-id":"Text","sid":g.sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
     hud=[inst('Life',34+i*42,34,g.L) for i in range(3)]+[inst('CoinIcon',164,34,gifts['Coin'][0][0]),coins,inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,g.CG,anim='City'),inst('PathGhost',516,28,g.PG),
         T('Toast',656,72,300,36,20,'fff6e4','Путь сохранён'),inst('NamePlate',VIEW/2,128,plate),T('TitleName',VIEW/2,112,600,90,66,'a3563f','Город'),T('TitleSub',VIEW/2,162,600,44,26,'5a4148','Уровень 2'),
-        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Пойман!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Продолжение следует: побег от охотника\nEnter — выбор уровня')]
+        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Пойман!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Охотник везёт призрака в лабораторию\nEnter — бежать!')]
     tile=lambda n,c,p:g.tiles(n,c,p,width=W); sky_layer=tile('CitySky',sky_,0); sky_layer.update(name='Sky',isTransparent=False)
     layout=copy.deepcopy({k:v for k,v in g.layout.items() if k!='layers'})
     layout.update(name='Layout 2',sid=g.sid(),width=W,height=H)

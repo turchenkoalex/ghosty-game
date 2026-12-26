@@ -1,8 +1,9 @@
-// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (оба уровня сразу) или с номером уровня
+// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (все уровни сразу) или с номером уровня
 import fs from 'fs';import{execFile}from'child_process';import{promisify}from'util';
 const LEVEL=+process.argv[2];
-if(!LEVEL){const out=await Promise.all([1,2].map(n=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,n])));out.forEach((o,i)=>console.log(`Уровень ${i+1}\n${o.stdout}`));process.exit()}
-const BOSS=LEVEL==1?'Boss':'Mayor',FOES=LEVEL==1?['Spirit','Orb']:['CitySpirit','Trash'];
+if(!LEVEL){const out=await Promise.all([1,2,3].map(n=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,n])));out.forEach((o,i)=>console.log(`Уровень ${i+1}\n${o.stdout}`));process.exit()}
+const BOSS=[,'Boss','Mayor','Hunter'][LEVEL],FOES=[,['Spirit','Orb'],['CitySpirit','Trash'],['Robot','Net']][LEVEL],HELPER=[,'Resident','Citizen','Prisoner'][LEVEL];
+const isBeaten=b=>!b.isVisible||b.animationName=='Down';     // охотник после победы остаётся на сцене
 const P=new URL('../',import.meta.url).pathname;
 const L=JSON.parse(fs.readFileSync(P+'layouts/Layout '+LEVEL+'.json','utf8'));
 class I{constructor(t,w,p={},tags=''){this.t=t;Object.assign(this,{x:w.x,y:w.y,width:w.width,height:w.height,opacity:1,isVisible:true,angle:0,animationName:p['initial-animation']||'',text:'',_g:tags.split(' '),behaviors:{},uid:I.n=(I.n||0)+1})}
@@ -27,7 +28,7 @@ if(mv.isEnabled){const n=Math.hypot(dx,dy)||1;for(const[a,d]of[['vectorX',dx/n],
 if(dx<0)R.keys.add('KeyA');if(dx>0)R.keys.add('KeyD');
 g.x=Math.max(48,Math.min(L.width-48,g.x+mv.vectorX*R.dt));g.y=Math.max(48,Math.min(432,g.y+mv.vectorY*R.dt))}
 h.tick();const n=life();if(n<prev)hits.push(Math.round(g.x));prev=n;maxX=Math.max(maxX,g.x);
-const b=R.pool[BOSS][0];if(!bossAt&&g.x>b.x-600)bossAt=t;if(!bossDead&&!b.isVisible)bossDead=t;
+const b=R.pool[BOSS][0];if(!bossAt&&g.x>b.x-600)bossAt=t;if(!bossDead&&isBeaten(b))bossDead=t;
 if(R.pool.EndTitle[0].opacity>=1)return{won:true,t,hits,bossT:bossDead-bossAt,bossHits:hits.filter(x=>x>R.pool[BOSS][0].x-700).length}}
 return{won:false,t,hits,maxX:Math.round(maxX),bossT:bossDead&&bossDead-bossAt,reached:!!bossAt}}
 // боты
@@ -35,12 +36,13 @@ const nearest=(g,R,rad)=>{let b=null,d=rad;for(const n of FOES)for(const s of R.
 const top=(g)=>[1,g.y>55?-1:0];
 const bottom=(g)=>[1,g.y<425?1:0];
 const middle=(g)=>[1,g.y>215?-1:g.y<195?1:0];
-const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign?.[0].isVisible)duck=t+3;const lane=t<duck?340:lane0;const boss=R.pool[BOSS][0],atBoss=boss.isVisible&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
+const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign?.[0].isVisible)duck=t+3;if(LEVEL==3&&isBeaten(R.pool.Hunter[0])){const q=R.pool.Remote[0];if(t%1<.1)R.keys.add('KeyE');return[Math.abs(q.x-g.x)>30?q.x-g.x:0,g.y<300?1:0]}
+const lane=t<duck?340:lane0;const boss=R.pool[BOSS][0],atBoss=!isBeaten(boss)&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
 if(b!==tgt){tgt=b;react=t+skill}
 const aim=b||(atBoss?boss:null);if(aim&&(t>react||!b)){R.m.down=true;const e=skill*60;R.m.x=aim.x+(Math.random()-.5)*e;R.m.y=aim.y+(Math.random()-.5)*e}
 let dx=1,dy=0;if(atBoss){const far=boss.x-g.x;dx=far<330?-1:far>420?1:0;const a=boss.animationName=='Angry';dy=a?(g.y>240?1:-1)*(Math.abs(g.y-240)<150?1:0):Math.sin(t*1.7)}
 else{if(b&&d<150){dx=b.x>g.x?-1:1;dy=b.y>g.y?-1:1}else dy=g.y>lane+15?-1:g.y<lane-15?1:0;
-const r=R.pool[LEVEL==1?'Resident':'Citizen'].find(r=>Math.abs(r.x-g.x)<120&&!r.animationName.endsWith('Evil'));if(r&&Math.random()<.05)R.keys.add('KeyE')}
+const r=R.pool[HELPER].find(r=>Math.abs(r.x-g.x)<120&&!r.animationName.endsWith('Evil'));if(r&&Math.random()<.05)R.keys.add('KeyE')}
 return[dx,dy]}};
 const N=40,stat=(n,mk,k=N)=>{const r=Array.from({length:k},()=>run(mk()));const w=r.filter(x=>x.won);const av=a=>a.length?(a.reduce((p,q)=>p+q,0)/a.length).toFixed(1):'-';
 console.log(n.padEnd(26),'побед',w.length+'/'+k,'| ударов',av(r.map(x=>x.hits.length)),'| до босса',r.filter(x=>x.won||x.reached).length,'| бой, с',av(w.map(x=>x.bossT)),'| удары босса',av(w.map(x=>x.bossHits)),'| время',av(w.map(x=>x.t)),'| гибель x',av(r.filter(x=>!x.won).map(x=>x.maxX)))};

@@ -1,12 +1,13 @@
-// Стартовый экран: название, управление и выбор уровня (мышь, клавиши 1 и 2, стрелки и Enter).
+// Стартовый экран: название, управление и выбор уровня (мышь, клавиши 1–3, стрелки и Enter).
 // Показывается при запуске игры и после финала последнего уровня
 
 import { sound } from "./audio.js";
 
 const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel", "LevelCard", "LevelName"];
 const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome"];
-const GHOST_Y = 212;
-const LAYOUTS = ["Layout 1", "Layout 2"];      // карточки слева направо
+const GHOST_SPOT = { x: 190, y: 72 };          // рядом с названием, чтобы не закрывать карточки
+const START = { x: 427, y: 240 };
+const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3"];      // карточки слева направо
 const LAYER = "HUD";
 
 let isStarted = false;        // переживает перезапуск уровня
@@ -14,6 +15,7 @@ let clock = 0;
 let cards = [];
 let selected = 0;
 let mouseX = null;
+let lastStep = 0;
 let wasPressed = true;        // клавиша, зажатая до показа, не запускает игру
 
 export const isTitle = () => !isStarted;
@@ -39,7 +41,7 @@ function toggle(runtime, types, isVisible) {
 // Возвращает имя выбранного уровня в момент старта, до этого null
 export function updateTitle(runtime, ghost, dt) {
 	clock += dt;
-	ghost.y = GHOST_Y + Math.sin(clock * 2) * 6;
+	ghost.setPosition(GHOST_SPOT.x, GHOST_SPOT.y + Math.sin(clock * 2) * 6);
 	runtime.objects.TitleStart.getFirstInstance().opacity = 0.8 + Math.sin(clock * 4) * 0.2;
 
 	const keys = runtime.keyboard;
@@ -52,10 +54,10 @@ export function updateTitle(runtime, ghost, dt) {
 	if (pointed >= 0 && x !== mouseX)
 		selected = pointed;
 	mouseX = x;
-	if (isDown("ArrowLeft", "KeyA"))
-		selected = 0;
-	if (isDown("ArrowRight", "KeyD"))
-		selected = cards.length - 1;
+	const step = isDown("ArrowRight", "KeyD") - isDown("ArrowLeft", "KeyA");
+	if (step !== lastStep)
+		selected = Math.max(0, Math.min(cards.length - 1, selected + step));
+	lastStep = step;
 
 	const digit = cards.findIndex((_, i) => isDown(`Digit${i + 1}`, `Numpad${i + 1}`));
 	const isClick = pointed >= 0 && runtime.mouse.isMouseButtonDown(0);
@@ -71,6 +73,7 @@ export function updateTitle(runtime, ghost, dt) {
 		return null;
 
 	isStarted = true;
+	ghost.setPosition(START.x, START.y);
 	sound("start");
 	setupTitle(runtime);
 	return LAYOUTS[selected];

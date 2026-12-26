@@ -446,6 +446,16 @@ def hunter(i,pose='Stand'):
     part(c,disc(X+8,H+4,2.4,2),SKN,O)
     return c
 
+def hunter_down(i):
+    """Сидит оглушённый: туловище опущено, над головой кружат звёздочки"""
+    h=hunter(0,'Stand'); c=C(84,84); c.blit(h,0,13); O='43333a'
+    for y in range(76,84): c.p[y]=[None]*84
+    for x,q in((40,0),(52,3)): part(c,line(30,77,x+8,79+q//3,3.4)|disc(x+14,78+q//3,3.6,4.6),('8f7a54','ad966a','c9b487'),O)
+    for k in range(4):
+        a=k*math.pi/2+i*math.pi/8; x=36+18*math.cos(a); y=11+4*math.sin(a)
+        c.rect(x-2,y,5,1,'ffe08e'); c.rect(x,y-2,1,5,'ffe08e'); c.put(x,y,'ffffff')
+    return c
+
 # ---- ловушка: закрыта и открыта; луч над ней; струя пылесоса
 def trap(open_):
     c=C(36,22); O='3b3038'
@@ -478,11 +488,11 @@ def suction(i):
         q=(r.random()-i/4*.3)%1; y=35+(r.random()-.5)*2*(5+24*q); c.rect(6+138*q,y,3+int(5*q),1,'ffffff')
     return c
 
-def name_plate():
-    c=C(130,62)
+def name_plate(w=130):
+    c=C(w,62)
     for y in range(1,61):
-        for x in range(1,129):
-            if min(x-1,128-x)+min(y-1,60-y)>=4: c.put(x,y,'fff6e4')
+        for x in range(1,w-1):
+            if min(x-1,w-2-x)+min(y-1,60-y)>=4: c.put(x,y,'fff6e4')
     c.outline('5a4148'); return c
 
 # ---- карточки выбора уровня на стартовом экране, 84x52: обычная и выбранная

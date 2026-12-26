@@ -1,8 +1,9 @@
-"""Пересобирает оба уровня: графику фона, деревья, духов и слои Layout 1 (лес), Layout 2 (город) собирает city.py.
+"""Пересобирает оба уровня: графику фона, деревья, духов и слои Layout 1 (лес), Layout 2 (город) собирает city.py,
+Layout 3 (лаборатория) собирает lab.py.
 Запуск из корня проекта: python3 tools/build_level.py
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
-import city
+import city,lab
 from art import *
 from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel,crow,crow_sign
 
@@ -86,7 +87,7 @@ PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
 object_type('PathFill',{'Default':([PF],0)},(0,.5))
 for n,c in(('PathBar',PB),('PathGhost',PG),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
 
-CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0)})
+CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0),'Lab':([lab.lab_goal()],0)})
 
 # ---- где дух почти скрыт кроной (рога и уши могут торчать, в укрытии дух прозрачен): {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
@@ -151,12 +152,12 @@ main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),g
 KEYS=['W','A','S','D','E','Q','Space','Mouse']; CAPS=[keycap(k) for k in KEYS]; PN=panel()
 object_type('Keycap',{'Default':(CAPS,0)}); object_type('TitlePanel',{'Default':([PN],0)})
 cap=lambda k,x,y:inst('Keycap',x,y,CAPS[KEYS.index(k)],frame=KEYS.index(k))
-title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбери уровень: клик или клавиши 1, 2      M — звук'),
+title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбери уровень: клик или клавиши 1, 2, 3      M — звук'),
     cap('W',257,313),cap('A',223,349),cap('S',257,349),cap('D',291,349),cap('Mouse',373,334),cap('Space',446,334),cap('E',567,334),cap('Q',627,334)]
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
-CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]
-object_type('LevelCard',{'Forest':(CARDS[:2],0),'City':(CARDS[2:],0)})
-title+=[inst('LevelCard',x,176,CARDS[f],anim=k) for k,x,f in(('Forest',214,0),('City',640,2))]+[text('LevelName',214,246,180,26,20,'5a4148','1  Лес'),text_inst('LevelName',640,246,180,26,20,'5a4148','2  Город')]
+CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]+[lab.lab_card(a) for a in(False,True)]
+object_type('LevelCard',{'Forest':(CARDS[:2],0),'City':(CARDS[2:4],0),'Lab':(CARDS[4:],0)})
+title+=[inst('LevelCard',x,192,CARDS[f],anim=k) for k,x,f in(('Forest',214,0),('City',427,2),('Lab',640,4))]+[text('LevelName',214,257,180,26,20,'5a4148','1  Лес'),text_inst('LevelName',427,257,180,26,20,'5a4148','2  Город'),text_inst('LevelName',640,257,200,26,20,'5a4148','3  Лаборатория')]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
 hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — дальше, в город')]
@@ -170,6 +171,8 @@ save('layouts/Layout 1.json',layout)
 
 # ---- второй уровень
 CITY_TYPES=city.build(globals())
+# ---- третий уровень
+LAB_TYPES=lab.build(globals())
 
 # ---- глобальные объекты и список проекта
 for n,u in(('Keyboard',1),('Mouse',2)): save(f'objectTypes/{n}.json',{"name":n,"plugin-id":n,"sid":sid(),"singleglobal-inst":{"type":n,"properties":{},"uid":u,"sid":sid(),"tags":""}})
@@ -185,8 +188,8 @@ for i,s in enumerate(scripts):
     if any(s['sid']==o['sid'] for o in scripts[:i]): s['sid']=sid()
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+['Keyboard','Mouse','Audio']
-p['layouts']['items']=['Layout 1','Layout 2']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+['Keyboard','Mouse','Audio']
+p['layouts']['items']=['Layout 1','Layout 2','Layout 3']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

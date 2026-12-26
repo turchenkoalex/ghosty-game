@@ -1,5 +1,5 @@
 // Финал города: приходит охотник за привидениями, ставит ловушку и засасывает призрака пылесосом.
-// Отсюда начнётся третий уровень, побег от охотника. Когда он появится, менять NEXT_LAYOUT и текст EndText в генераторе
+// Отсюда начинается третий уровень, побег из лаборатории
 
 import { face, freeze, isAlive } from "./ghost.js";
 import { sound, music, ambience } from "./audio.js";
@@ -7,11 +7,10 @@ import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { stopTalking, forgetGifts } from "./citizens.js";
 import { clearCheckpoint } from "./checkpoint.js";
-import { resetTitle } from "./title.js";
 import { arenaX, isDefeated } from "./mayor.js";
 import { clamp } from "./geometry.js";
 
-const NEXT_LAYOUT = "Layout 1";     // там стартовый экран с выбором уровня
+const NEXT_LAYOUT = "Layout 3";
 const START_DELAY = 0.8;           // от победы до начала сцены
 const GHOST_SPOT = { x: -150, y: 250 };     // от центра арены
 const HUNTER_X = 230;
@@ -186,7 +185,6 @@ export function updateHunter(runtime, ghost, dt) {
 		active = false;
 		clearCheckpoint();
 		forgetGifts();
-		resetTitle();
 		runtime.goToLayout(NEXT_LAYOUT);
 	}
 }
