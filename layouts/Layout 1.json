@@ -9255,9 +9255,9 @@
 					"locked": false,
 					"world": {
 						"x": 24356,
-						"y": 235,
-						"width": 328,
-						"height": 300,
+						"y": 200,
+						"width": 392,
+						"height": 320,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

@@ -193,44 +193,72 @@ def path_home():
     for x,y in((6,4),(12,3),(14,7),(4,7),(9,7)): c.rect(x,y,2,2,'fff3dc')
     return c
 
-# ---- босс: сгусток злых духов, 164x150, лицом вправо
+# ---- босс: огромный дух оленя, 196x160, лицом вправо; остальные духи сидят на нём (SEATS в scripts/boss.js)
 def boss(i,angry=False):
-    c=C(164,150); X=82; Y=70; ph=2*math.pi*i/6; pal=('33243f','463357','5b4570')
-    s=disc(X,Y,60,52)|disc(X-34,Y-22,32,28)|disc(X+36,Y-20,30,27)|disc(X-4,Y-34,36,26)
-    for y in range(Y,146):
-        t=(y-Y)/70
-        for x in range(8,156):
-            if abs(x-X+5*t*math.sin(ph+t*3))<=60-12*t and y<=126+11*math.sin(x*.24+ph)+4*math.sin(x*.6-ph): s.add((x,y))
-    shade(c,s,pal,X-24,Y-30,26)
-    # дымные завитки
-    for x,y in s:
-        if (math.sin(x*.13+ph)+math.sin(y*.17-ph)+math.sin((x+y)*.08))>2.1 and (x+3,y+2) in s: c.put(x,y,'6d5585')
-    c.outline('1a1224')
-    # чужие лица внутри сгустка
-    for x,y,k in((36,98,'f0a08a'),(128,96,'ffd98a'),(60,118,'ffb0a0'),(104,118,'ffcf7a'),(24,62,'ffcf7a'),(140,60,'f0a08a')):
-        dy=round(math.sin(ph+x)); 
-        if (i+x)%6==0: continue
-        c.rect(x-5,y+dy,4,2,k); c.rect(x+2,y+dy,4,2,k); c.put(x-5,y+dy,pal[0]); c.put(x+5,y+dy,pal[0]); c.rect(x-2,y+4+dy,5,1,pal[0])
-    # главные глаза
-    E,P=('ff7a5a','fff0b0') if angry else ('ffcf7a','fff6d8')
+    c=C(196,160); X=98; ph=2*math.pi*i/6; O='141b17'; pal=('2c372e','415041','57684f'); L2='75866a'; br=math.sin(ph)
+    def blob(pts,p,lx,ly,lr):
+        t=C(c.w,c.h); shade(t,pts,p,lx,ly,lr); t.outline(O); c.blit(t,0,0)
+    # рога: ветви из сужающихся мазков
+    A=C(c.w,c.h)
     for sg in(-1,1):
-        cx=X+6+sg*25
-        for x in range(-15,16):
-            for y in range(-9,10):
-                if (x/15)**2+(y/9)**2<=1 and y>=-4-x*sg*-.35-3: c.put(cx+x,Y-14+y,E if (x/11)**2+(y/6)**2>1 else P)
-        c.ell(cx+3,Y-12,3.2,5.5,'2a1220')
-        for k in range(20): c.rect(cx+sg*(k-5),Y-22-int(k*.45),2,4,'1a1224')
-    # пасть
-    h=15 if angry else 9; my=Y+22
-    m={(x,y) for x in range(X-30,X+44) for y in range(my-3,my+h+8) if ((x-X-6)/35)**2+((y-my-2)/h)**2<=1 and y>=my-6+abs(x-X-6)*-.1}
-    for x,y in m: c.put(x,y,'1a0f1c' if y<my+h*.55 else '8e3a48')
-    for k in range(-30,31,9):
-        x=X+6+k; top=min((y for a,y in m if a==x),default=None); bot=max((y for a,y in m if a==x),default=None)
-        if top is None: continue
-        for j in range(6): 
-            w=max(0,3-j//2)
-            c.rect(x-w,top+j,2*w+1,1,'f4e6d4')
-            if k%2==0: c.rect(x-w+4,bot-j,2*w+1,1,'dcc9b4') if (x+4,bot-j) in m else None
+        for pts,r0,r1 in((((11,62),(26,50),(46,40),(62,24),(66,5)),4.4,1.6),(((27,50),(24,34),(29,19)),3,1.3),(((46,40),(41,23),(45,8)),2.9,1.3),(((59,29),(75,23),(88,10)),2.8,1.2),(((20,55),(40,56),(54,48)),2.6,1.2)):
+            n=len(pts)-1
+            for k in range(n*24+1):
+                q=min(k//24,n-1); t=k/24-q; a,b=pts[q],pts[q+1]; r=r0+(r1-r0)*k/(n*24)
+                x=X+sg*(a[0]+(b[0]-a[0])*t); y=a[1]+(b[1]-a[1])*t
+                for px,py in disc(x,y,r): A.put(px,py,'d9c7a2' if px-x<-r*.2 and py-y<r*.4 else 'a08c69' if px-x>r*.45 else 'c0ac86')
+    A.outline(O); c.blit(A,0,0)
+    # тело с рваным дымным краем
+    body=disc(X,126,58,22)|disc(X,108,30,26)
+    for y in range(126,158):
+        t=(y-126)/31
+        for x in range(8,188):
+            if abs(x-X+4*t*math.sin(ph+t*3))<=58-10*t and y<=146+7*math.sin(x*.27+ph)+4*math.sin(x*.61-ph): body.add((x,y))
+    blob(body,pal,X-34,112,18)
+    # светлая грива на груди
+    for k in range(-5,6):
+        h=15-abs(k)*1.4+br
+        for q in range(int(h)): w=max(0,3-q//4); c.rect(X+k*7-w,122-abs(k)+q,2*w+1,1,L2 if k%2 else pal[2])
+    # чужие глаза в теле
+    for x,y,k in((X-45,126,'ffcf7a'),(X+42,130,'f0a08a'),(X-28,140,'f0a08a'),(X+25,142,'ffcf7a')):
+        if (i+x)%6: c.rect(x-5,y,4,2,k); c.rect(x+2,y,4,2,k)
+    # длинные уши
+    for sg in(-1,1):
+        e=set()
+        for u in range(0,36):
+            r=int(7*math.sin(math.pi*min(1,(u+8)/43)))
+            for v in range(-r,r+1): e.add((X+sg*(24+u),round(68+u*.1+v+2*br*u/35)))
+        blob(e,pal,X+sg*34,64,6)
+        for u in range(9,28): c.rect(X+sg*(24+u),round(67+u*.1+2*br*u/35),1,4,'8a6a62')
+    # узкая голова, сходящаяся к длинной морде
+    d=4 if angry else 0
+    head=set()
+    for y in range(48,124+d):
+        t=(y-48)/75
+        w=29*math.sqrt(max(0,1-((y-70)/22)**2)) if y<70 else 29-13*min(1,(y-70)/30) if y<100 else 16+2*math.sin((y-100)/12*math.pi) if y<112 else 17*math.sqrt(max(0,1-((y-112)/(12+d))**2))
+        for x in range(round(X-w),round(X+w)+1): head.add((x,y))
+    blob(head,pal,X-13,60,14)
+    for y in range(60,100):                          # светлая спинка носа
+        w=int(4+(y-60)*.12); c.rect(X-w,y,2*w+1,1,pal[2])
+    # пасть с клыками
+    my=111; h=10+d if angry else 5
+    for x,y in disc(X,my,13,h):
+        if y>=my: c.put(x,y,'160d12' if y<my+h*.55 else '8e3a48')
+    for k in(-10,-5,0,5,10):
+        n=6 if abs(k)==5 else 3
+        for q in range(n+(2 if angry else 0)): w=max(0,(n-q)//3); c.rect(X+k-w,my+q,2*w+1,1,'f4e6d4')
+    # нос
+    for p in disc(X,102,11,6.5): c.put(*p,'1a1418')
+    c.rect(X-6,98,6,2,'5d5058'); c.rect(X-7,103,3,2,'000000'); c.rect(X+5,103,3,2,'000000')
+    # глаза и брови
+    E,P=('ff5f48','fff0b0') if angry else ('ffb45e','fff6d8')
+    for sg in(-1,1):
+        cx=X+sg*16
+        for x,y in disc(cx,74,9,6.5):
+            if y-74>=-5+abs(x-(cx+sg*9))*.35: c.put(x,y,E if ((x-cx)/6.2)**2+((y-75)/4.2)**2>1 else P)
+        c.ell(cx+1,75,2.1,4,'2a1220')
+        for k in range(18): c.rect(cx+sg*(k-9),73-int(k*.45),2,4,O)
+    for x,y in((X,53),(X-6,56),(X+6,56),(X,60)): c.rect(x-1,y,3,3,L2)
     return c
 def orb(i):
     c=C(20,20); r=6.2; s=disc(11,11,r)

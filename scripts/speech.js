@@ -8,6 +8,7 @@ const EVIL_VOICE = 0.75;
 const TYPING_TIME = 0.6;
 const GHOST_GAP = 62;        // отступ от центра призрака до края облачка
 const SCREEN_GAP = 8;
+const TALL = 250;             // выше этого облачко стоит под говорящим, чтобы не закрывать его
 const SIDE_SWITCH = 30;      // призрак должен пролететь настолько дальше говорящего, чтобы облачко сменило сторону
 
 let bubble, tail, bubbleText, hintText;
@@ -47,11 +48,17 @@ export function say(runtime, inst, text, ghost, hint = "") {
 	if (inst !== ghost)
 		x = side > 0 ? Math.max(x, ghost.x + GHOST_GAP + half) : Math.min(x, ghost.x - GHOST_GAP - half);
 
-	// У высоких персонажей облачко не вылезает за верхний край
-	const bottom = Math.max(60 + bubble.height, inst.y - Math.abs(inst.height) / 2 - tail.height);
-	const y = bottom - bubble.height / 2;
+	const isBelow = inst.height > TALL;
+	const tailHeight = Math.abs(tail.height);
+	const reach = inst.height / 2 + tailHeight + bubble.height / 2;
+	// Облачко не вылезает за края экрана
+	const y = isBelow
+		? Math.min(runtime.layout.height - SCREEN_GAP - bubble.height / 2, inst.y + reach)
+		: Math.max(60 + bubble.height / 2, inst.y - reach);
+	const down = isBelow ? -1 : 1;
 	bubble.setPosition(x, y);
-	tail.setPosition(Math.max(x - half + 24, Math.min(x + half - 24, inst.x)), bottom + tail.height / 2 - 2);
+	tail.setPosition(Math.max(x - half + 24, Math.min(x + half - 24, inst.x)), y + down * (bubble.height / 2 + tailHeight / 2 - 2));
+	tail.height = tailHeight * down;
 	bubbleText.setPosition(x, hint ? y - 12 : y);
 	hintText.setPosition(x, y + 33);
 

@@ -1,4 +1,4 @@
-// Босс: сгусток из семи злых духов. Перекрывает дорогу к дому, побеждается только лучом.
+// Босс: огромный дух оленя, на котором сидят шесть злых духов. Перекрывает дорогу к дому, побеждается только лучом.
 // wait -> intro -> hover -> (windup -> charge | spit) -> hover ... -> dying -> dead
 
 import { face, hurtGhost, isAlive } from "./ghost.js";
@@ -6,12 +6,22 @@ import { sound, music, vary } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { burst } from "./sparks.js";
 
-const KINDS = ["Wolf", "Owl", "Deer", "Bat", "Raven", "Hare", "Boar"];
-const HITS_PER_SPIRIT = 2;      // столько ударов луча отрывают одного духа
+// Места духов на олене: смещение от центра босса, когда он смотрит вправо
+const SEATS = {
+	Wolf: [-100, 52], Boar: [100, 52],      // плечи
+	Owl: [-108, -116], Raven: [108, -116],  // рога
+	Hare: [0, -92],                         // макушка
+	Bat: [120, -44]                         // ухо
+};
+const HITS = 14;
+const HITS_PER_SPIRIT = 2;      // столько ударов луча отрывают одного духа, последние добивают оленя
+const BODY_Y = 50;              // центр тела ниже центра картинки: выше только рога, они не ранят
+const ANTLERS_Y = -80;
+const MOUTH_Y = 70;
 const HOME_OFFSET = 240;        // босс стоит правее центра арены
 const START_DISTANCE = 190;     // бой начинается, когда призрак настолько не долетел до центра арены
-const BODY_RADIUS = 105;
-const BEAM_RADIUS = 125;
+const BODY_RADIUS = 95;
+const BEAM_RADIUS = 115;
 const ORB_RADIUS = 46;
 const ORB_SPEED = 190;
 const CHARGE_SPEED = 480;
@@ -34,7 +44,7 @@ export function setupBoss(runtime) {
 	center = boss.x - HOME_OFFSET;
 	state = "wait";
 	timer = clock = flash = angle = 0;
-	health = KINDS.length * HITS_PER_SPIRIT;
+	health = HITS;
 	lastShot = -1;
 	scale = 1;
 	nextAttack = "spit";
@@ -48,7 +58,7 @@ function enter(next, time) {
 }
 
 // Чем меньше духов осталось, тем злее босс
-const rage = () => 1 - health / (KINDS.length * HITS_PER_SPIRIT);
+const rage = () => 1 - health / HITS;
 
 export function updateBoss(runtime, ghost, dt) {
 	if (state === "dead")
@@ -81,7 +91,7 @@ export function updateBoss(runtime, ghost, dt) {
 		break;
 
 	case "hover":
-		glide(home.x, home.y + Math.sin(clock * 1.4) * 70, 2.5, dt);
+		glide(home.x, home.y + Math.sin(clock * 1.4) * 60, 2.5, dt);
 		if (timer <= 0 && isAlive()) {
 			if (nextAttack === "spit") {
 				spit(runtime, ghost);
@@ -100,7 +110,7 @@ export function updateBoss(runtime, ghost, dt) {
 		// Дрожит и пятится: пора уворачиваться
 		boss.x = home.x + 25 + Math.sin(clock * 60) * 5;
 		if (timer <= 0) {
-			angle = Math.atan2(ghost.y - boss.y, ghost.x - boss.x);
+			angle = Math.atan2(ghost.y - boss.y - BODY_Y, ghost.x - boss.x);
 			enter("charge", 0.95);
 			sound("charge");
 		}
@@ -109,7 +119,7 @@ export function updateBoss(runtime, ghost, dt) {
 	case "charge": {
 		const speed = CHARGE_SPEED * (1 + rage() * 0.3);
 		boss.x = Math.max(center - 330, Math.min(center + 330, boss.x + Math.cos(angle) * speed * dt));
-		boss.y = Math.max(100, Math.min(360, boss.y + Math.sin(angle) * speed * dt));
+		boss.y = Math.max(70, Math.min(310, boss.y + Math.sin(angle) * speed * dt));
 		if (timer <= 0) {
 			boss.setAnimation("Idle");
 			enter("hover", 2.2 - rage() * 0.8);
@@ -137,11 +147,11 @@ export function updateBoss(runtime, ghost, dt) {
 	boss.setSize(size.w * scale * pulse * side, size.h * scale * (2 - pulse));
 	boss.colorRgb = flash > 0 ? [0.55, 1, 0.6] : [1, 1, 1];
 
-	updateParts(ghost, dt);
+	updateParts(ghost, side, dt);
 	updateOrbs(ghost, dt);
 
 	const isDangerous = state === "hover" || state === "windup" || state === "charge";
-	if (isDangerous && Math.hypot(ghost.x - boss.x, ghost.y - boss.y) < BODY_RADIUS * scale + 30)
+	if (isDangerous && Math.hypot(ghost.x - boss.x, ghost.y - boss.y - BODY_Y * scale) < BODY_RADIUS * scale + 30)
 		hurtGhost(ghost, boss);
 }
 
@@ -157,15 +167,15 @@ function keepInArena(runtime, ghost) {
 }
 
 function createParts(runtime) {
-	parts = KINDS.map((kind, i) => {
-		const inst = runtime.objects.Spirit.createInstance("Residents", boss.x, boss.y);
+	parts = Object.entries(SEATS).map(([kind, seat]) => {
+		const inst = runtime.objects.Spirit.createInstance("Boss", boss.x, boss.y);
 		inst.setAnimation(kind);
 		inst.opacity = 1;
-		return { inst, angle: Math.PI * (1 - (i + 0.1) / 6.2), w: Math.abs(inst.width), h: inst.height, free: 0 };
+		return { inst, seat, free: 0 };
 	});
 }
 
-function updateParts(ghost, dt) {
+function updateParts(ghost, side, dt) {
 	for (const p of parts) {
 		const { inst } = p;
 		if (p.free > 0) {
@@ -180,8 +190,9 @@ function updateParts(ghost, dt) {
 			}
 			continue;
 		}
-		const reach = (1 + Math.sin(clock * 2.2 + p.angle * 5) * 0.05) * scale;
-		inst.setPosition(boss.x + Math.cos(p.angle) * 136 * reach, boss.y + 5 - Math.sin(p.angle) * 128 * reach);
+		// Сидит на месте и чуть подпрыгивает
+		const hop = Math.abs(Math.sin(clock * 2.6 + p.seat[0])) * 5;
+		inst.setPosition(boss.x + p.seat[0] * side * scale, boss.y + p.seat[1] * scale - hop);
 		face(inst, ghost.x - inst.x);
 	}
 	parts = parts.filter(p => !p.isGone);
@@ -191,7 +202,7 @@ function spit(runtime, ghost) {
 	sound("spit", vary());
 	const count = 3 + Math.round(rage() * 2);
 	const x = boss.x + Math.sign(boss.width) * 20;
-	const y = boss.y + 50;
+	const y = boss.y + MOUTH_Y * scale;
 	const aim = Math.atan2(ghost.y - y, ghost.x - x);
 	for (let i = 0; i < count; i++) {
 		const a = aim + (i - (count - 1) / 2) * 0.32;
@@ -239,7 +250,8 @@ export function hitBoss(runtime, from, to, shot) {
 		return isHit;
 	});
 
-	if (shot === lastShot || distanceToSegment(boss, from, to) > BEAM_RADIUS * scale)
+	const isHit = [BODY_Y, ANTLERS_Y].some(dy => distanceToSegment({ x: boss.x, y: boss.y + dy * scale }, from, to) < BEAM_RADIUS * scale);
+	if (shot === lastShot || !isHit)
 		return;
 
 	lastShot = shot;
@@ -248,8 +260,8 @@ export function hitBoss(runtime, from, to, shot) {
 	health--;
 	burst(runtime, boss.x, boss.y, 10);
 
-	if (health % HITS_PER_SPIRIT === 0) {
-		const attached = parts.filter(p => p.free === 0);
+	const attached = parts.filter(p => p.free === 0);
+	if (health % HITS_PER_SPIRIT === 0 && attached.length > 0) {
 		const torn = attached[Math.floor(Math.random() * attached.length)];
 		torn.free = 0.7;
 		torn.inst.colorRgb = [0.55, 1, 0.6];
