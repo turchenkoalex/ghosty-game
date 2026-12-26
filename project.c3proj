@@ -51,7 +51,9 @@
 			"Hills",
 			"Trees",
 			"Field",
-			"Keyboard"
+			"Keyboard",
+			"Spirit",
+			"FrontTrees"
 		],
 		"subfolders": []
 	},
@@ -76,7 +78,24 @@
 	},
 	"rootFileFolders": {
 		"script": {
-			"items": [],
+			"items": [
+				{
+					"name": "main.js",
+					"type": "application/javascript",
+					"sid": 433563696659243,
+					"script-info": {
+						"purpose": "main"
+					}
+				},
+				{
+					"name": "spirits.js",
+					"type": "application/javascript",
+					"sid": 821462263817575,
+					"script-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		},
 		"sound": {
