@@ -10173,7 +10173,7 @@
 				{
 					"type": "TitleStart",
 					"properties": {
-						"text": "Кликни мышкой или нажми Enter",
+						"text": "Кликни мышкой или нажми Enter      M — звук",
 						"enable-bbcode": false,
 						"font": "Handjet",
 						"size": 22,

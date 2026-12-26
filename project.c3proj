@@ -47,6 +47,13 @@
 			"name": "Text",
 			"author": "Scirra",
 			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
 		}
 	],
 	"uniqueId": "zyi5wx0k2lo",
@@ -90,7 +97,8 @@
 			"Cloud",
 			"Sky",
 			"Keyboard",
-			"Mouse"
+			"Mouse",
+			"Audio"
 		],
 		"subfolders": []
 	},
@@ -219,12 +227,173 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "audio.js",
+					"type": "application/javascript",
+					"sid": 735844383696207,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
 		},
 		"sound": {
-			"items": [],
+			"items": [
+				{
+					"name": "beam.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 715887412092476,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "boss.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 538643205765365,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bossdie.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 608563692685762,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bosshit.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 390342859832307,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "charge.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 658819612725407,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "death.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 224913083441995,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "forest.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 340771182896366,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "heal.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 188781244895491,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "home.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 117351866380433,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "hurt.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 105887530185908,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "poison.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 640881799798817,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "poof.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 423374874854065,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "pop.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 320546222071046,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "roar.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 280218545420407,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "saved.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 827381739374041,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "spit.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 993663089221206,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "start.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 134294943116668,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "talk.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 536025145092036,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "woo.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 710884643787094,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		},
 		"music": {

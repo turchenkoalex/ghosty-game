@@ -3,6 +3,7 @@
 import { face, isAlive } from "./ghost.js";
 import { evaporateAlong } from "./spirits.js";
 import { hitBoss } from "./boss.js";
+import { sound, vary } from "./audio.js";
 import { burst } from "./sparks.js";
 
 const FIRE_TIME = 0.4;
@@ -42,6 +43,7 @@ export function updateBeam(runtime, ghost, dt) {
 		const mouse = runtime.mouse.isMouseButtonDown(0);
 		if (mouse || runtime.keyboard.isKeyDown("Space")) {
 			shot++;
+			sound("beam", vary());
 			byMouse = mouse;
 			firing = FIRE_TIME;
 			cooldown = FIRE_TIME + COOLDOWN;

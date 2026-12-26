@@ -1,0 +1,40 @@
+// Звуки и музыка. Проигрывает объект Audio через функции листа событий. M: выключить или включить звук
+
+const VOLUME = {              // дБ
+	beam: -14, poof: -11, woo: -20, hurt: -8, heal: -9, poison: -9, talk: -16, pop: -12, start: -9, saved: -9,
+	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6
+};
+const MUSIC_VOLUME = { forest: -17, boss: -15 };
+
+let runtime;
+let track = "";
+let wasMute = false;
+
+export function setupAudio(rt) {
+	runtime = rt;
+}
+
+// rate меняет высоту: 1 как записано, больше 1 выше
+export function sound(name, rate = 1) {
+	runtime.callFunction("playSound", name, VOLUME[name], rate);
+}
+
+// Лёгкий разброс высоты, чтобы частые звуки не надоедали
+export const vary = (rate = 1) => rate * (0.92 + Math.random() * 0.16);
+
+export function music(name) {
+	if (name === track)
+		return;
+	track = name;
+	if (name)
+		runtime.callFunction("playMusic", name, MUSIC_VOLUME[name]);
+	else
+		runtime.callFunction("stopMusic");
+}
+
+export function updateAudio() {
+	const isMute = runtime.keyboard.isKeyDown("KeyM");
+	if (isMute && !wasMute)
+		runtime.callFunction("toggleSound");
+	wasMute = isMute;
+}

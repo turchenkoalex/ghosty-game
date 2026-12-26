@@ -1,6 +1,7 @@
 // Финал: призрак долетает до дома-мухомора, семья встречает его
 
 import { face, freeze } from "./ghost.js";
+import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { retreatAll } from "./spirits.js";
@@ -45,6 +46,7 @@ export function checkEnding(ghost) {
 	hideBeam();
 	retreatAll();
 	freeze(ghost);
+	sound("home");
 }
 
 export function updateEnding(runtime, ghost, dt) {

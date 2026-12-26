@@ -1,6 +1,7 @@
 // Сохранение перед боссом: после гибели призрак возрождается у арены, а не в начале пути
 
 import { arenaX } from "./boss.js";
+import { sound } from "./audio.js";
 import { retreatAll } from "./spirits.js";
 
 const BEFORE_ARENA = 620;     // точка возрождения, px до центра арены
@@ -28,6 +29,7 @@ export function updateCheckpoint(ghost, dt) {
 	if (!isReached && ghost.x > arenaX() - BEFORE_ARENA) {
 		isReached = true;
 		toastTime = TOAST_TIME;
+		sound("saved");
 	}
 	toastTime = Math.max(0, toastTime - dt);
 	toast.opacity = Math.min(1, toastTime * 2);

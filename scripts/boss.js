@@ -2,6 +2,7 @@
 // wait -> intro -> hover -> (windup -> charge | spit) -> hover ... -> dying -> dead
 
 import { face, hurtGhost, isAlive } from "./ghost.js";
+import { sound, music, vary } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { burst } from "./sparks.js";
 
@@ -64,8 +65,11 @@ export function updateBoss(runtime, ghost, dt) {
 
 	switch (state) {
 	case "wait":
-		if (ghost.x > center - START_DISTANCE && isAlive())
+		if (ghost.x > center - START_DISTANCE && isAlive()) {
 			enter("intro", INTRO_TIME);
+			sound("roar");
+			music("boss");
+		}
 		break;
 
 	case "intro":
@@ -86,6 +90,7 @@ export function updateBoss(runtime, ghost, dt) {
 			} else {
 				boss.setAnimation("Angry");
 				enter("windup", 0.9 - rage() * 0.25);
+				sound("roar", 1.35);
 				nextAttack = "spit";
 			}
 		}
@@ -97,6 +102,7 @@ export function updateBoss(runtime, ghost, dt) {
 		if (timer <= 0) {
 			angle = Math.atan2(ghost.y - boss.y, ghost.x - boss.x);
 			enter("charge", 0.95);
+			sound("charge");
 		}
 		break;
 
@@ -121,6 +127,7 @@ export function updateBoss(runtime, ghost, dt) {
 			burst(runtime, boss.x, boss.y, 30);
 			boss.isVisible = false;
 			state = "dead";
+			music("forest");
 		}
 		break;
 	}
@@ -181,6 +188,7 @@ function updateParts(ghost, dt) {
 }
 
 function spit(runtime, ghost) {
+	sound("spit", vary());
 	const count = 3 + Math.round(rage() * 2);
 	const x = boss.x + Math.sign(boss.width) * 20;
 	const y = boss.y + 50;
@@ -236,6 +244,7 @@ export function hitBoss(runtime, from, to, shot) {
 
 	lastShot = shot;
 	flash = 0.18;
+	sound("bosshit", vary());
 	health--;
 	burst(runtime, boss.x, boss.y, 10);
 
@@ -251,5 +260,7 @@ export function hitBoss(runtime, from, to, shot) {
 		clearOrbs(() => true);
 		boss.setAnimation("Angry");
 		enter("dying", DYING_TIME);
+		music("");
+		sound("bossdie");
 	}
 }

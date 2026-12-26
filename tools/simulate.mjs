@@ -12,7 +12,7 @@ R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarte
 objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const i=new I(n,{x,y,width:n=='Spirit'?80:40,height:n=='Spirit'?88:40});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:()=>R.m.x,getMouseY:()=>R.m.y},
 layout:{width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
-getLayout:()=>({addEventListener:(e,f)=>lh[e]=f}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++};
+getLayout:()=>({addEventListener:(e,f)=>lh[e]=f}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};
 cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();R.keys.clear()}return h}

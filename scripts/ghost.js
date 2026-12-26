@@ -1,5 +1,7 @@
 // Призрак: направление взгляда, жизни, лечение и отрава, отбрасывание, неуязвимость, гибель
 
+import { sound, music } from "./audio.js";
+
 const INVULNERABLE_TIME = 2;
 const KNOCKBACK_SPEED = 620;
 const KNOCKBACK_FADE = 6;     // чем больше, тем короче отлёт
@@ -48,6 +50,7 @@ export function updateGhost(runtime, ghost, dt) {
 		ghost.opacity = Math.max(0, 1 - death / DEATH_TIME);
 		if (death >= DEATH_TIME) {
 			death = -Infinity;   // перезапуск запрашивается один раз
+			music("forest");
 			runtime.goToLayout("Layout 1");
 		}
 		return;
@@ -84,6 +87,7 @@ function loseLife(ghost) {
 	const move = stop(ghost);
 	if (lives === 0) {
 		death = Number.EPSILON;
+		sound("death");
 		move.isEnabled = false;
 	}
 }
@@ -93,10 +97,12 @@ export function heal() {
 		return;
 	slots[lives].setSize(lifeSize * 1.8, lifeSize * 1.8);
 	lives++;
+	sound("heal");
 }
 
 export function poison(ghost) {
 	poisoned = POISON_TIME;
+	sound("poison");
 	loseLife(ghost);
 }
 
@@ -112,6 +118,7 @@ export function hurtGhost(ghost, from) {
 	if (!isAlive() || invulnerable > 0)
 		return false;
 
+	sound("hurt");
 	loseLife(ghost);
 	if (!isAlive())
 		return true;

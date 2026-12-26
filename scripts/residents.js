@@ -2,6 +2,7 @@
 // Добрые лечат, заколдованные (зелёные глаза, анимация *Evil) дают отраву. E — взять, Q — отказаться.
 
 import { face, isAlive, isHealthy, heal, poison } from "./ghost.js";
+import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
 
 const TALK_DISTANCE = 190;
@@ -75,9 +76,11 @@ export function updateResidents(runtime, ghost, dt) {
 			r.line = FULL;
 		} else if (takePressed) {
 			r.state = "flying";
+			sound("pop", 1.3);
 			r.line = THANKS[+r.isEvil];
 		} else if (refusePressed) {
 			r.state = "refused";
+			sound("pop");
 			r.line = REFUSED[+r.isEvil];
 		}
 	}

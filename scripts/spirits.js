@@ -4,6 +4,7 @@
 // Духи с тегами flier и walker не прячутся: patrol, стерегут небо или поле и встают на пути призрака
 
 import { face } from "./ghost.js";
+import { sound, vary } from "./audio.js";
 
 const PEEK_OFFSET = 66;     // насколько высовывается из-за дерева
 const PEEK_SPEED = 90;
@@ -80,6 +81,7 @@ export function evaporateAlong(a, b, radius) {
 		const t = Math.max(0, Math.min(1, ((s.inst.x - a.x) * lx + (s.inst.y - a.y) * ly) / len2));
 		if (distance(s.inst, { x: a.x + lx * t, y: a.y + ly * t }) < radius) {
 			enter(s, "vapor", VAPOR_TIME);
+			sound("poof", vary());
 			s.inst.colorRgb = [0.55, 1, 0.6];
 			hits.push({ x: s.inst.x, y: s.inst.y });
 		}
@@ -149,6 +151,7 @@ function update(s, ghost, dt) {
 				if (distance(ghost, home) < NOTICE_RADIUS && Math.random() < NOTICE_CHANCE) {
 					s.vx = s.vy = 0;
 					enter(s, "hunt", random(5, 8));
+					sound("woo", vary());
 				} else {
 					enter(s, "home", 0);
 				}

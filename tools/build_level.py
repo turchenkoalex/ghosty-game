@@ -137,7 +137,7 @@ main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),g
 KEYS=['W','A','S','D','E','Q','Space','Mouse']; CAPS=[keycap(k) for k in KEYS]; PN=panel()
 object_type('Keycap',{'Default':(CAPS,0)}); object_type('TitlePanel',{'Default':([PN],0)})
 cap=lambda k,x,y:inst('Keycap',x,y,CAPS[KEYS.index(k)],frame=KEYS.index(k))
-title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Кликни мышкой или нажми Enter'),
+title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Кликни мышкой или нажми Enter      M — звук'),
     cap('W',257,313),cap('A',223,349),cap('S',257,349),cap('D',291,349),cap('Mouse',373,334),cap('Space',446,334),cap('E',567,334),cap('Q',627,334)]
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
@@ -152,11 +152,14 @@ for n,u in(('Keyboard',1),('Mouse',2)): save(f'objectTypes/{n}.json',{"name":n,"
 p=load('project.c3proj')
 if not any(a['id']=='Mouse' for a in p['usedAddons']): p['usedAddons'].append({"type":"plugin","id":"Mouse","name":"Mouse","author":"Scirra","bundled":False})
 if not any(a['id']=='Text' for a in p['usedAddons']): p['usedAddons'].append({"type":"plugin","id":"Text","name":"Text","author":"Scirra","bundled":False})
+if not any(a['id']=='Audio' for a in p['usedAddons']): p['usedAddons'].append({"type":"plugin","id":"Audio","name":"Audio","author":"Scirra","bundled":False})
+save('objectTypes/Audio.json',{"name":"Audio","plugin-id":"Audio","sid":sid(),"singleglobal-inst":{"type":"Audio","properties":{"timescale-audio":"off","save-load":"all","play-in-background":False,"latency-hint":"interactive","enable-multiple-tags":True,"panning-model":"hrtf","distance-model":"inverse","listener-z-height":600,"reference-distance":600,"maximum-distance":10000,"roll-off-factor":1},"uid":3,"sid":sid(),"tags":""}})
+p['rootFileFolders']['sound']['items']=[{"name":f,"type":"audio/webm; codecs=opus","sid":sid(),"file-info":{"purpose":"none"}} for f in sorted(os.listdir('sounds')) if f.endswith('.webm')]
 p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"application/font-woff","sid":364018275930461,"file-info":{"purpose":"none"}}]
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse','Audio']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

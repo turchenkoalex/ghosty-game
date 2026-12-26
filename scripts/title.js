@@ -1,5 +1,7 @@
 // Стартовый экран: название и управление. Показывается один раз, до начала игры
 
+import { sound, music } from "./audio.js";
+
 const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel"];
 const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome"];
 const GHOST_Y = 212;
@@ -34,6 +36,8 @@ export function updateTitle(runtime, ghost, dt) {
 	if (isStarting) {
 		isStarted = true;
 		setupTitle(runtime);
+		sound("start");
+		music("forest");
 	}
 	return isStarting;
 }

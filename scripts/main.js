@@ -1,3 +1,4 @@
+import { setupAudio, updateAudio } from "./audio.js";
 import { setupGhost, updateGhost, hurtGhost } from "./ghost.js";
 import { setupSpirits, updateSpirits, findAttacker } from "./spirits.js";
 import { setupBeam, updateBeam, delayBeam } from "./beam.js";
@@ -15,7 +16,7 @@ runOnStartup(runtime => {
 	runtime.addEventListener("beforeprojectstart", () => {
 		// Срабатывает и при первом запуске, и при перезапуске уровня
 		runtime.getLayout("Layout 1").addEventListener("beforelayoutstart", () => {
-			for (const setup of [setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCamera, setupTitle, setupEnding])
+			for (const setup of [setupAudio, setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCamera, setupTitle, setupEnding])
 				setup(runtime);
 		});
 		runtime.addEventListener("tick", () => tick(runtime));
@@ -28,6 +29,7 @@ function tick(runtime) {
 		return;
 
 	const dt = runtime.dt;
+	updateAudio();
 	if (isTitle()) {
 		if (updateTitle(runtime, ghost, dt))
 			delayBeam();
