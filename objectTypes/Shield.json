@@ -1,7 +1,7 @@
 {
 	"name": "Shield",
 	"plugin-id": "Sprite",
-	"sid": 912381323017539,
+	"sid": 959849109850365,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5195559,
+						"imageSpriteId": 5858643,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6494468,
+						"imageSpriteId": 1916967,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6535384,
+						"imageSpriteId": 3640970,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 117666,
+						"imageSpriteId": 6188892,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 601461895223896,
+				"sid": 694054231308167,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

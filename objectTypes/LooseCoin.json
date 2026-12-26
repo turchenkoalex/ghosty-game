@@ -1,7 +1,7 @@
 {
 	"name": "LooseCoin",
 	"plugin-id": "Sprite",
-	"sid": 606083559763780,
+	"sid": 765579179485489,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1227128,
+						"imageSpriteId": 3730313,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4874828,
+						"imageSpriteId": 5195559,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6829887,
+						"imageSpriteId": 6494468,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6507005,
+						"imageSpriteId": 6535384,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 629378,
+						"imageSpriteId": 117666,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,13 +90,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2239674,
+						"imageSpriteId": 5937069,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 657809384024969,
+				"sid": 399859349660973,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

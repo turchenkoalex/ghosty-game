@@ -1,7 +1,7 @@
 {
 	"name": "Cloud",
 	"plugin-id": "Sprite",
-	"sid": 750969265922957,
+	"sid": 842210160001003,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4036942,
+						"imageSpriteId": 3492813,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 464797,
+						"imageSpriteId": 4409829,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,13 +48,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2688132,
+						"imageSpriteId": 2984220,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 792215511920827,
+				"sid": 497750812957774,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

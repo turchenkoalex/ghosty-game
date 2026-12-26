@@ -12,6 +12,7 @@ import { lab } from "./lab.js";
 import { shop } from "./shop.js";
 import { loadCoins } from "./coins.js";
 import { loadGoods } from "./goods.js";
+import { setupPause, updatePause } from "./pause.js";
 import { setupOutfit, updateOutfit } from "./outfit.js";
 
 const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab, "Shop": shop };
@@ -32,7 +33,7 @@ runOnStartup(runtime => {
 function setup(runtime, next) {
 	level = next;
 	// Экрану без игры (магазину) не нужны жизни, луч и полоска пути
-	const play = level.isScreen ? [[], []] : [[setupGhost, setupBeam, setupSparks], [setupProgress, setupCheckpoint, setupCamera]];
+	const play = level.isScreen ? [[], []] : [[setupGhost, setupBeam, setupSparks], [setupProgress, setupCheckpoint, setupCamera, setupPause]];
 	for (const init of [setupAudio, setupSpeech, ...play[0], ...level.before, ...play[1], setupOutfit, ...level.after])
 		init(runtime, level);
 	level.start(runtime);
@@ -43,6 +44,8 @@ function tick(runtime) {
 	if (!ghost)
 		return;
 	updateAudio();
+	if (!level.isScreen && updatePause(runtime))
+		return;
 	level.tick(runtime, ghost, runtime.dt);
 	updateOutfit(ghost, runtime.dt);
 }

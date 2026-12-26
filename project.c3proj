@@ -144,6 +144,11 @@
 			"ShopCard",
 			"ShopPanel",
 			"Stall",
+			"PauseIcon",
+			"PauseShade",
+			"PausePanel",
+			"PauseOption",
+			"PauseText",
 			"Pet",
 			"Outfit",
 			"Shield",
@@ -463,6 +468,22 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "menuinput.js",
+					"type": "application/javascript",
+					"sid": 225426588112334,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "pause.js",
+					"type": "application/javascript",
+					"sid": 990422026759705,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -472,7 +493,7 @@
 				{
 					"name": "beam.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 452571232361875,
+					"sid": 458696496420867,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -480,7 +501,7 @@
 				{
 					"name": "boss.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 947800126800026,
+					"sid": 656493862123860,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -488,7 +509,7 @@
 				{
 					"name": "bossdie.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 296070795927356,
+					"sid": 862073018834385,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -496,7 +517,7 @@
 				{
 					"name": "bosshit.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 650958835603991,
+					"sid": 483968510729487,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -504,7 +525,7 @@
 				{
 					"name": "button.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 601902060157168,
+					"sid": 754569008842438,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -512,7 +533,7 @@
 				{
 					"name": "caw.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 616491950744590,
+					"sid": 733165452340365,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -520,7 +541,7 @@
 				{
 					"name": "charge.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 705861424712701,
+					"sid": 999669343361260,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -528,7 +549,7 @@
 				{
 					"name": "city.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 703636708552016,
+					"sid": 463983285279946,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -536,7 +557,7 @@
 				{
 					"name": "clank.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 456174416246985,
+					"sid": 878013931455093,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -544,7 +565,7 @@
 				{
 					"name": "coin.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 729387414626993,
+					"sid": 286990928047610,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -552,7 +573,7 @@
 				{
 					"name": "crash.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 815506911888853,
+					"sid": 704109660204947,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -560,7 +581,7 @@
 				{
 					"name": "death.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 914752465808614,
+					"sid": 158129141065628,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -568,7 +589,7 @@
 				{
 					"name": "door.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 460071080239377,
+					"sid": 461351836293079,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -576,7 +597,7 @@
 				{
 					"name": "forest.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 766860512547110,
+					"sid": 797669785865555,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -584,7 +605,7 @@
 				{
 					"name": "heal.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 620832641109087,
+					"sid": 169285380453974,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -592,7 +613,7 @@
 				{
 					"name": "home.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 645423580372606,
+					"sid": 572593841405316,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -600,7 +621,7 @@
 				{
 					"name": "hurt.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 543758988902553,
+					"sid": 133453253890185,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -608,7 +629,7 @@
 				{
 					"name": "lab.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 703777155527214,
+					"sid": 504780671496596,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -616,7 +637,7 @@
 				{
 					"name": "net.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 345598718347896,
+					"sid": 775814656937370,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -624,7 +645,7 @@
 				{
 					"name": "poison.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 371365337017312,
+					"sid": 335434683246121,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -632,7 +653,7 @@
 				{
 					"name": "poof.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 325359238522967,
+					"sid": 453012916652404,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -640,7 +661,7 @@
 				{
 					"name": "pop.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 769335687108050,
+					"sid": 532995833478461,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -648,7 +669,7 @@
 				{
 					"name": "rain.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 376217651001200,
+					"sid": 971048014298442,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -656,7 +677,7 @@
 				{
 					"name": "roar.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 978909444294198,
+					"sid": 109436797462703,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -664,7 +685,7 @@
 				{
 					"name": "saved.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 955375463156457,
+					"sid": 833324385563355,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -672,7 +693,7 @@
 				{
 					"name": "spit.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 469607969927799,
+					"sid": 494247760794830,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -680,7 +701,7 @@
 				{
 					"name": "start.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 487625221044426,
+					"sid": 982300546875152,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -688,7 +709,7 @@
 				{
 					"name": "talk.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 507087134372529,
+					"sid": 793120877841159,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -696,7 +717,7 @@
 				{
 					"name": "throw.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 770223634633888,
+					"sid": 363351169032806,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -704,7 +725,7 @@
 				{
 					"name": "thunder.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 843857759343405,
+					"sid": 460573720198799,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -712,7 +733,7 @@
 				{
 					"name": "trap.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 560312573791446,
+					"sid": 329417330353719,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -720,7 +741,7 @@
 				{
 					"name": "vacuum.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 985704758925776,
+					"sid": 207796350536371,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -728,7 +749,7 @@
 				{
 					"name": "woo.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 424944311020305,
+					"sid": 104451449972826,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -736,7 +757,7 @@
 				{
 					"name": "zap.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 352882980377734,
+					"sid": 495247836998311,
 					"file-info": {
 						"purpose": "none"
 					}

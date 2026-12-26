@@ -1,7 +1,7 @@
 {
 	"name": "PathHome",
 	"plugin-id": "Sprite",
-	"sid": 977912926546789,
+	"sid": 112234013809253,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6050240,
+						"imageSpriteId": 3847149,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 777672478505465,
+				"sid": 584329753519357,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2561968,
+						"imageSpriteId": 4707610,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 259515973317357,
+				"sid": 709534243399661,
 				"name": "City",
 				"isLooping": false,
 				"isPingPong": false,
@@ -70,13 +70,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4675926,
+						"imageSpriteId": 3785944,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 913608155304873,
+				"sid": 705804498407650,
 				"name": "Lab",
 				"isLooping": false,
 				"isPingPong": false,

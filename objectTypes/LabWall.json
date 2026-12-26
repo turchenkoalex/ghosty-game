@@ -1,7 +1,7 @@
 {
 	"name": "LabWall",
 	"plugin-id": "Sprite",
-	"sid": 817719247943814,
+	"sid": 213627716549761,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2924421,
+						"imageSpriteId": 1052190,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3189900,
+						"imageSpriteId": 409853,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 720239449669804,
+				"sid": 696221234614900,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

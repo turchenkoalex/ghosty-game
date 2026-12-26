@@ -1,7 +1,7 @@
 {
 	"name": "Spark",
 	"plugin-id": "Sprite",
-	"sid": 658999966496035,
+	"sid": 120114299821205,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 683137,
+						"imageSpriteId": 1677388,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 279719330813338,
+				"sid": 222454922485281,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2240907,
+						"imageSpriteId": 2226161,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 839327802575890,
+				"sid": 922082079981897,
 				"name": "pink",
 				"isLooping": false,
 				"isPingPong": false,
@@ -70,13 +70,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2389372,
+						"imageSpriteId": 4379162,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 901181688438371,
+				"sid": 335415647520024,
 				"name": "gold",
 				"isLooping": false,
 				"isPingPong": false,
@@ -95,13 +95,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2570384,
+						"imageSpriteId": 5180549,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 891087684211578,
+				"sid": 123441826504357,
 				"name": "blue",
 				"isLooping": false,
 				"isPingPong": false,

@@ -72,7 +72,7 @@ def build(ctx):
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)
     hud=[inst('Life',34+i*42,34,g.L) for i in range(4)]+[inst('CoinPlate',185,34,g.CP),inst('CoinIcon',164,34,C(18,18)),T('CoinText',214,34,60,34,26,'fff6e4','0',align='left'),inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,C(20,19),anim='Lab'),inst('PathGhost',516,28,g.PG),
         T('Toast',656,72,300,36,20,'a3563f','Путь сохранён'),inst('NamePlate',VIEW/2,128,C(210,62),anim='Wide'),T('TitleName',VIEW/2,112,600,90,66,'a3563f','Лаборатория'),T('TitleSub',VIEW/2,162,600,44,26,'5a4148','Уровень 3. Побег!'),
-        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Свобода!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Все призраки снова на воле\nEnter — выбор уровня')]
+        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Свобода!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Все призраки снова на воле\nEnter — выбор уровня')]+g.pause_ui()
     back=g.tiles('FarHall',far,.5,width=W); back['isTransparent']=False
     layout=copy.deepcopy({k:v for k,v in g.layout.items() if k!='layers'}); layout.update(name='Layout 3',sid=g.sid(),width=W,height=H)
     main=copy.deepcopy(g.main); main.update(sid=g.sid(),instances=play)

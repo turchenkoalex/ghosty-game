@@ -117,6 +117,9 @@ def button(w,active):
     c=plate(w,19,'6fcf8a' if active else 'd9cdbd','2f6b52' if active else '9a8890')
     c.rect(4,1,w-8,1,'b8f3bc' if active else 'ebe2d5'); c.rect(4,16,w-8,1,'4aa86c' if active else 'c2b3a4'); return c
 
+def pause_icon():
+    c=plate(18,18); c.rect(6,5,2,8,INK); c.rect(10,5,2,8,INK); return c
+
 def awning(c,x,y,w,h=9):
     for i in range(w):
         k=i//8%2; c.rect(x+i,y,1,h-1+(i%8 in(2,3,4,5)),CREAM if k else 'cf5c54')

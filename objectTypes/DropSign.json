@@ -1,7 +1,7 @@
 {
 	"name": "DropSign",
 	"plugin-id": "Sprite",
-	"sid": 667391199410449,
+	"sid": 815241281883537,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3884215,
+						"imageSpriteId": 5958173,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 268244755709446,
+				"sid": 353356927351647,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

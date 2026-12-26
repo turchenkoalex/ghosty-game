@@ -5,10 +5,10 @@ import { getCoins, spendCoins, setupCoins, updateCoins } from "./coins.js";
 import { tryOn } from "./outfit.js";
 import { setupSparks, updateSparks, burst } from "./sparks.js";
 import { sayAt } from "./speech.js";
+import { createMenuInput, isOver } from "./menuinput.js";
 import { sound } from "./audio.js";
 
 const EXIT_LAYOUT = "Layout 1";    // стартовый экран
-const LAYER = "HUD";
 const BUBBLE = { x: 170, y: 62 };
 const KEYS = {
 	left: ["ArrowLeft", "KeyA"], right: ["ArrowRight", "KeyD"], up: ["ArrowUp", "KeyW"], down: ["ArrowDown", "KeyS"],
@@ -26,8 +26,7 @@ let cards, keeper, texts, buyButton, backButton, home;
 let selected = 0;
 let clock = 0;
 let line = HELLO;
-let mouse = { x: null, y: null };
-let held = null;                   // null: первый кадр, клавиши со стартового экрана не считаются
+let readKeys;
 
 export const shop = {
 	isScreen: true,
@@ -70,27 +69,17 @@ function setupShop(runtime) {
 	ghost.behaviors["8Direction"].isEnabled = false;
 	home = { x: ghost.x, y: ghost.y };
 	line = HELLO;
-	held = null;
+	readKeys = createMenuInput(KEYS);
 }
 
-const isOver = (inst, x, y) => Math.abs(x - inst.x) < Math.abs(inst.width) / 2 && Math.abs(y - inst.y) < inst.height / 2;
-
 function readInput(runtime) {
-	const down = new Set(Object.values(KEYS).flat().filter(code => runtime.keyboard.isKeyDown(code)));
-	if (runtime.mouse.isMouseButtonDown(0))
-		down.add("click");
-	const fresh = code => held !== null && down.has(code) && !held.has(code);
-	const x = runtime.mouse.getMouseX(LAYER);
-	const y = runtime.mouse.getMouseY(LAYER);
-	const input = Object.fromEntries(Object.entries(KEYS).map(([name, codes]) => [name, codes.some(fresh)]));
-	const isClick = fresh("click");
-	const pointed = cards.findIndex(c => isOver(c.card, x, y));
+	const input = readKeys(runtime);
+	const { pointer } = input;
+	const pointed = cards.findIndex(c => isOver(c.card, pointer));
 	// Мышь выбирает, только когда двигается или щёлкает, иначе она мешала бы стрелкам
-	input.pointed = pointed >= 0 && (isClick || x !== mouse.x || y !== mouse.y) ? pointed : null;
-	input.act ||= isClick && isOver(buyButton, x, y);
-	input.exit ||= isClick && isOver(backButton, x, y);
-	mouse = { x, y };
-	held = down;
+	input.pointed = pointed >= 0 && (pointer.isClick || pointer.isMoved) ? pointed : null;
+	input.act ||= pointer.isClick && isOver(buyButton, pointer);
+	input.exit ||= pointer.isClick && isOver(backButton, pointer);
 	return input;
 }
 

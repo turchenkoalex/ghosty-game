@@ -82,7 +82,7 @@ def build(ctx):
     coins=T('CoinText',214,34,60,34,26,'fff6e4','0',align='left')
     hud=[inst('Life',34+i*42,34,g.L) for i in range(4)]+[inst('CoinPlate',185,34,g.CP),inst('CoinIcon',164,34,gifts['Coin'][0][0]),coins,inst('PathBar',656,34,g.PB),inst('PathFill',516,34,g.PF,origin=(0,.5)),inst('PathHome',812,28,g.CG,anim='City'),inst('PathGhost',516,28,g.PG),
         T('Toast',656,72,300,36,20,'fff6e4','Путь сохранён'),inst('NamePlate',VIEW/2,128,plate),T('TitleName',VIEW/2,112,600,90,66,'a3563f','Город'),T('TitleSub',VIEW/2,162,600,44,26,'5a4148','Уровень 2'),
-        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Пойман!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Охотник везёт призрака в лабораторию\nEnter — бежать!')]
+        dim,T('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Пойман!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','Охотник везёт призрака в лабораторию\nEnter — бежать!')]+g.pause_ui()
     tile=lambda n,c,p:g.tiles(n,c,p,width=W); sky_layer=tile('CitySky',sky_,0); sky_layer.update(name='Sky',isTransparent=False)
     layout=copy.deepcopy({k:v for k,v in g.layout.items() if k!='layers'})
     layout.update(name='Layout 2',sid=g.sid(),width=W,height=H)

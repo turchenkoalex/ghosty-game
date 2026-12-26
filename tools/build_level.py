@@ -4,7 +4,7 @@ Layout 3 (лаборатория) собирает lab.py, Shop (магазин)
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 import city,lab,shop
-from shop_art import OUTFITS,outfit,shield,plush,shop_sign
+from shop_art import OUTFITS,outfit,shield,plush,shop_sign,plate,button,pause_icon
 from city_art import coin
 from art import *
 from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel,crow,crow_sign
@@ -79,7 +79,17 @@ def dressed(ghost):
     x,y=ghost['world']['x'],ghost['world']['y']
     return [inst('Pet',x,y,C(30,32),visible=False),ghost,inst('Outfit',x,y,C(72,72),anim='scarf',visible=False),inst('Shield',x,y,C(64,64),visible=False)]
 
+def pause_ui():
+    """Кнопка паузы и меню, последними в слое HUD; показывает их pause.js"""
+    shade=inst('PauseShade',VIEW/2,H/2,DM,visible=False); shade['world'].update(width=VIEW,height=H,color=[1,1,1,.6])
+    t=lambda y,size,color,v,h=40:text_inst('PauseText',VIEW/2,y,360,h,size,color,v)
+    return [inst('PauseIcon',830,456,PI_),shade,inst('PausePanel',VIEW/2,236,PP,visible=False),t(150,42,'a3563f','Пауза',56)]+[inst('PauseOption',VIEW/2,y,PO[0],visible=False) for y in(212,264)]+[
+        t(211,21,'5a4148','Продолжить'),t(263,21,'5a4148','Выйти в меню'),t(320,17,'5a4148','Монетки и покупки сохранятся,\nуровень начнётся сначала',62)]
+
 # ---- графика
+PP=plate(190,124,cut=4); PO=[button(150,a) for a in(True,False)]; PI_=pause_icon()
+for n,f in(('PauseIcon',[PI_]),('PausePanel',[PP]),('PauseOption',PO)): object_type(n,{'Default':(f,0)})
+save('objectTypes/PauseText.json',{"name":"PauseText","plugin-id":"Text","sid":sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
 COIN=[coin(i) for i in range(6)]; CP=C(46,17); CP.rect(1,1,44,15,'5a4760'); CP.outline('2f2338')      # подложка счётчика: фон то тёмный, то светлый
 for n,f,v in(('LooseCoin',COIN,9),('CoinIcon',COIN[:1],0),('CoinPlate',[CP],0),('Shield',[shield(i) for i in range(4)],6),('Pet',[plush(i) for i in range(4)],5)): object_type(n,{'Default':(f,v)})
 object_type('Outfit',{k:([outfit(k,i) for i in range(16)],0) for k in OUTFITS})
@@ -105,7 +115,7 @@ BOSS=[boss(i) for i in range(6)]; ORB=[orb(i) for i in range(4)]
 object_type('Boss',{'Idle':(BOSS,8),'Angry':([boss(i,True) for i in range(6)],12)}); object_type('Orb',{'Default':(ORB,10)})
 PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
 object_type('PathFill',{'Default':([PF],0)},(0,.5))
-for n,c in(('PathBar',PB),('PathGhost',PG),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
+for n,c in(('PathBar',PB),('PathGhost',PG),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM),('PauseShade',DM)): object_type(n,{'Default':([c],0)})
 
 CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0),'Lab':([lab.lab_goal()],0)})
 
@@ -172,7 +182,7 @@ main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),*
 KEYS=['W','A','S','D','E','Q','Space','Mouse']; CAPS=[keycap(k) for k in KEYS]; PN=panel()
 object_type('Keycap',{'Default':(CAPS,0)}); object_type('TitlePanel',{'Default':([PN],0)})
 cap=lambda k,x,y:inst('Keycap',x,y,CAPS[KEYS.index(k)],frame=KEYS.index(k))
-title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбор: клик или клавиши 1–4      M — звук'),
+title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбор: клик или клавиши 1–4      Esc — пауза      M — звук'),
     cap('W',257,313),cap('A',223,349),cap('S',257,349),cap('D',291,349),cap('Mouse',373,334),cap('Space',446,334),cap('E',567,334),cap('Q',627,334)]
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
 CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]+[lab.lab_card(a) for a in(False,True)]
@@ -181,7 +191,7 @@ title+=[inst('LevelCard',x,192,CARDS[f],anim=k) for k,x,f in(('Forest',214,0),('
 SS=[shop_sign(a) for a in(False,True)]; object_type('ShopSign',{'Default':(SS,0)}); title+=[inst('ShopSign',672,72,SS[0]),text('ShopSignText',690,81,130,34,22,'5a4148','4  Магазин')]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
-hud=[inst('Life',34+i*42,34,L) for i in range(4)]+[inst('CoinPlate',185,34,CP),inst('CoinIcon',164,34,COIN[0]),text('CoinText',214,34,60,34,26,'fff6e4','0'),inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — дальше, в город')]
+hud=[inst('Life',34+i*42,34,L) for i in range(4)]+[inst('CoinPlate',185,34,CP),inst('CoinIcon',164,34,COIN[0]),text('CoinText',214,34,60,34,26,'fff6e4','0'),inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — дальше, в город')]+pause_ui()
 def cover(name,c): i=inst(name,VIEW/2,H/2,c); i['world'].update(width=VIEW,height=H); return i
 sky_layer=tiles('Sky',S,0); sky_layer['instances']+=[inst('SunRays',192,252,RY),inst('Rainbow',520,300,RB)]
 weather=[cover('StormShade',SH),inst('Bolt',427,190,BO),cover('Flash',FL)]+[inst('StormCloud',x,46-8*(n%2),SC[n%2],frame=n%2) for n,x in enumerate((60,300,540,790))]
@@ -214,7 +224,7 @@ for i,s in enumerate(scripts):
     if any(s['sid']==o['sid'] for o in scripts[:i]): s['sid']=sid()
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+SHOP_TYPES+['Pet','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
 p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Shop']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])

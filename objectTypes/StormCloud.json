@@ -1,7 +1,7 @@
 {
 	"name": "StormCloud",
 	"plugin-id": "Sprite",
-	"sid": 654335082758782,
+	"sid": 481784518344113,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1826054,
+						"imageSpriteId": 1784877,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4909882,
+						"imageSpriteId": 2849288,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 765867819274687,
+				"sid": 981243809322440,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

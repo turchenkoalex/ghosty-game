@@ -1,0 +1,10 @@
+{
+	"name": "PauseText",
+	"plugin-id": "Text",
+	"sid": 538889117692850,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

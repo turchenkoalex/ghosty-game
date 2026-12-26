@@ -1,7 +1,7 @@
 {
 	"name": "CoinPlate",
 	"plugin-id": "Sprite",
-	"sid": 587252829045389,
+	"sid": 529199866759897,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 887351,
+						"imageSpriteId": 313455,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 131917997304962,
+				"sid": 709578908166109,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "Robot",
 	"plugin-id": "Sprite",
-	"sid": 335803154560933,
+	"sid": 139523033442567,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -9,6 +9,73 @@
 	"effectTypes": [],
 	"animations": {
 		"items": [
+			{
+				"frames": [
+					{
+						"width": 60,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1474154,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4772460,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 440798,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6029726,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 890452603081857,
+				"name": "Drone",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 10
+			},
 			{
 				"frames": [
 					{
@@ -69,7 +136,7 @@
 					}
 				],
 				"sid": 322281321619335,
-				"name": "Drone",
+				"name": "DroneAct",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -136,7 +203,7 @@
 					}
 				],
 				"sid": 760595922282993,
-				"name": "DroneAct",
+				"name": "Catcher",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -203,7 +270,7 @@
 					}
 				],
 				"sid": 321016690611723,
-				"name": "Catcher",
+				"name": "CatcherAct",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -270,7 +337,7 @@
 					}
 				],
 				"sid": 791863242259639,
-				"name": "CatcherAct",
+				"name": "Claw",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -337,7 +404,7 @@
 					}
 				],
 				"sid": 115702440600721,
-				"name": "Claw",
+				"name": "ClawAct",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -404,7 +471,7 @@
 					}
 				],
 				"sid": 721451267816222,
-				"name": "ClawAct",
+				"name": "Zapper",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -471,73 +538,6 @@
 					}
 				],
 				"sid": 195313430486651,
-				"name": "Zapper",
-				"isLooping": true,
-				"isPingPong": false,
-				"repeatCount": 1,
-				"repeatTo": 0,
-				"speed": 10
-			},
-			{
-				"frames": [
-					{
-						"width": 60,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 4498177,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 60,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 6954217,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 60,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 1553876,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 60,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 394476,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					}
-				],
-				"sid": 694655169430511,
 				"name": "ZapperAct",
 				"isLooping": true,
 				"isPingPong": false,

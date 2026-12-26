@@ -1,7 +1,7 @@
 {
 	"name": "LevelCard",
 	"plugin-id": "Sprite",
-	"sid": 946911597489700,
+	"sid": 929362585565743,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1772422,
+						"imageSpriteId": 2723012,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6069739,
+						"imageSpriteId": 436533,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 703940606350234,
+				"sid": 698375387535450,
 				"name": "Forest",
 				"isLooping": false,
 				"isPingPong": false,
@@ -59,7 +59,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3657774,
+						"imageSpriteId": 378384,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -73,13 +73,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5656493,
+						"imageSpriteId": 3819087,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 903378228694112,
+				"sid": 244343818876661,
 				"name": "City",
 				"isLooping": false,
 				"isPingPong": false,
@@ -98,7 +98,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2340555,
+						"imageSpriteId": 3415079,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -112,13 +112,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6335110,
+						"imageSpriteId": 6503881,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 911906060543126,
+				"sid": 602248675176337,
 				"name": "Lab",
 				"isLooping": false,
 				"isPingPong": false,

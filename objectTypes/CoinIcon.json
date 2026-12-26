@@ -1,7 +1,7 @@
 {
 	"name": "CoinIcon",
 	"plugin-id": "Sprite",
-	"sid": 336389797578262,
+	"sid": 125129985031900,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4061480,
+						"imageSpriteId": 957543,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 527407879097371,
+				"sid": 457396690236217,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
