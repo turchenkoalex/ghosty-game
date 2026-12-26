@@ -149,6 +149,11 @@ def glow(i):
         a=k*math.pi/4+i*.4
         for q in range(int(r),int(r)+3): c.put(13.5+math.cos(a)*q,13.5+math.sin(a)*q,'c6ffb4')
     return c
+# цвета луча из магазина: контур, основной, светлый, сердцевина
+RAYS={'pink':('c9507f','ff8fb8','ffd0e2','fff6fa'),'gold':('c98a2e','ffc93c','ffe99a','fffbe8'),'blue':('3a7fc4','6fc4ff','c0ecff','f4fcff')}
+def tint(c,ray):
+    """Копия луча, вспышки или искры в другом цвете"""
+    m=dict(zip(map(hx,('3fae68','7be87f','c6ffb4','f6ffec')),map(hx,RAYS[ray]))); n=C(c.w,c.h); n.p=[[m.get(v,v) for v in r] for r in c.p]; return n
 def spark():
     c=C(6,6); c.rect(2,0,2,6,'7be87f'); c.rect(0,2,6,2,'7be87f'); c.rect(2,2,2,2,'f6ffec'); return c
 # ---- злые духи животных, 40x44, лицом вправо

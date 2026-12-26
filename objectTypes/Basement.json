@@ -1,7 +1,7 @@
 {
 	"name": "Basement",
 	"plugin-id": "Sprite",
-	"sid": 532146497731089,
+	"sid": 473850713302555,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3428786,
+						"imageSpriteId": 4913513,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1119768,
+						"imageSpriteId": 4542181,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 896982659976656,
+				"sid": 213627716549761,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

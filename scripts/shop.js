@@ -1,6 +1,6 @@
-// Магазин енота: улучшения и наряды за монетки. Мышь, стрелки и Enter; наряд сразу примеряется на призрака
+// Магазин енота: улучшения, наряды, цвета луча и плюшевый друг за монетки. Мышь, стрелки и Enter; вещь сразу примеряется на призрака
 
-import { GOODS, has, own, wear, wornOutfit, isLocked } from "./goods.js";
+import { GOODS, has, own, wear, wornIn, isLocked } from "./goods.js";
 import { getCoins, spendCoins, setupCoins, updateCoins } from "./coins.js";
 import { tryOn } from "./outfit.js";
 import { setupSparks, updateSparks, burst } from "./sparks.js";
@@ -9,14 +9,16 @@ import { sound } from "./audio.js";
 
 const EXIT_LAYOUT = "Layout 1";    // стартовый экран
 const LAYER = "HUD";
-const COLUMNS = 5;                 // товаров в первом ряду
 const BUBBLE = { x: 170, y: 62 };
 const KEYS = {
 	left: ["ArrowLeft", "KeyA"], right: ["ArrowRight", "KeyD"], up: ["ArrowUp", "KeyW"], down: ["ArrowDown", "KeyS"],
 	act: ["Enter", "Space", "KeyE"], exit: ["Escape", "KeyQ"]
 };
 const HELLO = "Заходи, зелёный! Примерка бесплатно.";
-const THANKS = { outfit: "Тебе очень идёт!", upgrade: "Отличный выбор! Пригодится в пути." };
+const THANKS = { outfit: "Тебе очень идёт!", beam: "Ух, какой цвет! Блеск!", pet: "Береги его, он боится стирки." };
+const THANKS_UPGRADE = "Отличный выбор! Пригодится в пути.";
+// Слова для слота: [что сделать, что отменить, подпись на карточке]
+const WORDS = { outfit: ["надеть", "снять", "надето"], beam: ["включить", "выключить", "включён"], pet: ["позвать", "отпустить", "рядом"] };
 const POOR = "Монеток маловато. Загляни в лабораторию, там их полно!";
 const LOCKED = "Это трофей. Сперва победи хозяина!";
 
@@ -92,12 +94,18 @@ function readInput(runtime) {
 	return input;
 }
 
+// Ближайшая карточка в соседнем ряду, dir: 1 вниз, -1 вверх
+function neighbour(dir) {
+	const from = cards[selected].card;
+	const others = cards.filter(c => (c.card.y - from.y) * dir > 10);
+	const far = c => Math.abs(c.card.y - from.y) * 10 + Math.abs(c.card.x - from.x);
+	return others.length ? cards.indexOf(others.reduce((a, b) => far(b) < far(a) ? b : a)) : selected;
+}
+
 function move({ left, right, up, down, pointed }) {
 	let next = pointed ?? selected + right - left;
-	if (down && selected < COLUMNS)
-		next = selected + COLUMNS;
-	if (up && selected >= COLUMNS)
-		next = selected - COLUMNS;
+	if (up || down)
+		next = neighbour(down ? 1 : -1);
 	next = Math.max(0, Math.min(GOODS.length - 1, next));
 	if (next === selected)
 		return;
@@ -105,11 +113,13 @@ function move({ left, right, up, down, pointed }) {
 	sound("pop", 1.5);
 }
 
+const isWorn = item => Boolean(item.slot) && wornIn(item.slot) === item.id;
+
 function act(runtime, ghost) {
 	const { item, icon } = cards[selected];
 	if (has(item.id)) {
-		if (item.outfit) {
-			wear(wornOutfit() === item.id ? null : item.id);
+		if (item.slot) {
+			wear(item.slot, isWorn(item) ? null : item.id);
 			sound("pop", 1.2);
 		}
 	} else if (isLocked(item)) {
@@ -120,7 +130,7 @@ function act(runtime, ghost) {
 		sound("pop", 0.6);
 	} else {
 		own(item);
-		line = item.outfit ? THANKS.outfit : THANKS.upgrade;
+		line = THANKS[item.slot] ?? THANKS_UPGRADE;
 		sound("heal");
 		burst(runtime, ghost.x, ghost.y, 24);
 	}
@@ -143,21 +153,22 @@ function show() {
 		const isShut = isLocked(item) && !has(item.id);
 		card.animationFrame = i === selected ? 1 : 0;
 		icon.colorRgb = isShut ? [0.35, 0.3, 0.38] : [1, 1, 1];
-		setText(price, has(item.id) ? wornOutfit() === item.id ? "надето" : "куплено" : isShut ? "трофей" : String(item.price));
+		setText(price, has(item.id) ? isWorn(item) ? WORDS[item.slot][2] : "куплено" : isShut ? "трофей" : String(item.price));
 	});
 
 	const { item } = cards[selected];
 	const isOwned = has(item.id);
 	const isShut = isLocked(item) && !isOwned;
 	const lack = item.price - getCoins();
-	const isActive = isOwned ? Boolean(item.outfit) : !isShut && lack <= 0;
+	const isActive = isOwned ? Boolean(item.slot) : !isShut && lack <= 0;
 	setText(texts.name, item.name);
 	setText(texts.about, isShut ? item.locked : item.about);
 	setText(texts.buy, isOwned
-		? !item.outfit ? "Уже твоё" : wornOutfit() === item.id ? "Enter — снять" : "Enter — надеть"
+		? !item.slot ? "Уже твоё" : `Enter — ${WORDS[item.slot][isWorn(item) ? 1 : 0]}`
 		: isShut ? "Ещё не продаётся" : lack > 0 ? `Не хватает: ${plural(lack)}` : `Enter — купить за ${item.price}`);
 	buyButton.animationFrame = isActive ? 0 : 1;
 
-	// Некупленный наряд примеряется, купленный показан как есть: надет или снят
-	tryOn({ outfit: item.outfit && !isOwned ? item.id : wornOutfit(), bubble: item.id === "bubble" || has("bubble") });
+	// Некупленная вещь примеряется, купленная показана как есть: надета или снята
+	const fit = slot => item.slot === slot && !isOwned ? item.id : wornIn(slot);
+	tryOn({ outfit: fit("outfit"), pet: fit("pet"), bubble: item.id === "bubble" || has("bubble") });
 }

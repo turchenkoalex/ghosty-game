@@ -1,7 +1,7 @@
 {
 	"name": "Prisoner",
 	"plugin-id": "Sprite",
-	"sid": 721709611812796,
+	"sid": 890452603081857,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5455569,
+						"imageSpriteId": 3127039,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1507395,
+						"imageSpriteId": 1894636,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5733553,
+						"imageSpriteId": 1325941,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5725381,
+						"imageSpriteId": 4967101,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4750379,
+						"imageSpriteId": 1343327,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,7 +90,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4318352,
+						"imageSpriteId": 5045795,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -104,7 +104,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2055530,
+						"imageSpriteId": 1005019,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -118,13 +118,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3543046,
+						"imageSpriteId": 3488800,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 408150880080815,
+				"sid": 573844451526608,
 				"name": "Sunny",
 				"isLooping": true,
 				"isPingPong": false,
@@ -143,7 +143,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6549962,
+						"imageSpriteId": 6991080,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -157,7 +157,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5650171,
+						"imageSpriteId": 3120169,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -171,7 +171,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3633213,
+						"imageSpriteId": 2964006,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -185,7 +185,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3443247,
+						"imageSpriteId": 2279140,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -199,7 +199,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2381531,
+						"imageSpriteId": 5207299,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -213,7 +213,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4243770,
+						"imageSpriteId": 3191074,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -227,7 +227,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 919834,
+						"imageSpriteId": 415427,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -241,13 +241,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5714371,
+						"imageSpriteId": 6063831,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 310149011453847,
+				"sid": 964182052271465,
 				"name": "SunnyFree",
 				"isLooping": true,
 				"isPingPong": false,
@@ -266,7 +266,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4793534,
+						"imageSpriteId": 5390997,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -280,7 +280,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 233139,
+						"imageSpriteId": 2169035,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -294,7 +294,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3907846,
+						"imageSpriteId": 6977671,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -308,7 +308,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6423233,
+						"imageSpriteId": 6730590,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -322,7 +322,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 476199,
+						"imageSpriteId": 2327279,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -336,7 +336,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4197462,
+						"imageSpriteId": 6430024,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -350,7 +350,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1897995,
+						"imageSpriteId": 3430687,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -364,13 +364,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3404613,
+						"imageSpriteId": 4716983,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 922047389866404,
+				"sid": 746007250143158,
 				"name": "Rose",
 				"isLooping": true,
 				"isPingPong": false,
@@ -389,7 +389,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4618604,
+						"imageSpriteId": 6692031,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -403,7 +403,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6998336,
+						"imageSpriteId": 5289376,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -417,7 +417,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2920668,
+						"imageSpriteId": 800285,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -431,7 +431,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2142472,
+						"imageSpriteId": 728425,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -445,7 +445,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 888760,
+						"imageSpriteId": 6044193,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -459,7 +459,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 746875,
+						"imageSpriteId": 1529319,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -473,7 +473,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5788456,
+						"imageSpriteId": 2342234,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -487,13 +487,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6358703,
+						"imageSpriteId": 3571189,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 312559828887983,
+				"sid": 242172365173089,
 				"name": "RoseFree",
 				"isLooping": true,
 				"isPingPong": false,
@@ -512,7 +512,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1553083,
+						"imageSpriteId": 2469185,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -526,7 +526,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5093885,
+						"imageSpriteId": 4720740,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -540,7 +540,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4311081,
+						"imageSpriteId": 6191355,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -554,7 +554,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1693840,
+						"imageSpriteId": 5478018,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -568,7 +568,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4376070,
+						"imageSpriteId": 2304598,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -582,7 +582,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3327967,
+						"imageSpriteId": 2070077,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -596,7 +596,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4477417,
+						"imageSpriteId": 1866487,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -610,13 +610,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3124482,
+						"imageSpriteId": 929011,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 362015326321399,
+				"sid": 912566052991937,
 				"name": "Lilac",
 				"isLooping": true,
 				"isPingPong": false,
@@ -635,7 +635,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3117645,
+						"imageSpriteId": 4130068,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -649,7 +649,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5625029,
+						"imageSpriteId": 495242,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -663,7 +663,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5016199,
+						"imageSpriteId": 6287010,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -677,7 +677,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6451384,
+						"imageSpriteId": 4396211,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -691,7 +691,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6616826,
+						"imageSpriteId": 2627680,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -705,7 +705,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 641077,
+						"imageSpriteId": 6705186,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -719,7 +719,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2960826,
+						"imageSpriteId": 6901434,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -733,13 +733,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 534517,
+						"imageSpriteId": 1810505,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 149763460159766,
+				"sid": 712113679624746,
 				"name": "LilacFree",
 				"isLooping": true,
 				"isPingPong": false,
@@ -758,7 +758,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5222164,
+						"imageSpriteId": 730197,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -772,7 +772,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1582937,
+						"imageSpriteId": 4719713,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -786,7 +786,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1338868,
+						"imageSpriteId": 2746258,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -800,7 +800,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2495144,
+						"imageSpriteId": 2949319,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -814,7 +814,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4035566,
+						"imageSpriteId": 2583415,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -828,7 +828,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 461175,
+						"imageSpriteId": 4429981,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -842,7 +842,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4993264,
+						"imageSpriteId": 1217809,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -856,13 +856,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4303096,
+						"imageSpriteId": 395712,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 546193696003633,
+				"sid": 999655477712022,
 				"name": "Peach",
 				"isLooping": true,
 				"isPingPong": false,
@@ -881,7 +881,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 871625,
+						"imageSpriteId": 6370230,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -895,7 +895,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3454975,
+						"imageSpriteId": 412797,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -909,7 +909,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6782953,
+						"imageSpriteId": 340833,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -923,7 +923,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4392612,
+						"imageSpriteId": 2746412,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -937,7 +937,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4901983,
+						"imageSpriteId": 3602210,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -951,7 +951,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5519937,
+						"imageSpriteId": 6389607,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -965,7 +965,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2627476,
+						"imageSpriteId": 1474154,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -979,13 +979,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3408310,
+						"imageSpriteId": 4772460,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 629880217893230,
+				"sid": 895870499339509,
 				"name": "PeachFree",
 				"isLooping": true,
 				"isPingPong": false,

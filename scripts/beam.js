@@ -3,7 +3,7 @@
 import { face, isAlive } from "./ghost.js";
 import { sound, vary } from "./audio.js";
 import { burst } from "./sparks.js";
-import { has } from "./goods.js";
+import { has, wornIn } from "./goods.js";
 
 const FIRE_TIME = 0.4;
 const COOLDOWN = 0.45;
@@ -30,6 +30,7 @@ export function setupBeam(runtime, level) {
 	radius = HIT_RADIUS * (has("wide") ? WIDE : 1);
 	if (has("wide"))
 		beam.height *= WIDE;
+	for (const inst of [beam, glow]) inst.setAnimation(wornIn("beam") ?? "Default");
 	beam.isVisible = glow.isVisible = false;
 	firing = cooldown = 0;
 }

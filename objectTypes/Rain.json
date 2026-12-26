@@ -1,7 +1,7 @@
 {
 	"name": "Rain",
 	"plugin-id": "Sprite",
-	"sid": 681640341347071,
+	"sid": 433346972041724,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1950524,
+						"imageSpriteId": 975973,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 998256464397120,
+				"sid": 849802239147817,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

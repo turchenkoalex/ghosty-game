@@ -1,4 +1,6 @@
-// Зелёные искры от попаданий луча
+// Искры от попаданий луча, того же цвета, что и он
+
+import { wornIn } from "./goods.js";
 
 let sparks = [];
 
@@ -11,6 +13,7 @@ export function burst(runtime, x, y, count = 12) {
 		const inst = runtime.objects.Spark.createInstance("Layer 0", x, y);
 		const a = Math.random() * Math.PI * 2;
 		const v = 60 + Math.random() * 150;
+		inst.setAnimation(wornIn("beam") ?? "Default");
 		inst.isVisible = true;
 		sparks.push({ inst, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, life: 0.5 + Math.random() * 0.4 });
 	}

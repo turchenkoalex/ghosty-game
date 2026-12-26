@@ -66,7 +66,7 @@ def build(ctx):
     # ---- слои
     T=g.text_inst; big=lambda n:C(*n); away=lambda n,c,**k:inst(n,-900,-300,c,visible=False,**k)
     ghost=copy.deepcopy(g.ghost); q=inst('Ghost',0,0,g.SIGN); ghost.update(uid=q['uid'],sid=q['sid'],world={**ghost['world'],'x':300,'y':270})
-    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),ghost,*g.wardrobe(300,270),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
+    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),*g.dressed(ghost),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
     arena=[inst('ExitDoor',DOOR_X,FLOOR_Y-24,doors['Closed'][0][0],anim='Closed',origin=(.5,1)),away('TrapLight',big((96,120)),origin=(.5,1)),away('Trap',big((36,22)),anim='Closed'),inst('Hunter',ARENA_X+240,348,big((84,84)),anim='Stand',locked=False),away('Remote',pads['Ready'][0][0],anim='Ready'),away('DropSign',g.SIGN)]
     talk=[inst('Bubble',-900,-300,g.BB),inst('BubbleTail',-900,-300,g.TAIL),T('BubbleText',-900,-300,296,62,20,'4a3540'),T('HintText',-900,-300,296,24,16,'a3563f')]
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)

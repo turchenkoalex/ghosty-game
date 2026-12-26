@@ -1,7 +1,7 @@
 {
 	"name": "ShopSign",
 	"plugin-id": "Sprite",
-	"sid": 603858346028491,
+	"sid": 244343818876661,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6346277,
+						"imageSpriteId": 1162220,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2442693,
+						"imageSpriteId": 4558252,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 316092026518527,
+				"sid": 599165536641403,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

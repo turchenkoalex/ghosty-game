@@ -1,6 +1,6 @@
 """Графика магазина: наряды призрака, пузырь, прилавок-мухомор, товары и карточки."""
 import math
-from art import C,life
+from art import C,life,RAYS
 from characters import disc,keycap
 from city_art import part,box,line,coin
 from lab_art import net
@@ -52,9 +52,24 @@ def shield(i):
     for p in disc(17,16,4,2.4): c.put(*p,'ffffff')
     c.rect(12,22,2,4,'ffffff'); return c
 
+def plush(i):
+    """Плюшевый призрак, 30x32: швы, глаза-пуговицы, заплатка и бант"""
+    c=C(30,32); O='6b4a5a'; b=(0,0,1,1)[i%4]; X=15
+    body={(x,y) for y in range(3,29) for x in range(30) if abs(x-X)<=(10*math.sqrt(max(0,1-((y-13)/10.5)**2)) if y<13 else 10) and y<=26+(1.6 if (x-X+10)//4%2 else 0)}
+    part(c,{(x,y+b) for x,y in body},('d9b8c4','f3dbe0','fff4f2'),O)
+    for s in(-1,1): part(c,disc(X+s*11,18+b+(i%2)*s,2.6),('d9b8c4','f3dbe0','fff4f2'),O)
+    for y in range(6,26,3): c.put(X-6,y+b,'c79aa9')
+    for s in(-1,1):
+        for p in disc(X+1+s*4,12+b,1.9): c.put(*p,'4a3540')
+        c.put(X+s*4,11+b,'fff6e4')
+    c.rect(X,16+b,3,1,O); c.rect(X+3,20+b,5,5,'8fd0ea'); c.rect(X+3,20+b,5,1,'6fa8c8')
+    for s in(-1,1): part(c,disc(X-4+s*2.6,4+b,2.2,1.8),('b04440','e2606c','ff9aa0'),O)
+    return c
+
 # ---- товары на карточках, 40x30
 def goods(kind):
     c=C(40,30)
+    if kind=='plush': c.blit(plush(0),5,-1); return c
     if kind in OUTFITS:
         o=outfit(kind,0); pts=[(x,y) for y in range(72) for x in range(72) if o.p[y][x]]
         x0,y0=min(x for x,_ in pts),min(y for _,y in pts); w=max(x for x,_ in pts)-x0+1; h=max(y for _,y in pts)-y0+1
@@ -63,11 +78,12 @@ def goods(kind):
     if kind=='quick':
         c.blit(life(),17,6)
         for y,w in((9,10),(14,14),(19,10)): c.rect(15-w,y,w,2,'6fcf8a')
-    if kind=='wide':
+    if kind=='wide' or kind in RAYS:
+        side,ray,light,core=RAYS.get(kind,('3fae68','5fd47e','a8f7a8','f0fff0')); r=8 if kind=='wide' else 5
         for y in range(6,24):
             for x in range(16,40):
                 d=abs(y-14.5)
-                if d<=8: c.put(x,y,'f0fff0' if d<2.5 else 'a8f7a8' if d<5 else '5fd47e')
+                if d<=r: c.put(x,y,core if d<r*.3 else light if d<r*.62 else ray)
         c.blit(life(),2,6)
     if kind=='life':
         c.blit(life(),6,7)
@@ -91,11 +107,11 @@ def plate(w,h,fill=CREAM,edge=INK,cut=3):
             if min(x-1,w-2-x)+min(y-1,h-2-y)>=cut: c.put(x,y,fill)
     c.outline(edge); return c
 def card(active):
-    c=plate(44,44,'ffe9b8' if active else 'f3e2c8','c9483e' if active else 'b89a86')
-    c.rect(4,32,36,1,'e0b878' if active else 'd9c3a6'); return c
+    c=plate(44,38,'ffe9b8' if active else 'f3e2c8','c9483e' if active else 'b89a86')
+    c.rect(4,27,36,1,'e0b878' if active else 'd9c3a6'); return c
 def shop_panel():
-    c=plate(255,217,cut=4)
-    for x in range(12,243,4): c.rect(x,146,2,1,'d9c3a6')
+    c=plate(255,226,cut=4)
+    for x in range(12,243,4): c.rect(x,171,2,1,'d9c3a6')
     return c
 def button(w,active):
     c=plate(w,19,'6fcf8a' if active else 'd9cdbd','2f6b52' if active else '9a8890')
