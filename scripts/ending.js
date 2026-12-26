@@ -7,7 +7,7 @@ import { retreatAll } from "./spirits.js";
 import { stopTalking } from "./residents.js";
 
 const TRIGGER = 440;                  // px до дома, где начинается сцена
-const MEETING = { x: -262, y: 380 };  // место встречи: x от дома, y на сцене
+export const MEETING = { x: -262, y: 380 };  // место встречи: x от дома, y на сцене
 const LINE_TIME = 2.8;
 const SCRIPT = [
 	["Grandpa", "Внучок! Наконец-то ты дома!"],

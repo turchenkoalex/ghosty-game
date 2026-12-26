@@ -151,7 +151,8 @@ def glow(i):
 def spark():
     c=C(6,6); c.rect(2,0,2,6,'7be87f'); c.rect(0,2,6,2,'7be87f'); c.rect(2,2,2,2,'f6ffec'); return c
 # ---- злые духи животных, 40x44, лицом вправо
-SP={'wolf':dict(o='2f2338',d='4b3857',m='654d70',l='80668a',e='ffcf7a'),'hare':dict(o='3a2029',d='63394a',m='824f5e',l='a06c76',e='ffe0a0'),'owl':dict(o='22293a',d='3a4660',m='52617c',l='70809a',e='ffb066')}
+SP={'wolf':dict(o='2f2338',d='4b3857',m='654d70',l='80668a',e='ffcf7a'),'hare':dict(o='3a2029',d='63394a',m='824f5e',l='a06c76',e='ffe0a0'),'bat':dict(o='231c2e',d='43365a',m='5d4b78',l='7a6796',e='ff9a92'),'boar':dict(o='33211f',d='5f3d33',m='7d5344',l='9a6d58',e='ffd070'),
+    'deer':dict(o='262c24',d='46513f',m='5f6b52',l='7f8c6e',e='ffc0a0'),'raven':dict(o='12161d',d='29313e',m='3b4656',l='5a687e',e='ff8a5c'),'owl':dict(o='22293a',d='3a4660',m='52617c',l='70809a',e='ffb066')}
 def spirit(kind,i):
     q=SP[kind]; ph=2*math.pi*i/8; c=C(40,44); X=20; Y=22; bob=round(math.sin(ph)*1.2)
     s=set()
@@ -176,10 +177,33 @@ def spirit(kind,i):
         for sg in(-1,1):
             for j in range(9):
                 for k in range(j//2+1): s.add((X+sg*(12-k),Y-15+j))
+    if kind=='bat':
+        flap=round(math.sin(ph)*3)
+        for sg in(-1,1):
+            for j in range(11):
+                for k in range(j//2+1): s.add((X+sg*(9-k//2+(k%2)),Y-17+j))
+            for u in range(10,19):
+                t=(u-10)/9; top=Y-1-t*8+flap*t; bot=Y+9-t*5-3*abs(math.sin(t*math.pi*2))+flap*t
+                for y in range(int(top),int(bot)+1): s.add((X+sg*u,y))
+    if kind=='boar':
+        for sg in(-1,1):
+            for j in range(6):
+                for k in range(j+1): s.add((X+sg*(12-k),Y-12+j))
+        for k in range(-6,7):
+            for j in range(3+(k%3)*2): s.add((X+k,Y-9-j))
+    if kind=='deer':
+        for sg in(-1,1): E(X+sg*13,Y-5,4,2)
+    if kind=='raven':
+        for k in range(-5,6):
+            for j in range(4+(k*7%5)): s.add((X+k-j//2,Y-9-j))
     for x,y in s:
         inn=lambda a,b:(x+a,y+b) in s
         col=q['d'] if not inn(3,2) or y>34 else q['l'] if (x-15)**2+(y-17)**2<30 else q['m']
         c.put(x,y,col)
+    if kind=='deer':
+        for sg in(-1,1):
+            for a,b,a2,b2 in((5,-9,9,-14),(9,-14,8,-20),(9,-14,15,-18),(6,-11,3,-16)):
+                for n in range(9): c.rect(X+sg*round(a+(a2-a)*n/8),Y+round(b+(b2-b)*n/8),2,2,'cbb592')
     c.outline(q['o'])
     f=2; blink=i==6
     if kind=='owl':
@@ -203,6 +227,16 @@ def spirit(kind,i):
             c.rect(X+f-5,Y+5,10,2,q['o'])
             for k in(-4,3): c.rect(X+f+k,Y+5,1,3,'f4e6d4')
             for k in(-1,0): c.put(X+f+k,Y+5,'f4e6d4')
+        elif kind=='bat':
+            c.rect(X+f-4,Y+5,8,1,q['o']); c.rect(X+f-3,Y+6,1,2,'f4e6d4'); c.rect(X+f+2,Y+6,1,2,'f4e6d4')
+        elif kind=='boar':
+            c.ell(X+f,Y+5,5.5,3.6,'c08f78'); c.rect(X+f-3,Y+4,2,2,q['o']); c.rect(X+f+1,Y+4,2,2,q['o'])
+            for k in(-8,6): c.rect(X+f+k,Y+4,2,4,'f4e6d4'); c.rect(X+f+k+(0 if k<0 else 1),Y+2,1,2,'f4e6d4')
+        elif kind=='deer':
+            c.ell(X+f,Y+5,4.5,3.4,q['l']); c.rect(X+f-2,Y+3,4,2,q['o']); c.rect(X+f-2,Y+7,4,1,q['o'])
+        elif kind=='raven':
+            for j in range(8): c.rect(X+f-3+j//2,Y+2+j,7-j//2*2 if j<6 else 1,1,'d9b36a' if j<3 else 'b98d4c')
+            c.rect(X+f-3,Y+5,6,1,q['o'])
         else:
             c.rect(X+f-4,Y+5,8,1,q['o']); c.rect(X+f-1,Y+5,1,4,'f4e6d4'); c.rect(X+f+1,Y+5,1,4,'f4e6d4'); c.ell(X-6,Y-13,.9,5,'c08a88'); c.ell(X+6,Y-11,.9,3.5,'c08a88')
     n=C(40,44); n.blit(c,0,bob); return n

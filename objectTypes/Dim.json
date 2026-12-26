@@ -1,7 +1,7 @@
 {
 	"name": "Dim",
 	"plugin-id": "Sprite",
-	"sid": 748345391884887,
+	"sid": 981243809322440,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5540066,
+						"imageSpriteId": 1784877,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 544615146338596,
+				"sid": 469005798328109,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -3,11 +3,12 @@
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 from art import *
-from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart
+from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home
 
 CHUNKS=15                       # длина карты в кусках поля (1712 px каждый)
 FIRST_SPIRIT=1100               # px от начала карты до первого духа
-SPIRIT_GAP=(950,430)            # расстояние между духами в начале и в конце
+SPIRIT_GAP=(1050,150)           # расстояние между духами в начале и в конце
+KINDS=((0,('Wolf','Hare','Owl')),(.25,('Bat','Boar')),(.5,('Deer','Raven')))   # с какой доли пути появляются духи
 RESIDENTS=[0,0,1,0,1,0]   # жители по порядку: 0 добрый, 1 заколдованный
 W=CHUNKS*FIELD_W*2; HOUSE_X=W-314; H=480; VIEW=854
 rnd=random.Random(2026)         # расстановка
@@ -47,7 +48,7 @@ def tiles(name,c,parallax,frames=1):
 # ---- графика
 S=sky(); clouds=[cloud(*a) for a in((92,30,3),(64,22,5),(44,16,9))]; HI=hills(); BT=back_trees(); F=[field() for _ in range(3)]
 trees=[front_tree(h,k,p) for h,k,p in((96,'round',0),(102,'round',1),(94,'round',2),(100,'round',0),(98,'round',2),(104,'round',1),(74,'pine',0),(82,'pine',1),(90,'pine',0),(66,'pine',2),(66,'round',1),(72,'round',2))]
-spirits={k:[spirit(k.lower(),i) for i in range(8)] for k in('Wolf','Hare','Owl')}
+spirits={k:[spirit(k.lower(),i) for i in range(8)] for _,g in KINDS for k in g}
 beams=[beam(i) for i in range(4)]; glows=[glow(i) for i in range(4)]; L=life(); K=spark()
 for n,a in {'Sky':([S],0),'Cloud':(clouds,0),'Hills':([HI],0),'Trees':([BT],0),'Field':(F,0),'Life':([L],0),'BeamGlow':(glows,16),'Spark':([K],0)}.items(): object_type(n,{'Default':a})
 object_type('Tree',{'Default':(trees,0)},(.5,1))
@@ -61,9 +62,11 @@ HS=house(); BB=bubble(); TAIL=bubble_tail(); HT=heart(); DM=C(8,8); DM.rect(0,0,
 object_type('Resident',{k:(v,7) for k,v in people.items()},(.5,.5))
 object_type('Family',{k:(v,8) for k,v in kin.items()})
 object_type('Offer',offers); object_type('House',{'Default':([HS],0)},(.5,1))
-for n,c in(('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
+PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
+object_type('PathFill',{'Default':([PF],0)},(0,.5))
+for n,c in(('PathBar',PB),('PathGhost',PG),('PathHome',PH),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
 
-# ---- где дух полностью скрыт кроной: {(дерево, зверь): (dx, dy)} от основания дерева
+# ---- где дух почти скрыт кроной (рога и уши могут торчать, в укрытии дух прозрачен): {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
 for t,c in enumerate(trees):
     for k,v in spirits.items():
@@ -76,18 +79,22 @@ for t,c in enumerate(trees):
                     X=x-20+dx+c.w//2; Y=y-22+cy
                     n+=0<=X<c.w and 0<=Y<c.h and c.p[Y][X] is not None
                 if n/len(m)>best[0]: best=(n/len(m),dx,cy-c.h)
-        if best[0]>=.97: hide[t,k]=best[1:]
-print('укрытий:',len(hide),'деревья:',sorted({t for t,_ in hide}))
+        if best[0]>=.85: hide[t,k]=best[1:]
+missing=set(spirits)-{k for _,k in hide}; assert not missing,f'негде спрятать: {missing}'
 
 # ---- расстановка деревьев и духов
 T=[];E=[];x=14;prev=None;next_spirit=FIRST_SPIRIT
 while x*2<HOUSE_X-420:
-    t=rnd.choice([i for i in range(len(trees)) if i!=prev]); 
-    kinds=[k for k in spirits if (t,k) in hide]
-    if x*2>=next_spirit and not kinds: t=rnd.choice(sorted({a for a,_ in hide}-{prev})); kinds=[k for k in spirits if (t,k) in hide]
+    t=rnd.choice([i for i in range(len(trees)) if i!=prev]); k=None
+    if next_spirit<=x*2<HOUSE_X-1300:
+        # дух, который дольше всех не встречался, и подходящее ему дерево; новые виды выходят сразу
+        known=[k for at,g in KINDS if x*2/W>=at for k in g]; seen=[e['properties']['initial-animation'] for e in E]
+        ago=lambda k:seen[::-1].index(k) if k in seen else 99
+        k=max(rnd.sample(known,len(known))[:max(2,len(known)-2)],key=ago)
+        t=rnd.choice(sorted({a for a,b in hide if b==k and a!=prev} or {a for a,b in hide if b==k}))
     y=ground(x%FIELD_W)+11; T.append(inst('Tree',x*2,y*2,trees[t],frame=t,origin=(.5,1)))
-    if x*2>=next_spirit and x*2<HOUSE_X-1300:
-        k=rnd.choice(kinds); dx,dy=hide[t,k]
+    if k:
+        dx,dy=hide[t,k]
         E.append(inst('Spirit',(x+dx)*2,(y+dy)*2,spirits[k][0],anim=k,locked=False))
         next_spirit=x*2+SPIRIT_GAP[0]+(SPIRIT_GAP[1]-SPIRIT_GAP[0])*x*2/W
     prev=t; x+=rnd.randint(46,112)
@@ -113,7 +120,7 @@ ghost['uid']=0
 main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False),inst('Heart',-900,-300,HT,visible=False)]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
-hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
+hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
 layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),main,layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
@@ -127,6 +134,7 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
+p['objectTypes']['items']=['Ghost','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
 save('project.c3proj',p)
+n=len(E); print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

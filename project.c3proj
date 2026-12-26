@@ -70,6 +70,10 @@
 			"BeamGlow",
 			"Spark",
 			"Life",
+			"PathBar",
+			"PathFill",
+			"PathGhost",
+			"PathHome",
 			"Tree",
 			"Field",
 			"Trees",
@@ -155,6 +159,14 @@
 					"name": "speech.js",
 					"type": "application/javascript",
 					"sid": 776476511464357,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "progress.js",
+					"type": "application/javascript",
+					"sid": 575803308781461,
 					"script-info": {
 						"purpose": "none"
 					}

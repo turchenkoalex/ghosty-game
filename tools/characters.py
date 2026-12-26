@@ -177,3 +177,18 @@ def heart():
             u=(x-5)/3.9; v=-(y-4.2)/3.9
             if (u*u+v*v-.75)**3-u*u*v**3<=0: c.put(x,y,'f08a9a')
     c.outline('a34a5e'); c.rect(3,3,2,1,'ffd2d8'); return c
+
+# ---- полоска пути: дорожка, призрак и дом
+def path_bar():
+    c=C(142,7); c.rect(1,1,140,5,'5a4760'); c.outline('2f2338'); return c
+def path_fill():
+    c=C(8,3); c.rect(0,0,8,3,'8fe6a4'); c.rect(0,0,8,1,'d2ffd0'); return c
+def path_ghost():
+    c=C(18,16); shade(c,disc(10,7,5.5)|disc(7,11,4,3)|disc(4,12,2.5,1.6),GP['kid'],8,5,3); c.outline('174a3e')
+    for x in(9,13): c.rect(x,5,1,3,'12302b')
+    return c
+def path_home():
+    c=C(20,19); c.rect(6,9,8,9,'fbeed6'); c.rect(12,9,2,9,'d3b795'); c.rect(8,13,4,5,'a9694c')
+    c.ell(10,9,8.6,8,'cf5c54',lambda x,y:y<=9); c.outline('6e3f3d')
+    for x,y in((6,4),(12,3),(14,7),(4,7),(9,7)): c.rect(x,y,2,2,'fff3dc')
+    return c
