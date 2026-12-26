@@ -1,7 +1,7 @@
 {
 	"name": "Audio",
 	"plugin-id": "Audio",
-	"sid": 493630210518097,
+	"sid": 301595724393948,
 	"singleglobal-inst": {
 		"type": "Audio",
 		"properties": {
@@ -18,7 +18,7 @@
 			"roll-off-factor": 1
 		},
 		"uid": 3,
-		"sid": 781565905516221,
+		"sid": 845801067034832,
 		"tags": ""
 	}
 }

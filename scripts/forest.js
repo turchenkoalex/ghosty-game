@@ -27,9 +27,12 @@ export const forest = {
 
 	tick(runtime, ghost, dt) {
 		if (isTitle()) {
-			if (updateTitle(runtime, ghost, dt)) {
+			const layout = updateTitle(runtime, ghost, dt);
+			if (layout === runtime.layout.name) {
 				delayBeam();
 				music("forest");
+			} else if (layout) {
+				runtime.goToLayout(layout);
 			}
 			return;
 		}

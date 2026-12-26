@@ -15,7 +15,8 @@ const SCRIPT = [
 	["Grandpa", "Внучок! Наконец-то ты дома!"],
 	["Kid", "Ура-а-а! Ты вернулся!"],
 	["Mom", "Мы так тебя ждали, родной!"],
-	["Ghost", "Я дома!"]
+	["Ghost", "Я дома!"],
+	["Grandpa", "Отдохни, внучок. Завтра нужно выручать город!"]
 ];
 
 export const finishX = runtime => runtime.objects.House.getFirstInstance().x + MEETING.x;
@@ -78,7 +79,7 @@ export function updateEnding(runtime, ghost, dt) {
 	if (t > 1.4 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
 		clearCheckpoint();
-		runtime.goToLayout("Layout 1");
+		runtime.goToLayout("Layout 2");
 	}
 }
 

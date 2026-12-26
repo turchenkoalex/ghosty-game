@@ -1,7 +1,7 @@
 {
 	"name": "TitlePanel",
 	"plugin-id": "Sprite",
-	"sid": 781161522842144,
+	"sid": 367100613271424,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3471580,
+						"imageSpriteId": 2653519,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 875643760367519,
+				"sid": 694578989762174,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

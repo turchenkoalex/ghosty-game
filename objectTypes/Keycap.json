@@ -1,7 +1,7 @@
 {
 	"name": "Keycap",
 	"plugin-id": "Sprite",
-	"sid": 204770102701152,
+	"sid": 781161522842144,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -11,62 +11,6 @@
 		"items": [
 			{
 				"frames": [
-					{
-						"width": 16,
-						"height": 17,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 3079443,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 16,
-						"height": 17,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 662027,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 16,
-						"height": 17,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 5610002,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
-					{
-						"width": 16,
-						"height": 17,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 3811820,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					},
 					{
 						"width": 16,
 						"height": 17,
@@ -96,7 +40,7 @@
 						"tag": ""
 					},
 					{
-						"width": 46,
+						"width": 16,
 						"height": 17,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -111,7 +55,7 @@
 					},
 					{
 						"width": 16,
-						"height": 20,
+						"height": 17,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -122,9 +66,65 @@
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
+					},
+					{
+						"width": 16,
+						"height": 17,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1455826,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 16,
+						"height": 17,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5891894,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 46,
+						"height": 17,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 880588,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 16,
+						"height": 20,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3471580,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
 					}
 				],
-				"sid": 281977532949175,
+				"sid": 875643760367519,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

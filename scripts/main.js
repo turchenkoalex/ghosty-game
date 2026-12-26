@@ -7,8 +7,9 @@ import { setupProgress } from "./progress.js";
 import { setupCheckpoint } from "./checkpoint.js";
 import { setupCamera } from "./camera.js";
 import { forest } from "./forest.js";
+import { city } from "./city.js";
 
-const LEVELS = { "Layout 1": forest };
+const LEVELS = { "Layout 1": forest, "Layout 2": city };
 
 let level = null;
 

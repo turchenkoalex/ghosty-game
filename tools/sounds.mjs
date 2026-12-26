@@ -1,5 +1,5 @@
 // Синтезирует звуки и музыку в sounds/*.webm (Opus). Только macOS: кодирует afconvert.
-// Запуск: node tools/sounds.mjs
+// Запуск: node tools/sounds.mjs, или только названные: node tools/sounds.mjs city coin
 import fs from 'fs';import os from 'os';import path from 'path';import{execFileSync}from'child_process';
 const SR=48000,OUT=new URL('../sounds/',import.meta.url).pathname,TAU=Math.PI*2;
 let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647*2-1;
@@ -51,7 +51,22 @@ caw(){const b=make(.75);[[0,1],[.36,.8]].forEach(([t,v])=>{tone(b,t,.3,u=>620+13
 thunder(){const b=make(3);noise(b,0,.35,u=>2600-2000*u,1.3,{a:.02,p:1.5});noise(b,.05,2.9,u=>420-300*u,3,{a:.06,p:1.4});[.5,.95,1.5].forEach((t,i)=>noise(b,t,1,200,2.2-.5*i,{a:.25,p:1.6}));return b},
 // Дождь по кругу: конец переходит в начало плавным наложением
 rain(){const n=6*SR,x=SR,s=new Float32Array(n+x);let l=0,h=0;for(let i=0;i<s.length;i++){const w=rnd();l+=(w-l)*.35;h+=(l-h)*.04;s[i]=l-h}const b=make(6);for(let i=0;i<n;i++){const k=i<x?i/x:1;b[i]=i<x?s[i]*Math.sqrt(k)+s[n+i]*Math.sqrt(1-k):s[i]}
-for(let i=0;i<70;i++){const p=1400+900*Math.abs(rnd());tone(b,Math.abs(rnd())*6,.03,u=>p*(1+.4*u),.12,{a:.1,p:2,loop:true})}return b}};
+for(let i=0;i<70;i++){const p=1400+900*Math.abs(rnd());tone(b,Math.abs(rnd())*6,.03,u=>p*(1+.4*u),.12,{a:.1,p:2,loop:true})}return b},
+// ---- город
+throw(){const b=make(.35);noise(b,0,.3,u=>700+2600*Math.sin(u*Math.PI),1,{a:.3,p:1.2});tone(b,0,.28,u=>260+240*u,.14,{a:.2,p:1.4});return b},
+clank(){const b=make(.3);[1180,1870,2630].forEach((h,i)=>tone(b,0,.24-i*.05,h,.2/(i+1),{a:.005,p:4}));noise(b,0,.06,4000,.5,{a:.02});return b},
+coin(){const b=make(.7);tone(b,0,.1,f(83),.3,{a:.01,p:1,h:[1,.3,.15]});tone(b,.08,.55,f(88),.32,{a:.01,p:2.5,h:[1,.3,.15]});return b},
+trap(){const b=make(1.3);noise(b,0,.08,3500,1,{a:.01});tone(b,0,.12,u=>320-150*u,.4,{a:.01,h:[1,.6,.4]});tone(b,.12,1.1,u=>200+620*u,.22,{a:.1,p:.7,h:[1,.5,.33,.25],vib:.02});return b},
+// Пылесос по кругу: целое число периодов и шум с наложением концов
+vacuum(){const n=2*SR,x=SR/2,s=new Float32Array(n+x);let l=0,h=0;for(let i=0;i<s.length;i++){l+=(rnd()-l)*.12;h+=(l-h)*.01;s[i]=l-h}const b=make(2);
+for(let i=0;i<n;i++){const k=i/x,t=i/SR;b[i]=(i<x?s[i]*Math.sqrt(k)+s[n+i]*Math.sqrt(1-k):s[i])*1.6;for(const[q,v]of[[110,.16],[220,.13],[331,.08],[662,.05]])b[i]+=v*Math.sin(TAU*q*t+.6*Math.sin(TAU*7*t))}return b},
+// Город: соль мажор с джазовыми аккордами, шагающий бас, лёгкие щётки
+city(){const beat=60/104,b=make(64*beat),ch=[[55,59,62,66],[52,55,59,62],[57,60,64,67],[50,54,57,60],[55,59,62,66],[59,62,66,69],[48,52,55,59],[50,54,57,60]];
+for(let r=0;r<16;r++){const c=ch[r%8],t=r*4*beat;[0,1.5].forEach(o=>c.forEach((n,i)=>pluck(b,t+(o+i*.03)*beat,n+(o?12:0),o?.045:.07,true)));c.slice(1).forEach(n=>pad(b,t,4.3*beat,n,.022,true));
+[0,2,1,3].forEach((k,i)=>tone(b,t+i*beat,beat*.85,f(c[k]-12-(c[k]>60?12:0)),.17,{a:.02,p:1.8,h:[1,.35,.1],loop:true}));
+for(let i=0;i<4;i++){noise(b,t+i*beat,.05,i%2?7000:4500,i%2?.16:.08,{a:.05,loop:true});noise(b,t+(i+.66)*beat,.04,9000,.07,{a:.05,loop:true})}}
+const m=[[0,74],[.66,76],[1,78],[2.66,74],[4,71],[5,74],[6.66,71],[8,72],[8.66,74],[9,76],[10.66,72],[12,69],[13,72],[14,74],[16,78],[16.66,79],[17,81],[18.66,78],[20,74],[21,78],[22.66,74],[24,76],[25,72],[26.66,71],[28,69],[29,66],[30,67]];
+for(const[t,n]of m){pluck(b,t*beat,n,.19,true);pluck(b,(t+32)*beat,n+(t>=16&&t<24?-5:t>=28?0:12),t>=16&&t<24?.18:.12,true)}return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}
@@ -66,7 +81,7 @@ for(let i=0;i<P.length;i+=50){const c=[el('e7',u(ms(i)))];for(let k=i;k<Math.min
 return Buffer.concat([el('1a45dfa3',el('4286',u(1)),el('42f7',u(1)),el('42f2',u(4)),el('42f3',u(8)),el('4282',str('webm')),el('4287',u(4)),el('4285',u(2))),
 el('18538067',el('1549a966',el('2ad7b1',u(1e6)),el('4489',dbl(valid/48)),el('4d80',str('ghosty')),el('5741',str('ghosty'))),el('1654ae6b',el('ae',el('d7',u(1)),el('73c5',u(1)),el('83',u(2)),el('86',str('A_OPUS')),el('56aa',u(Math.round(prime/48*1e6))),el('56bb',u(80000000)),el('63a2',head),el('e1',el('b5',dbl(SR)),el('9f',u(1))))),...cl)])}
 fs.mkdirSync(OUT,{recursive:true});const T=fs.mkdtempSync(path.join(os.tmpdir(),'ghosty-'));
-for(const[n,fn]of Object.entries(S)){const b=fn();let m=0;for(const v of b)m=Math.max(m,Math.abs(v));const g=.8/m;for(let i=0;i<b.length;i++)b[i]*=g;
+for(const[n,fn]of Object.entries(S)){const b=fn();if(process.argv.length>2&&!process.argv.includes(n))continue;let m=0;for(const v of b)m=Math.max(m,Math.abs(v));const g=.8/m;for(let i=0;i<b.length;i++)b[i]*=g;
 fs.writeFileSync(T+'/a.wav',wav(b));execFileSync('afconvert',['-f','caff','-d','opus','-b',b.length>SR*10?'64000':'48000',T+'/a.wav',T+'/a.caf']);
 const w=webm(caf(fs.readFileSync(T+'/a.caf')));fs.writeFileSync(OUT+n+'.webm',w);console.log(n.padEnd(9),(b.length/SR).toFixed(2)+'с',(w.length/1024).toFixed(0)+'КБ')}
 fs.rmSync(T,{recursive:true});

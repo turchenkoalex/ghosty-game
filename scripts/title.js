@@ -1,18 +1,31 @@
-// Стартовый экран: название и управление. Показывается один раз, до начала игры
+// Стартовый экран: название, управление и выбор уровня (мышь, клавиши 1 и 2, стрелки и Enter).
+// Показывается при запуске игры и после финала последнего уровня
 
 import { sound } from "./audio.js";
 
-const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel"];
+const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel", "LevelCard", "LevelName"];
 const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome"];
 const GHOST_Y = 212;
+const LAYOUTS = ["Layout 1", "Layout 2"];      // карточки слева направо
+const LAYER = "HUD";
 
 let isStarted = false;        // переживает перезапуск уровня
 let clock = 0;
+let cards = [];
+let selected = 0;
+let mouseX = null;
 let wasPressed = true;        // клавиша, зажатая до показа, не запускает игру
 
 export const isTitle = () => !isStarted;
 
+// Снова показать стартовый экран при следующем запуске первого уровня
+export function resetTitle() {
+	isStarted = false;
+	wasPressed = true;
+}
+
 export function setupTitle(runtime) {
+	cards = runtime.objects.LevelCard.getAllInstances().sort((a, b) => a.x - b.x);
 	toggle(runtime, TITLE_TYPES, !isStarted);
 	toggle(runtime, HUD_TYPES, isStarted);
 	runtime.objects.Ghost.getFirstInstance().behaviors["8Direction"].isEnabled = isStarted;
@@ -23,20 +36,42 @@ function toggle(runtime, types, isVisible) {
 		for (const inst of runtime.objects[type].getAllInstances()) inst.isVisible = isVisible;
 }
 
-// Возвращает true в момент старта
+// Возвращает имя выбранного уровня в момент старта, до этого null
 export function updateTitle(runtime, ghost, dt) {
 	clock += dt;
 	ghost.y = GHOST_Y + Math.sin(clock * 2) * 6;
 	runtime.objects.TitleStart.getFirstInstance().opacity = 0.8 + Math.sin(clock * 4) * 0.2;
 
 	const keys = runtime.keyboard;
-	const isPressed = runtime.mouse.isMouseButtonDown(0) || keys.isKeyDown("Enter") || keys.isKeyDown("Space");
+	const isDown = (...codes) => codes.some(code => keys.isKeyDown(code));
+	const x = runtime.mouse.getMouseX(LAYER);
+	const y = runtime.mouse.getMouseY(LAYER);
+	const pointed = cards.findIndex(c => Math.abs(x - c.x) < Math.abs(c.width) / 2 && Math.abs(y - c.y) < c.height / 2);
+
+	// Мышь выбирает карточку, только когда двигается, иначе она мешала бы стрелкам
+	if (pointed >= 0 && x !== mouseX)
+		selected = pointed;
+	mouseX = x;
+	if (isDown("ArrowLeft", "KeyA"))
+		selected = 0;
+	if (isDown("ArrowRight", "KeyD"))
+		selected = cards.length - 1;
+
+	const digit = cards.findIndex((_, i) => isDown(`Digit${i + 1}`, `Numpad${i + 1}`));
+	const isClick = pointed >= 0 && runtime.mouse.isMouseButtonDown(0);
+	const isPressed = digit >= 0 || isClick || isDown("Enter", "Space");
 	const isStarting = isPressed && !wasPressed;
-	wasPressed = isPressed;
-	if (isStarting) {
-		isStarted = true;
-		setupTitle(runtime);
-		sound("start");
-	}
-	return isStarting;
+	// Нажатие мимо карточек тоже запоминается: старт только с нового нажатия
+	wasPressed = isPressed || runtime.mouse.isMouseButtonDown(0);
+	if (isStarting)
+		selected = digit >= 0 ? digit : isClick ? pointed : selected;
+
+	cards.forEach((card, i) => { card.animationFrame = i === selected ? 1 : 0; });
+	if (!isStarting)
+		return null;
+
+	isStarted = true;
+	sound("start");
+	setupTitle(runtime);
+	return LAYOUTS[selected];
 }

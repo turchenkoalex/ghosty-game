@@ -3,7 +3,8 @@
 import { sound } from "./audio.js";
 
 // Высота голоса по имени анимации; заколдованные говорят ниже
-const VOICES = { Bear: 0.7, Fox: 1.2, Wolf: 0.85, Hare: 1.5, Raccoon: 1.1, Grandpa: 0.75, Mom: 1.15, Kid: 1.7, Fly: 1.4, Idle: 0.45 };
+const VOICES = { Bear: 0.7, Fox: 1.2, Wolf: 0.85, Hare: 1.5, Raccoon: 1.1, Grandpa: 0.75, Mom: 1.15, Kid: 1.7, Fly: 1.4, Idle: 0.45, Angry: 0.45,
+	Postman: 0.9, Baker: 0.85, Student: 1.15, Granny: 1.2, Lady: 1.25, Boy: 1.6, Stand: 0.7 };
 const EVIL_VOICE = 0.75;
 const TYPING_TIME = 0.6;
 const GHOST_GAP = 62;        // отступ от центра призрака до края облачка

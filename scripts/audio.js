@@ -2,10 +2,11 @@
 
 const VOLUME = {              // дБ
 	caw: -9, beam: -14, poof: -11, woo: -20, hurt: -8, heal: -9, poison: -9, talk: -16, pop: -12, start: -9, saved: -9,
-	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6, thunder: -5
+	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6, thunder: -5,
+	throw: -16, clank: -20, coin: -9, trap: -7
 };
-const AMBIENCE_VOLUME = { rain: -21 };
-const MUSIC_VOLUME = { forest: -17, boss: -15 };
+const AMBIENCE_VOLUME = { rain: -21, vacuum: -14 };
+const MUSIC_VOLUME = { forest: -17, city: -18, boss: -15 };
 
 let runtime;
 let track = "";

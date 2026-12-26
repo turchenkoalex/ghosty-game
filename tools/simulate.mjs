@@ -1,21 +1,25 @@
-// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs
-import fs from 'fs';
+// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (оба уровня сразу) или с номером уровня
+import fs from 'fs';import{execFile}from'child_process';import{promisify}from'util';
+const LEVEL=+process.argv[2];
+if(!LEVEL){const out=await Promise.all([1,2].map(n=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,n])));out.forEach((o,i)=>console.log(`Уровень ${i+1}\n${o.stdout}`));process.exit()}
+const BOSS=LEVEL==1?'Boss':'Mayor',FOES=LEVEL==1?['Spirit','Orb']:['CitySpirit','Trash'];
 const P=new URL('../',import.meta.url).pathname;
-const L=JSON.parse(fs.readFileSync(P+'layouts/Layout 1.json','utf8'));
+const L=JSON.parse(fs.readFileSync(P+'layouts/Layout '+LEVEL+'.json','utf8'));
 class I{constructor(t,w,p={},tags=''){this.t=t;Object.assign(this,{x:w.x,y:w.y,width:w.width,height:w.height,opacity:1,isVisible:true,angle:0,animationName:p['initial-animation']||'',text:'',_g:tags.split(' '),behaviors:{},uid:I.n=(I.n||0)+1})}
 setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
 let R,cb;globalThis.runOnStartup=f=>cb=f;
 await import(P+'scripts/main.js');
 const{clearCheckpoint}=await import(P+'scripts/checkpoint.js');
 function make(){clearCheckpoint();const h={},lh={};const pool={};
+const size={};for(const l of L.layers)for(const i of l.instances)size[i.type]??={width:Math.abs(i.world.width),height:i.world.height};
 R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarted:0,
-objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const i=new I(n,{x,y,width:n=='Spirit'?80:40,height:n=='Spirit'?88:40});(pool[n]??=[]).push(i);return i}})}),
+objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const q=size[n],i=new I(n,{x,y,width:q.width,height:q.height});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:()=>R.m.x,getMouseY:()=>R.m.y},
-layout:{name:'Layout 1',width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
-getLayout:()=>({addEventListener:(e,f)=>lh[e]=f}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
+layout:{name:'Layout '+LEVEL,width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
+gameTime:0,storage:{getItem:async()=>null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};
-cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();R.keys.clear()}return h}
+cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(LEVEL==1&&R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();R.keys.clear()}return h}
 function run(bot,max=400){const h=make();const g=R.pool.Ghost[0],mv=g.behaviors['8Direction'];const life=()=>R.pool.Life.filter((l,i)=>l.opacity>0.99).length;
 let t=0,hits=[],prev=3,bossAt=null,bossDead=null,maxX=0;
 for(;t<max&&!R.restarted;t+=R.dt){R.keys.clear();R.m.down=false;const[dx,dy]=bot(g,R,t);
@@ -23,20 +27,20 @@ if(mv.isEnabled){const n=Math.hypot(dx,dy)||1;for(const[a,d]of[['vectorX',dx/n],
 if(dx<0)R.keys.add('KeyA');if(dx>0)R.keys.add('KeyD');
 g.x=Math.max(48,Math.min(L.width-48,g.x+mv.vectorX*R.dt));g.y=Math.max(48,Math.min(432,g.y+mv.vectorY*R.dt))}
 h.tick();const n=life();if(n<prev)hits.push(Math.round(g.x));prev=n;maxX=Math.max(maxX,g.x);
-const b=R.pool.Boss[0];if(!bossAt&&g.x>b.x-600)bossAt=t;if(!bossDead&&!b.isVisible)bossDead=t;
-if(R.pool.EndTitle[0].opacity>=1)return{won:true,t,hits,bossT:bossDead-bossAt,bossHits:hits.filter(x=>x>23600).length}}
+const b=R.pool[BOSS][0];if(!bossAt&&g.x>b.x-600)bossAt=t;if(!bossDead&&!b.isVisible)bossDead=t;
+if(R.pool.EndTitle[0].opacity>=1)return{won:true,t,hits,bossT:bossDead-bossAt,bossHits:hits.filter(x=>x>R.pool[BOSS][0].x-700).length}}
 return{won:false,t,hits,maxX:Math.round(maxX),bossT:bossDead&&bossDead-bossAt,reached:!!bossAt}}
 // боты
-const nearest=(g,R,rad)=>{let b=null,d=rad;for(const n of['Spirit','Orb'])for(const s of R.pool[n]||[]){if(s.opacity<.5||s.x<0)continue;const q=Math.hypot(s.x-g.x,s.y-g.y);if(q<d){d=q;b=s}}return[b,d]};
+const nearest=(g,R,rad)=>{let b=null,d=rad;for(const n of FOES)for(const s of R.pool[n]||[]){if(s.opacity<.5||s.x<0||!s.isVisible||s.y>435)continue;const q=Math.hypot(s.x-g.x,s.y-g.y);if(q<d){d=q;b=s}}return[b,d]};
 const top=(g)=>[1,g.y>55?-1:0];
 const bottom=(g)=>[1,g.y<425?1:0];
 const middle=(g)=>[1,g.y>215?-1:g.y<195?1:0];
-const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign[0].isVisible)duck=t+3;const lane=t<duck?340:lane0;const boss=R.pool.Boss[0],atBoss=boss.isVisible&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
+const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign?.[0].isVisible)duck=t+3;const lane=t<duck?340:lane0;const boss=R.pool[BOSS][0],atBoss=boss.isVisible&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
 if(b!==tgt){tgt=b;react=t+skill}
 const aim=b||(atBoss?boss:null);if(aim&&(t>react||!b)){R.m.down=true;const e=skill*60;R.m.x=aim.x+(Math.random()-.5)*e;R.m.y=aim.y+(Math.random()-.5)*e}
 let dx=1,dy=0;if(atBoss){const far=boss.x-g.x;dx=far<330?-1:far>420?1:0;const a=boss.animationName=='Angry';dy=a?(g.y>240?1:-1)*(Math.abs(g.y-240)<150?1:0):Math.sin(t*1.7)}
 else{if(b&&d<150){dx=b.x>g.x?-1:1;dy=b.y>g.y?-1:1}else dy=g.y>lane+15?-1:g.y<lane-15?1:0;
-const r=R.pool.Resident.find(r=>Math.abs(r.x-g.x)<120&&!r.animationName.endsWith('Evil'));if(r&&Math.random()<.05)R.keys.add('KeyE')}
+const r=R.pool[LEVEL==1?'Resident':'Citizen'].find(r=>Math.abs(r.x-g.x)<120&&!r.animationName.endsWith('Evil'));if(r&&Math.random()<.05)R.keys.add('KeyE')}
 return[dx,dy]}};
 const N=40,stat=(n,mk,k=N)=>{const r=Array.from({length:k},()=>run(mk()));const w=r.filter(x=>x.won);const av=a=>a.length?(a.reduce((p,q)=>p+q,0)/a.length).toFixed(1):'-';
 console.log(n.padEnd(26),'побед',w.length+'/'+k,'| ударов',av(r.map(x=>x.hits.length)),'| до босса',r.filter(x=>x.won||x.reached).length,'| бой, с',av(w.map(x=>x.bossT)),'| удары босса',av(w.map(x=>x.bossHits)),'| время',av(w.map(x=>x.t)),'| гибель x',av(r.filter(x=>!x.won).map(x=>x.maxX)))};

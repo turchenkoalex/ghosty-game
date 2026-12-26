@@ -1,7 +1,8 @@
-"""Пересобирает уровень: графику фона, деревья, духов и слои Layout 1.
+"""Пересобирает оба уровня: графику фона, деревья, духов и слои Layout 1 (лес), Layout 2 (город) собирает city.py.
 Запуск из корня проекта: python3 tools/build_level.py
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
+import city
 from art import *
 from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel,crow,crow_sign
 
@@ -41,14 +42,17 @@ def inst(name,x,y,c,anim='Default',frame=0,origin=(.5,.5),visible=True,locked=Tr
     global uid; uid+=1
     return {"type":name,"properties":{"initially-visible":visible,"initial-animation":anim,"initial-frame":frame,"enable-collisions":False,"live-preview":False},"uid":uid,"sid":sid(),"tags":"","instanceVariables":{},"behaviors":{},"showing":True,"locked":locked,"world":{"x":x,"y":y,"width":c.w*2,"height":c.h*2,"originX":origin[0],"originY":origin[1],"color":[1,1,1,1],"z":0,"angle":0}}
 def text(name,x,y,w,h,size,color,value=''):
+    """Создаёт и тип, и экземпляр; второй экземпляр того же типа делает text_inst"""
     save(f'objectTypes/{name}.json',{"name":name,"plugin-id":"Text","sid":sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
+    return text_inst(name,x,y,w,h,size,color,value)
+def text_inst(name,x,y,w,h,size,color,value='',align='center'):
     i=inst(name,x,y,C(1,1)); i['world'].update(width=w,height=h)
-    i['properties']={"text":value,"enable-bbcode":False,"font":"Handjet","size":size,"line-height":0,"bold":False,"italic":False,"color":[int(color[k:k+2],16)/255 for k in(0,2,4)]+[1],"horizontal-alignment":"center","vertical-alignment":"center","wrapping":"word","text-direction":"ltr","icon-set":-1,"initially-visible":True,"origin":"center","read-aloud":False}
+    i['properties']={"text":value,"enable-bbcode":False,"font":"Handjet","size":size,"line-height":0,"bold":False,"italic":False,"color":[int(color[k:k+2],16)/255 for k in(0,2,4)]+[1],"horizontal-alignment":align,"vertical-alignment":"center","wrapping":"word","text-direction":"ltr","icon-set":-1,"initially-visible":True,"origin":"center","read-aloud":False}
     return i
 def layer(name,parallax,instances):
     l=copy.deepcopy(main); l.update(name=name,sid=sid(),parallaxX=parallax,parallaxY=1 if parallax else 0,isTransparent=name!='Sky',isInitiallyInteractive=False,instances=instances); return l
-def tiles(name,c,parallax,frames=1):
-    need=VIEW+parallax*(W-VIEW); n=math.ceil(need/(c.w*2))
+def tiles(name,c,parallax,frames=1,width=None):
+    need=VIEW+parallax*((width or W)-VIEW); n=math.ceil(need/(c.w*2))
     return layer(name,parallax,[inst(name,c.w*(2*i+1),c.h,c,frame=i%frames) for i in range(n)])
 
 # ---- графика
@@ -74,7 +78,9 @@ BOSS=[boss(i) for i in range(6)]; ORB=[orb(i) for i in range(4)]
 object_type('Boss',{'Idle':(BOSS,8),'Angry':([boss(i,True) for i in range(6)],12)}); object_type('Orb',{'Default':(ORB,10)})
 PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
 object_type('PathFill',{'Default':([PF],0)},(0,.5))
-for n,c in(('PathBar',PB),('PathGhost',PG),('PathHome',PH),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
+for n,c in(('PathBar',PB),('PathGhost',PG),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
+
+CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0)})
 
 # ---- где дух почти скрыт кроной (рога и уши могут торчать, в укрытии дух прозрачен): {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
@@ -139,12 +145,15 @@ main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),g
 KEYS=['W','A','S','D','E','Q','Space','Mouse']; CAPS=[keycap(k) for k in KEYS]; PN=panel()
 object_type('Keycap',{'Default':(CAPS,0)}); object_type('TitlePanel',{'Default':([PN],0)})
 cap=lambda k,x,y:inst('Keycap',x,y,CAPS[KEYS.index(k)],frame=KEYS.index(k))
-title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Кликни мышкой или нажми Enter      M — звук'),
+title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбери уровень: клик или клавиши 1, 2      M — звук'),
     cap('W',257,313),cap('A',223,349),cap('S',257,349),cap('D',291,349),cap('Mouse',373,334),cap('Space',446,334),cap('E',567,334),cap('Q',627,334)]
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
+CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]
+object_type('LevelCard',{'Forest':(CARDS[:2],0),'City':(CARDS[2:],0)})
+title+=[inst('LevelCard',x,176,CARDS[f],anim=k) for k,x,f in(('Forest',214,0),('City',640,2))]+[text('LevelName',214,246,180,26,20,'5a4148','1  Лес'),text_inst('LevelName',640,246,180,26,20,'5a4148','2  Город')]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
-hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
+hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — дальше, в город')]
 def cover(name,c): i=inst(name,VIEW/2,H/2,c); i['world'].update(width=VIEW,height=H); return i
 sky_layer=tiles('Sky',S,0); sky_layer['instances']+=[inst('SunRays',192,252,RY),inst('Rainbow',520,300,RB)]
 weather=[cover('StormShade',SH),inst('Bolt',427,190,BO),cover('Flash',FL)]+[inst('StormCloud',x,46-8*(n%2),SC[n%2],frame=n%2) for n,x in enumerate((60,300,540,790))]
@@ -152,6 +161,9 @@ drops=[inst('Rain',214+428*i,240+480*j,RN) for j in(-1,0) for i in range(3)]
 layout['layers']=[sky_layer,layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Weather',0,weather),layer('Boss',1,[inst('Boss',ARENA_X+240,200,BOSS[0],anim='Idle',locked=False)]),main,layer('Rain',0,drops),layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
+
+# ---- второй уровень
+CITY_TYPES=city.build(globals())
 
 # ---- глобальные объекты и список проекта
 for n,u in(('Keyboard',1),('Mouse',2)): save(f'objectTypes/{n}.json',{"name":n,"plugin-id":n,"sid":sid(),"singleglobal-inst":{"type":n,"properties":{},"uid":u,"sid":sid(),"tags":""}})
@@ -165,7 +177,8 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain','Keyboard','Mouse','Audio']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+['Keyboard','Mouse','Audio']
+p['layouts']['items']=['Layout 1','Layout 2']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')
