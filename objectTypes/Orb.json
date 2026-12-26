@@ -1,7 +1,7 @@
 {
 	"name": "Orb",
 	"plugin-id": "Sprite",
-	"sid": 673387055122574,
+	"sid": 664556704700219,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1393352,
+						"imageSpriteId": 6397569,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 946699,
+						"imageSpriteId": 6745327,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4306296,
+						"imageSpriteId": 3113115,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6624205,
+						"imageSpriteId": 4237773,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 469400666655190,
+				"sid": 273593383073658,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

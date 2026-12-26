@@ -1,7 +1,7 @@
 {
 	"name": "ShopButton",
 	"plugin-id": "Sprite",
-	"sid": 740371778752952,
+	"sid": 748462788264376,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1453722,
+						"imageSpriteId": 3154039,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1229570,
+						"imageSpriteId": 4859182,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 150740026122430,
+				"sid": 295261274422942,
 				"name": "Buy",
 				"isLooping": false,
 				"isPingPong": false,
@@ -59,13 +59,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3154039,
+						"imageSpriteId": 4871136,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 479656070831208,
+				"sid": 638505105899300,
 				"name": "Back",
 				"isLooping": false,
 				"isPingPong": false,

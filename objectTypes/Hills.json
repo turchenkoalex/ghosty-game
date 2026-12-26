@@ -1,7 +1,7 @@
 {
 	"name": "Hills",
 	"plugin-id": "Sprite",
-	"sid": 982316779551687,
+	"sid": 975273612958105,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4696926,
+						"imageSpriteId": 4399161,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 106428403824767,
+				"sid": 245521262185192,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "ShopIcon",
 	"plugin-id": "Sprite",
-	"sid": 917292937636872,
+	"sid": 874263364414118,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,31 +20,6 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1358704,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
-					}
-				],
-				"sid": 641714916366197,
-				"name": "quick",
-				"isLooping": false,
-				"isPingPong": false,
-				"repeatCount": 1,
-				"repeatTo": 0,
-				"speed": 0
-			},
-			{
-				"frames": [
-					{
-						"width": 40,
-						"height": 30,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
 						"imageSpriteId": 5953860,
 						"useCollisionPoly": true,
 						"duration": 1,
@@ -52,7 +27,7 @@
 					}
 				],
 				"sid": 142508334557025,
-				"name": "wide",
+				"name": "quick",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -77,7 +52,7 @@
 					}
 				],
 				"sid": 378784779782900,
-				"name": "life",
+				"name": "wide",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -102,7 +77,7 @@
 					}
 				],
 				"sid": 179399948521396,
-				"name": "bubble",
+				"name": "life",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -127,7 +102,7 @@
 					}
 				],
 				"sid": 670975182940839,
-				"name": "agile",
+				"name": "bubble",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -152,7 +127,7 @@
 					}
 				],
 				"sid": 645227071430577,
-				"name": "scarf",
+				"name": "agile",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -177,7 +152,7 @@
 					}
 				],
 				"sid": 995197973650899,
-				"name": "wizard",
+				"name": "scarf",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -202,7 +177,7 @@
 					}
 				],
 				"sid": 897397456652890,
-				"name": "cap",
+				"name": "wizard",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -227,7 +202,7 @@
 					}
 				],
 				"sid": 114892359605839,
-				"name": "crown",
+				"name": "cap",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -252,7 +227,7 @@
 					}
 				],
 				"sid": 915672497766231,
-				"name": "pink",
+				"name": "crown",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -277,7 +252,7 @@
 					}
 				],
 				"sid": 935533620768747,
-				"name": "gold",
+				"name": "pink",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -302,7 +277,7 @@
 					}
 				],
 				"sid": 768087168239296,
-				"name": "blue",
+				"name": "gold",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -327,6 +302,31 @@
 					}
 				],
 				"sid": 158078150371837,
+				"name": "blue",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 40,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6189287,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 592891962605599,
 				"name": "plush",
 				"isLooping": false,
 				"isPingPong": false,

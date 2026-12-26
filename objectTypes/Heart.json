@@ -1,7 +1,7 @@
 {
 	"name": "Heart",
 	"plugin-id": "Sprite",
-	"sid": 705162750172472,
+	"sid": 876418361854815,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1823306,
+						"imageSpriteId": 2751376,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 436558697451199,
+				"sid": 940129720061279,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

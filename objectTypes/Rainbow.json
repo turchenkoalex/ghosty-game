@@ -1,7 +1,7 @@
 {
 	"name": "Rainbow",
 	"plugin-id": "Sprite",
-	"sid": 287519000974147,
+	"sid": 705972258520793,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 438903,
+						"imageSpriteId": 1215827,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 249761578343069,
+				"sid": 287519000974147,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "ShopCard",
 	"plugin-id": "Sprite",
-	"sid": 605809632508636,
+	"sid": 641714916366197,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6345016,
+						"imageSpriteId": 5941706,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4856354,
+						"imageSpriteId": 1712858,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 545672402220237,
+				"sid": 268940173124972,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

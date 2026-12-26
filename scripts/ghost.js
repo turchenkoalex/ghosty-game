@@ -1,7 +1,7 @@
 // Призрак: направление взгляда, жизни, лечение и отрава, отбрасывание, неуязвимость, гибель
 
 import { sound } from "./audio.js";
-import { has } from "./goods.js";
+import { has, wornIn } from "./goods.js";
 
 const BASE_LIVES = 3;         // четвёртый грибок покупается в магазине
 const INVULNERABLE_TIME = 2;
@@ -18,8 +18,12 @@ let invulnerable = 0;
 let knock = { x: 0, y: 0 };
 let death = 0;
 let bubble = false;           // пузырь из магазина, гасит один удар
+let isHelpUsed = false;       // плюшевый друг уже отдал грибок на этом уровне
+let isRetry = false;          // уровень перезапущен после гибели: помощь не возвращается
 
 export const hasBubble = () => bubble;
+// Плюшевый друг летит рядом и ещё не отдал свой грибок
+export const canPetHelp = () => wornIn("pet") !== null && !isHelpUsed;
 export const isAlive = () => death === 0;
 export const isHealthy = () => lives === slots.length;
 
@@ -28,6 +32,8 @@ export function setupGhost(runtime) {
 	if (!has("life"))
 		for (const extra of slots.splice(BASE_LIVES)) extra.destroy();
 	bubble = has("bubble");
+	isHelpUsed = isHelpUsed && isRetry;
+	isRetry = false;
 	lives = slots.length;
 	lifeSize = slots[0].width;
 	poisoned = 0;
@@ -57,6 +63,7 @@ export function updateGhost(runtime, ghost, dt) {
 		ghost.opacity = Math.max(0, 1 - death / DEATH_TIME);
 		if (death >= DEATH_TIME) {
 			death = -Infinity;   // перезапуск запрашивается один раз
+			isRetry = true;
 			runtime.goToLayout(runtime.layout.name);
 		}
 		return;
@@ -91,6 +98,13 @@ function stop(ghost) {
 function loseLife(ghost) {
 	lives--;
 	const move = stop(ghost);
+	// Вместо гибели друг подкидывает грибок (полёт показывает outfit.js)
+	if (lives === 0 && canPetHelp()) {
+		isHelpUsed = true;
+		lives = 1;
+		slots[0].setSize(lifeSize * 1.8, lifeSize * 1.8);
+		invulnerable = INVULNERABLE_TIME;
+	}
 	if (lives === 0) {
 		death = Number.EPSILON;
 		sound("death");

@@ -1,7 +1,7 @@
 {
 	"name": "BubbleTail",
 	"plugin-id": "Sprite",
-	"sid": 876418361854815,
+	"sid": 977912926546789,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2751376,
+						"imageSpriteId": 4675926,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 940129720061279,
+				"sid": 913608155304873,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

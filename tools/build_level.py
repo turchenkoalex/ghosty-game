@@ -4,7 +4,7 @@ Layout 3 (лаборатория) собирает lab.py, Shop (магазин)
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 import city,lab,shop
-from shop_art import OUTFITS,outfit,shield,plush,shop_sign,plate,button,pause_icon
+from shop_art import OUTFITS,outfit,shield,plush,pet_gift,shop_sign,plate,button,pause_icon
 from city_art import coin
 from art import *
 from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel,crow,crow_sign
@@ -77,7 +77,7 @@ def loose_coins(rnd,x,end,gap):
 def dressed(ghost):
     """Призрак с покупками: плюшевый друг позади, наряд и пузырь поверх"""
     x,y=ghost['world']['x'],ghost['world']['y']
-    return [inst('Pet',x,y,C(30,32),visible=False),ghost,inst('Outfit',x,y,C(72,72),anim='scarf',visible=False),inst('Shield',x,y,C(64,64),visible=False)]
+    return [inst('Pet',x,y,C(30,32),visible=False),ghost,inst('Outfit',x,y,C(72,72),anim='scarf',visible=False),inst('Shield',x,y,C(64,64),visible=False),inst('PetGift',x,y,C(12,12),visible=False)]
 
 def pause_ui():
     """Кнопка паузы и меню, последними в слое HUD; показывает их pause.js"""
@@ -91,7 +91,7 @@ PP=plate(190,124,cut=4); PO=[button(150,a) for a in(True,False)]; PI_=pause_icon
 for n,f in(('PauseIcon',[PI_]),('PausePanel',[PP]),('PauseOption',PO)): object_type(n,{'Default':(f,0)})
 save('objectTypes/PauseText.json',{"name":"PauseText","plugin-id":"Text","sid":sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
 COIN=[coin(i) for i in range(6)]; CP=C(46,17); CP.rect(1,1,44,15,'5a4760'); CP.outline('2f2338')      # подложка счётчика: фон то тёмный, то светлый
-for n,f,v in(('LooseCoin',COIN,9),('CoinIcon',COIN[:1],0),('CoinPlate',[CP],0),('Shield',[shield(i) for i in range(4)],6),('Pet',[plush(i) for i in range(4)],5)): object_type(n,{'Default':(f,v)})
+for n,f,v in(('LooseCoin',COIN,9),('CoinIcon',COIN[:1],0),('CoinPlate',[CP],0),('Shield',[shield(i) for i in range(4)],6),('Pet',[plush(i) for i in range(4)],5),('PetGift',[pet_gift()],0)): object_type(n,{'Default':(f,v)})
 object_type('Outfit',{k:([outfit(k,i) for i in range(16)],0) for k in OUTFITS})
 S=sky(); clouds=[cloud(*a) for a in((92,30,3),(64,22,5),(44,16,9))]; HI=hills(); BT=back_trees(); F=[field() for _ in range(3)]
 trees=[front_tree(h,k,p) for h,k,p in((96,'round',0),(102,'round',1),(94,'round',2),(100,'round',0),(98,'round',2),(104,'round',1),(74,'pine',0),(82,'pine',1),(90,'pine',0),(66,'pine',2),(66,'round',1),(72,'round',2))]
@@ -224,7 +224,7 @@ for i,s in enumerate(scripts):
     if any(s['sid']==o['sid'] for o in scripts[:i]): s['sid']=sid()
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','PetGift','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
 p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Shop']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])

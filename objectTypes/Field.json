@@ -1,7 +1,7 @@
 {
 	"name": "Field",
 	"plugin-id": "Sprite",
-	"sid": 510658444737612,
+	"sid": 668266869588724,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6621280,
+						"imageSpriteId": 4135774,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4809011,
+						"imageSpriteId": 3159627,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,13 +48,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1823735,
+						"imageSpriteId": 4881500,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 641668631517370,
+				"sid": 324998537903254,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

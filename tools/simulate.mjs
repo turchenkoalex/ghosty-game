@@ -17,7 +17,7 @@ R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarte
 objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const q=size[n],i=new I(n,{x,y,width:q.width,height:q.height});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:l=>l=='HUD'?-999:R.m.x,getMouseY:l=>l=='HUD'?-999:R.m.y},
 layout:{getLayer:n=>n,name:'Layout '+LEVEL,width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
-gameTime:0,storage:{getItem:async k=>k=='goods'&&process.argv[3]=='up'?{owned:['quick','wide','life','bubble','agile']}:null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
+gameTime:0,storage:{getItem:async k=>k=='goods'&&process.argv[3]=='up'?{owned:['quick','wide','life','bubble','agile','plush'],worn:{pet:'plush'}}:null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};
 cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(LEVEL==1&&R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();return make()}return h}

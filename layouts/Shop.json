@@ -1,6 +1,6 @@
 {
 	"name": "Shop",
-	"sid": 494008041704522,
+	"sid": 317860545415844,
 	"nonworld-instances": [],
 	"effectTypes": [],
 	"width": 854,
@@ -32,8 +32,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1081,
-					"sid": 887186345089420,
+					"uid": 1085,
+					"sid": 730764800658950,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -57,7 +57,7 @@
 					}
 				}
 			],
-			"sid": 578734676855256,
+			"sid": 548138090781778,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -101,8 +101,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1082,
-					"sid": 610710492042041,
+					"uid": 1086,
+					"sid": 536317198494631,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -126,7 +126,7 @@
 					}
 				}
 			],
-			"sid": 730764800658950,
+			"sid": 906974907466750,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -170,8 +170,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1083,
-					"sid": 548138090781778,
+					"uid": 1087,
+					"sid": 439656516551863,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -195,7 +195,7 @@
 					}
 				}
 			],
-			"sid": 536317198494631,
+			"sid": 902062554428847,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -239,8 +239,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1084,
-					"sid": 906974907466750,
+					"uid": 1088,
+					"sid": 824583759459744,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -264,7 +264,7 @@
 					}
 				}
 			],
-			"sid": 439656516551863,
+			"sid": 535683978683948,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -308,8 +308,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1070,
-					"sid": 560922706668473,
+					"uid": 1073,
+					"sid": 208119391317198,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -341,8 +341,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1071,
-					"sid": 472981253460051,
+					"uid": 1074,
+					"sid": 551766840228963,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -374,8 +374,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1072,
-					"sid": 208119391317198,
+					"uid": 1075,
+					"sid": 790814943384862,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -399,7 +399,7 @@
 					}
 				}
 			],
-			"sid": 902062554428847,
+			"sid": 426081446166970,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -443,8 +443,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1077,
-					"sid": 317860545415844,
+					"uid": 1080,
+					"sid": 831379045824269,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -476,8 +476,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1069,
-					"sid": 413225386245575,
+					"uid": 1072,
+					"sid": 472981253460051,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -528,8 +528,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1078,
-					"sid": 986168683531450,
+					"uid": 1081,
+					"sid": 275367282138322,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -561,8 +561,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1079,
-					"sid": 831379045824269,
+					"uid": 1082,
+					"sid": 887186345089420,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -586,6 +586,39 @@
 					}
 				},
 				{
+					"type": "PetGift",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1083,
+					"sid": 578734676855256,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 92,
+						"y": 268,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Spark",
 					"properties": {
 						"initially-visible": false,
@@ -594,8 +627,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1080,
-					"sid": 275367282138322,
+					"uid": 1084,
+					"sid": 610710492042041,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -619,7 +652,7 @@
 					}
 				}
 			],
-			"sid": 254494145116701,
+			"sid": 986168683531450,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -663,8 +696,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1016,
-					"sid": 638505105899300,
+					"uid": 1019,
+					"sid": 786167740006917,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -712,8 +745,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1017,
-					"sid": 786167740006917,
+					"uid": 1020,
+					"sid": 284110878866660,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -745,8 +778,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1018,
-					"sid": 600020347694188,
+					"uid": 1021,
+					"sid": 334601892105254,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -778,8 +811,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1019,
-					"sid": 284110878866660,
+					"uid": 1022,
+					"sid": 550722404620451,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -827,8 +860,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1020,
-					"sid": 334601892105254,
+					"uid": 1023,
+					"sid": 624582983062489,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -876,8 +909,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1021,
-					"sid": 550722404620451,
+					"uid": 1024,
+					"sid": 454447000815691,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -909,8 +942,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1022,
-					"sid": 624582983062489,
+					"uid": 1025,
+					"sid": 255736639750315,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -942,56 +975,7 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1023,
-					"sid": 454447000815691,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 392,
-						"y": 109,
-						"width": 80,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopPrice",
-					"properties": {
-						"text": "0",
-						"enable-bbcode": false,
-						"font": "Handjet",
-						"size": 17,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.35294117647058826,
-							0.2549019607843137,
-							0.2823529411764706,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 1024,
+					"uid": 1026,
 					"sid": 290627791609160,
 					"tags": "",
 					"instanceVariables": {},
@@ -1000,72 +984,6 @@
 					"locked": true,
 					"world": {
 						"x": 392,
-						"y": 145,
-						"width": 88,
-						"height": 22,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopCard",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1025,
-					"sid": 248212148548891,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 488,
-						"y": 118,
-						"width": 88,
-						"height": 76,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopIcon",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "wide",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1026,
-					"sid": 934894018768972,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 488,
 						"y": 109,
 						"width": 80,
 						"height": 60,
@@ -1107,14 +1025,14 @@
 						"read-aloud": false
 					},
 					"uid": 1027,
-					"sid": 697020284961047,
+					"sid": 934894018768972,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 488,
+						"x": 392,
 						"y": 145,
 						"width": 88,
 						"height": 22,
@@ -1140,14 +1058,14 @@
 						"live-preview": false
 					},
 					"uid": 1028,
-					"sid": 363746675240472,
+					"sid": 697020284961047,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 118,
 						"width": 88,
 						"height": 76,
@@ -1167,20 +1085,20 @@
 					"type": "ShopIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "life",
+						"initial-animation": "wide",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 1029,
-					"sid": 895559173310448,
+					"sid": 363746675240472,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 109,
 						"width": 80,
 						"height": 60,
@@ -1222,14 +1140,14 @@
 						"read-aloud": false
 					},
 					"uid": 1030,
-					"sid": 626998617885849,
+					"sid": 895559173310448,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 145,
 						"width": 88,
 						"height": 22,
@@ -1255,14 +1173,14 @@
 						"live-preview": false
 					},
 					"uid": 1031,
-					"sid": 674715835875307,
+					"sid": 626998617885849,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 680,
+						"x": 584,
 						"y": 118,
 						"width": 88,
 						"height": 76,
@@ -1282,20 +1200,20 @@
 					"type": "ShopIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "bubble",
+						"initial-animation": "life",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 1032,
-					"sid": 450261249310978,
+					"sid": 674715835875307,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 680,
+						"x": 584,
 						"y": 109,
 						"width": 80,
 						"height": 60,
@@ -1337,7 +1255,122 @@
 						"read-aloud": false
 					},
 					"uid": 1033,
+					"sid": 450261249310978,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 584,
+						"y": 145,
+						"width": 88,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopCard",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1034,
 					"sid": 685383296799750,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 680,
+						"y": 118,
+						"width": 88,
+						"height": 76,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bubble",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1035,
+					"sid": 671151689986263,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 680,
+						"y": 109,
+						"width": 80,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopPrice",
+					"properties": {
+						"text": "0",
+						"enable-bbcode": false,
+						"font": "Handjet",
+						"size": 17,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.35294117647058826,
+							0.2549019607843137,
+							0.2823529411764706,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 1036,
+					"sid": 447703179866163,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1369,8 +1402,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1034,
-					"sid": 671151689986263,
+					"uid": 1037,
+					"sid": 332756249990150,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1402,8 +1435,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1035,
-					"sid": 447703179866163,
+					"uid": 1038,
+					"sid": 858269099656399,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1451,8 +1484,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1036,
-					"sid": 332756249990150,
+					"uid": 1039,
+					"sid": 868112615200380,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1500,8 +1533,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1037,
-					"sid": 858269099656399,
+					"uid": 1040,
+					"sid": 483334340867790,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1533,8 +1566,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1038,
-					"sid": 868112615200380,
+					"uid": 1041,
+					"sid": 579001034021851,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1566,89 +1599,7 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1039,
-					"sid": 483334340867790,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 392,
-						"y": 207,
-						"width": 80,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopPrice",
-					"properties": {
-						"text": "0",
-						"enable-bbcode": false,
-						"font": "Handjet",
-						"size": 17,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.35294117647058826,
-							0.2549019607843137,
-							0.2823529411764706,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 1040,
-					"sid": 579001034021851,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 392,
-						"y": 243,
-						"width": 88,
-						"height": 22,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopCard",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1041,
+					"uid": 1042,
 					"sid": 903010192647987,
 					"tags": "",
 					"instanceVariables": {},
@@ -1656,40 +1607,7 @@
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 488,
-						"y": 216,
-						"width": 88,
-						"height": 76,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopIcon",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "wizard",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1042,
-					"sid": 677362380714321,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 488,
+						"x": 392,
 						"y": 207,
 						"width": 80,
 						"height": 60,
@@ -1731,14 +1649,14 @@
 						"read-aloud": false
 					},
 					"uid": 1043,
-					"sid": 301437121263487,
+					"sid": 677362380714321,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 488,
+						"x": 392,
 						"y": 243,
 						"width": 88,
 						"height": 22,
@@ -1764,14 +1682,14 @@
 						"live-preview": false
 					},
 					"uid": 1044,
-					"sid": 605987690081773,
+					"sid": 301437121263487,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 216,
 						"width": 88,
 						"height": 76,
@@ -1791,20 +1709,20 @@
 					"type": "ShopIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "cap",
+						"initial-animation": "wizard",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 1045,
-					"sid": 700349733781479,
+					"sid": 605987690081773,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 207,
 						"width": 80,
 						"height": 60,
@@ -1846,7 +1764,122 @@
 						"read-aloud": false
 					},
 					"uid": 1046,
+					"sid": 700349733781479,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 488,
+						"y": 243,
+						"width": 88,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopCard",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1047,
 					"sid": 509565686300084,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 584,
+						"y": 216,
+						"width": 88,
+						"height": 76,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "cap",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1048,
+					"sid": 332408562955992,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 584,
+						"y": 207,
+						"width": 80,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopPrice",
+					"properties": {
+						"text": "0",
+						"enable-bbcode": false,
+						"font": "Handjet",
+						"size": 17,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.35294117647058826,
+							0.2549019607843137,
+							0.2823529411764706,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 1049,
+					"sid": 195893966852707,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1878,8 +1911,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1047,
-					"sid": 332408562955992,
+					"uid": 1050,
+					"sid": 634835879130330,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1911,8 +1944,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1048,
-					"sid": 195893966852707,
+					"uid": 1051,
+					"sid": 687678008362944,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1960,8 +1993,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1049,
-					"sid": 634835879130330,
+					"uid": 1052,
+					"sid": 768300574411124,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2009,8 +2042,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1050,
-					"sid": 687678008362944,
+					"uid": 1053,
+					"sid": 761072932636233,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2042,8 +2075,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1051,
-					"sid": 768300574411124,
+					"uid": 1054,
+					"sid": 764762048442370,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2075,89 +2108,7 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1052,
-					"sid": 761072932636233,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 392,
-						"y": 305,
-						"width": 80,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopPrice",
-					"properties": {
-						"text": "0",
-						"enable-bbcode": false,
-						"font": "Handjet",
-						"size": 17,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.35294117647058826,
-							0.2549019607843137,
-							0.2823529411764706,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 1053,
-					"sid": 764762048442370,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 392,
-						"y": 341,
-						"width": 88,
-						"height": 22,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopCard",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1054,
+					"uid": 1055,
 					"sid": 649766336413451,
 					"tags": "",
 					"instanceVariables": {},
@@ -2165,40 +2116,7 @@
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 488,
-						"y": 314,
-						"width": 88,
-						"height": 76,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ShopIcon",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "gold",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 1055,
-					"sid": 427334016432284,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 488,
+						"x": 392,
 						"y": 305,
 						"width": 80,
 						"height": 60,
@@ -2240,14 +2158,14 @@
 						"read-aloud": false
 					},
 					"uid": 1056,
-					"sid": 492714254498542,
+					"sid": 427334016432284,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 488,
+						"x": 392,
 						"y": 341,
 						"width": 88,
 						"height": 22,
@@ -2273,14 +2191,14 @@
 						"live-preview": false
 					},
 					"uid": 1057,
-					"sid": 951347454795171,
+					"sid": 492714254498542,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 314,
 						"width": 88,
 						"height": 76,
@@ -2300,20 +2218,20 @@
 					"type": "ShopIcon",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "blue",
+						"initial-animation": "gold",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 1058,
-					"sid": 407689730019249,
+					"sid": 951347454795171,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 584,
+						"x": 488,
 						"y": 305,
 						"width": 80,
 						"height": 60,
@@ -2355,7 +2273,122 @@
 						"read-aloud": false
 					},
 					"uid": 1059,
+					"sid": 407689730019249,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 488,
+						"y": 341,
+						"width": 88,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopCard",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1060,
 					"sid": 131034470407948,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 584,
+						"y": 314,
+						"width": 88,
+						"height": 76,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopIcon",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "blue",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1061,
+					"sid": 168180700717206,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 584,
+						"y": 305,
+						"width": 80,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopPrice",
+					"properties": {
+						"text": "0",
+						"enable-bbcode": false,
+						"font": "Handjet",
+						"size": 17,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.35294117647058826,
+							0.2549019607843137,
+							0.2823529411764706,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 1062,
+					"sid": 856308516036976,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2387,8 +2420,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1060,
-					"sid": 168180700717206,
+					"uid": 1063,
+					"sid": 719342564806915,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2420,8 +2453,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1061,
-					"sid": 856308516036976,
+					"uid": 1064,
+					"sid": 601764836353483,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2469,8 +2502,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1062,
-					"sid": 719342564806915,
+					"uid": 1065,
+					"sid": 459165994943947,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2518,8 +2551,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1063,
-					"sid": 601764836353483,
+					"uid": 1066,
+					"sid": 477512342096002,
 					"tags": "name",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2567,8 +2600,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1064,
-					"sid": 459165994943947,
+					"uid": 1067,
+					"sid": 940022111269749,
 					"tags": "about",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2600,8 +2633,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1065,
-					"sid": 477512342096002,
+					"uid": 1068,
+					"sid": 537215222379302,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2649,8 +2682,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1066,
-					"sid": 940022111269749,
+					"uid": 1069,
+					"sid": 941229705503967,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2682,8 +2715,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1067,
-					"sid": 537215222379302,
+					"uid": 1070,
+					"sid": 413225386245575,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2731,8 +2764,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1068,
-					"sid": 941229705503967,
+					"uid": 1071,
+					"sid": 560922706668473,
 					"tags": "buy",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2756,7 +2789,7 @@
 					}
 				}
 			],
-			"sid": 824583759459744,
+			"sid": 212949797899730,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -2800,8 +2833,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1073,
-					"sid": 551766840228963,
+					"uid": 1076,
+					"sid": 669171118040839,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2833,8 +2866,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1074,
-					"sid": 790814943384862,
+					"uid": 1077,
+					"sid": 459729920600192,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2882,8 +2915,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1075,
-					"sid": 669171118040839,
+					"uid": 1078,
+					"sid": 494008041704522,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2931,8 +2964,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1076,
-					"sid": 459729920600192,
+					"uid": 1079,
+					"sid": 254494145116701,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2956,7 +2989,7 @@
 					}
 				}
 			],
-			"sid": 535683978683948,
+			"sid": 302342306026742,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,

@@ -1,7 +1,7 @@
 {
 	"name": "StormShade",
 	"plugin-id": "Sprite",
-	"sid": 474064847089717,
+	"sid": 775775876251869,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4614822,
+						"imageSpriteId": 1886506,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 401752432006507,
+				"sid": 954686758096034,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

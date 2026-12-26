@@ -66,6 +66,12 @@ def plush(i):
     for s in(-1,1): part(c,disc(X-4+s*2.6,4+b,2.2,1.8),('b04440','e2606c','ff9aa0'),O)
     return c
 
+def pet_gift():
+    """Грибок в лапках плюшевого друга, 12x12"""
+    c=C(12,12); c.rect(4,6,4,4,'fff0d0'); c.rect(6,6,2,4,'dcb890'); c.ell(5.5,5,4.6,4,'e2404e',lambda x,y:y<=6); c.rect(3,2,3,2,'ff7866'); c.outline('701f33')
+    for x,y in((5,3),(6,3),(3,5),(8,4)): c.put(x,y,'ffffff')
+    return c
+
 # ---- товары на карточках, 40x30
 def goods(kind):
     c=C(40,30)
