@@ -2,13 +2,13 @@
 // Добрые лечат, заколдованные (зелёные глаза, анимация *Evil) дают отраву. E — взять, Q — отказаться.
 
 import { face, isAlive, isHealthy, heal, poison } from "./ghost.js";
-import { say, hush, setHint } from "./speech.js";
+import { say, hush } from "./speech.js";
 
 const TALK_DISTANCE = 190;
 const LEAVE_DISTANCE = 260;
 const FLY_TIME = 0.35;            // полёт грибка к призраку
 const PAW = { x: 28, y: -4 };     // грибок над лапой, относительно центра жителя
-const HINT = "E — взять грибок      Q — отказаться";
+const HINT = "E — взять        Q — отказаться";
 
 const LINES = {
 	Bear: ["Привет, малыш! Угощайся лесным грибком!", "Приветик, малыш... Съешь мой грибок!"],
@@ -40,7 +40,6 @@ export function setupResidents(runtime) {
 export function stopTalking() {
 	talking = null;
 	hush();
-	setHint("");
 }
 
 export function updateResidents(runtime, ghost, dt) {
@@ -82,9 +81,7 @@ export function updateResidents(runtime, ghost, dt) {
 			r.line = REFUSED[+r.isEvil];
 		}
 	}
-	// Облачко уходит в сторону от призрака, чтобы его не закрывать
-	say(r.inst, r.line, -Math.sign(r.inst.width));
-	setHint(r.state === "offer" ? HINT : "");
+	say(runtime, r.inst, r.line, ghost, r.state === "offer" ? HINT : "");
 }
 
 function animateOffer(r, ghost, dt) {

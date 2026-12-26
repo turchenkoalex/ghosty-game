@@ -58,6 +58,7 @@
 			"Resident",
 			"Offer",
 			"Bubble",
+			"BubbleTail",
 			"BubbleText",
 			"HintText",
 			"Heart",

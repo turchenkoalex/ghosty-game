@@ -1,51 +1,60 @@
-// Облачко речи над персонажем и подсказка внизу экрана
+// Облачко речи: стоит сбоку от призрака, со стороны говорящего, и никогда его не закрывает
 
 const TYPING_TIME = 0.6;
-const TAIL_OFFSET = 100;   // хвостик облачка нарисован слева от его центра
+const GHOST_GAP = 62;        // отступ от центра призрака до края облачка
+const SCREEN_GAP = 8;
+const SIDE_SWITCH = 30;      // призрак должен пролететь настолько дальше говорящего, чтобы облачко сменило сторону
 
-let bubble, bubbleText, hintText;
+let bubble, tail, bubbleText, hintText;
 let speaker = null;
 let current = "";
+let side = 1;
 
 export function setupSpeech(runtime) {
 	bubble = runtime.objects.Bubble.getFirstInstance();
+	tail = runtime.objects.BubbleTail.getFirstInstance();
 	bubbleText = runtime.objects.BubbleText.getFirstInstance();
 	hintText = runtime.objects.HintText.getFirstInstance();
 	speaker = null;
-	current = "";
-	setHint("");
-	show(false);
-}
-
-function show(isVisible) {
-	bubble.isVisible = bubbleText.isVisible = isVisible;
-}
-
-// side: в какую сторону от говорящего вытянуто облачко, 1 вправо или -1 влево
-export function say(inst, text, side) {
-	if (speaker === inst && current === text)
-		return;
-	speaker = inst;
-	current = text;
-	bubble.width = Math.abs(bubble.width) * side;
-	const x = inst.x + TAIL_OFFSET * side;
-	const y = inst.y - Math.abs(inst.height) / 2 - bubble.height / 2;
-	bubble.setPosition(x, y);
-	bubbleText.setPosition(x, y - 7);
-	bubbleText.typewriterText(text, TYPING_TIME);
-	show(true);
+	hush();
 }
 
 export function hush() {
-	if (!speaker)
-		return;
 	speaker = null;
 	current = "";
-	show(false);
+	for (const inst of [bubble, tail, bubbleText, hintText]) inst.isVisible = false;
 }
 
-export function setHint(text) {
-	if (hintText.text !== text)
-		hintText.text = text;
-	hintText.isVisible = text !== "";
+// Вызывается каждый кадр, пока персонаж говорит
+export function say(runtime, inst, text, ghost, hint = "") {
+	if (speaker !== inst) {
+		speaker = inst;
+		current = "";
+		side = inst.x < ghost.x ? -1 : 1;
+	}
+	if ((inst.x - ghost.x) * side < -SIDE_SWITCH)
+		side = -side;
+
+	const half = bubble.width / 2;
+	const screen = runtime.layout.scrollX;
+	const screenHalf = runtime.viewportWidth / 2 - SCREEN_GAP - half;
+	let x = Math.max(screen - screenHalf, Math.min(screen + screenHalf, inst.x + side * (half - 60)));
+	if (inst !== ghost)
+		x = side > 0 ? Math.max(x, ghost.x + GHOST_GAP + half) : Math.min(x, ghost.x - GHOST_GAP - half);
+
+	const bottom = inst.y - Math.abs(inst.height) / 2 - tail.height;
+	const y = bottom - bubble.height / 2;
+	bubble.setPosition(x, y);
+	tail.setPosition(Math.max(x - half + 24, Math.min(x + half - 24, inst.x)), bottom + tail.height / 2 - 2);
+	bubbleText.setPosition(x, hint ? y - 12 : y);
+	hintText.setPosition(x, y + 33);
+
+	if (current !== text) {
+		current = text;
+		bubbleText.typewriterText(text, TYPING_TIME);
+	}
+	if (hintText.text !== hint)
+		hintText.text = hint;
+	bubble.isVisible = tail.isVisible = bubbleText.isVisible = true;
+	hintText.isVisible = hint !== "";
 }

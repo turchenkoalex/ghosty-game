@@ -10,10 +10,10 @@ const TRIGGER = 440;                  // px до дома, где начинае
 const MEETING = { x: -262, y: 380 };  // место встречи: x от дома, y на сцене
 const LINE_TIME = 2.8;
 const SCRIPT = [
-	["Grandpa", "Внучок! Наконец-то ты дома!", 1],
-	["Kid", "Ура-а-а! Ты вернулся!", 1],
-	["Mom", "Мы так тебя ждали, родной!", -1],
-	["Ghost", "Я дома!", 1]
+	["Grandpa", "Внучок! Наконец-то ты дома!"],
+	["Kid", "Ура-а-а! Ты вернулся!"],
+	["Mom", "Мы так тебя ждали, родной!"],
+	["Ghost", "Я дома!"]
 ];
 
 let house, cast, time, hearts, nextHeart;
@@ -61,7 +61,7 @@ export function updateEnding(runtime, ghost, dt) {
 
 	const line = SCRIPT[Math.floor(time / LINE_TIME)];
 	if (line) {
-		say(cast[line[0]], line[1], line[2]);
+		say(runtime, cast[line[0]], line[1], ghost);
 		return;
 	}
 

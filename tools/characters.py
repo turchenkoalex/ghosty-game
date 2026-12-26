@@ -161,10 +161,15 @@ def house():
     return c
 
 def bubble():
-    c=C(160,46); r={(x,y) for y in range(1,38) for x in range(1,159) if not((x<4 or x>155) and (y<4 or y>34) and min(x-1,158-x)+min(y-1,37-y)<3)}
-    r|={(x,y) for y in range(38,45) for x in range(24+(y-38),36-(y-38)//2)}
+    c=C(160,50); r={(x,y) for y in range(1,49) for x in range(1,159) if min(x-1,158-x)+min(y-1,48-y)>=3}
     for p in r: c.put(*p,'fff6e4')
     c.outline('5a4148'); return c
+def bubble_tail():
+    c=C(16,9)
+    for y in range(8):
+        for x in range(1+y,15-y): c.put(x,y,'fff6e4')
+    for y in range(1,8): c.put(y,y,'5a4148'); c.put(15-y,y,'5a4148')
+    c.rect(7,8,2,1,'5a4148'); return c
 def heart():
     c=C(11,10)
     for x in range(1,10):
