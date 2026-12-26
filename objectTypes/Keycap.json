@@ -1,7 +1,7 @@
 {
 	"name": "Keycap",
 	"plugin-id": "Sprite",
-	"sid": 980985398221292,
+	"sid": 111405738612076,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5471690,
+						"imageSpriteId": 5416133,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5542071,
+						"imageSpriteId": 6633528,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2540128,
+						"imageSpriteId": 3432940,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5382099,
+						"imageSpriteId": 6663865,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 274284,
+						"imageSpriteId": 2367094,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,7 +90,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3514154,
+						"imageSpriteId": 1594439,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -104,7 +104,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6150571,
+						"imageSpriteId": 6538254,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -118,13 +118,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5378632,
+						"imageSpriteId": 715831,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 813519292297129,
+				"sid": 973788828365319,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "PathHome",
 	"plugin-id": "Sprite",
-	"sid": 526979181695958,
+	"sid": 173543732782409,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2335861,
+						"imageSpriteId": 6542041,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 208545310267001,
+				"sid": 699568782345342,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

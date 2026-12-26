@@ -31,7 +31,7 @@ const nearest=(g,R,rad)=>{let b=null,d=rad;for(const n of['Spirit','Orb'])for(co
 const top=(g)=>[1,g.y>55?-1:0];
 const bottom=(g)=>[1,g.y<425?1:0];
 const middle=(g)=>[1,g.y>215?-1:g.y<195?1:0];
-const shooter=(skill,lane)=>{let react=0,tgt=null;return(g,R,t)=>{const boss=R.pool.Boss[0],atBoss=boss.isVisible&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
+const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign[0].isVisible)duck=t+3;const lane=t<duck?340:lane0;const boss=R.pool.Boss[0],atBoss=boss.isVisible&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
 if(b!==tgt){tgt=b;react=t+skill}
 const aim=b||(atBoss?boss:null);if(aim&&(t>react||!b)){R.m.down=true;const e=skill*60;R.m.x=aim.x+(Math.random()-.5)*e;R.m.y=aim.y+(Math.random()-.5)*e}
 let dx=1,dy=0;if(atBoss){const far=boss.x-g.x;dx=far<330?-1:far>420?1:0;const a=boss.animationName=='Angry';dy=a?(g.y>240?1:-1)*(Math.abs(g.y-240)<150?1:0):Math.sin(t*1.7)}
@@ -42,3 +42,5 @@ const N=40,stat=(n,mk,k=N)=>{const r=Array.from({length:k},()=>run(mk()));const 
 console.log(n.padEnd(26),'побед',w.length+'/'+k,'| ударов',av(r.map(x=>x.hits.length)),'| до босса',r.filter(x=>x.won||x.reached).length,'| бой, с',av(w.map(x=>x.bossT)),'| удары босса',av(w.map(x=>x.bossHits)),'| время',av(w.map(x=>x.t)),'| гибель x',av(r.filter(x=>!x.won).map(x=>x.maxX)))};
 stat('верхом без стрельбы',()=>top);stat('низом без стрельбы',()=>bottom);stat('серединой без стрельбы',()=>middle);
 stat('слабый стрелок 0.8с',()=>shooter(.8,150));stat('средний 0.45с',()=>shooter(.45,150));stat('хороший 0.2с',()=>shooter(.2,150));stat('хороший, верхом',()=>shooter(.2,55));
+
+stat('слабый, снижается от ворон',()=>shooter(.8,150,true));stat('слабый, по низу',()=>shooter(.8,340));

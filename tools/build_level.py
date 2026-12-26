@@ -3,7 +3,7 @@
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 from art import *
-from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel
+from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb,keycap,panel,crow,crow_sign
 
 CHUNKS=15                       # длина карты в кусках поля (1712 px каждый)
 FIRST_SPIRIT=1100               # px от начала карты до первого духа
@@ -59,7 +59,7 @@ beams=[beam(i) for i in range(4)]; glows=[glow(i) for i in range(4)]; L=life(); 
 for n,a in {'Sky':([S],0),'Cloud':(clouds,0),'Hills':([HI],0),'Trees':([BT],0),'Field':(F,0),'Life':([L],0),'BeamGlow':(glows,16),'Spark':([K],0)}.items(): object_type(n,{'Default':a})
 object_type('Tree',{'Default':(trees,0)},(.5,1))
 object_type('Beam',{'Default':(beams,16)},(0,.5))
-object_type('Spirit',{k:(v,8) for k,v in spirits.items()})
+object_type('Spirit',{**{k:(v,8) for k,v in spirits.items()},'Crow':([crow(i) for i in range(6)],14)}); SIGN=crow_sign(); object_type('CrowSign',{'Default':([SIGN],0)})
 
 people={k+s:[resident(k,i,s!='') for i in range(8)] for k in AN for s in('','Evil')}
 kin={k:[family(k.lower(),i) for i in range(8)] for k in('Grandpa','Mom','Kid')}
@@ -142,7 +142,7 @@ title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4'
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
-hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
+hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
 layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Boss',1,[inst('Boss',ARENA_X+240,200,BOSS[0],anim='Idle',locked=False)]),main,layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
@@ -159,7 +159,7 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse','Audio']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse','Audio']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

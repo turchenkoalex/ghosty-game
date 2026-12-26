@@ -1,7 +1,7 @@
 // Звуки и музыка. Проигрывает объект Audio через функции листа событий. M: выключить или включить звук
 
 const VOLUME = {              // дБ
-	beam: -14, poof: -11, woo: -20, hurt: -8, heal: -9, poison: -9, talk: -16, pop: -12, start: -9, saved: -9,
+	caw: -9, beam: -14, poof: -11, woo: -20, hurt: -8, heal: -9, poison: -9, talk: -16, pop: -12, start: -9, saved: -9,
 	death: -9, roar: -5, spit: -10, charge: -7, bosshit: -9, bossdie: -4, home: -6
 };
 const MUSIC_VOLUME = { forest: -17, boss: -15 };

@@ -2,6 +2,7 @@
 // hide (спрятан) -> peek (выглядывает) -> hunt (летит к призраку) -> home (возвращается) -> hide
 // vapor: испаряется от луча
 // Духи с тегами flier и walker не прячутся: patrol, стерегут небо или поле и встают на пути призрака
+// fly: ворона из crows.js, пролетает насквозь
 
 import { face } from "./ghost.js";
 import { sound, vary } from "./audio.js";
@@ -20,6 +21,7 @@ const GUARD_SPEED = 120;
 const SKY_ZONE = [48, 270];     // высоты, которые стерегут воздушный и наземный патрули
 const GROUND_ZONE = [230, 425];
 const TOUCH_RADIUS = 54;
+const CROW_TOUCH_RADIUS = 44;
 const VAPOR_TIME = 0.7;
 const LEASH_RADIUS = 550;   // дальше этого от дерева не гонится
 
@@ -47,6 +49,11 @@ export function setupSpirits(runtime) {
 	});
 }
 
+// Летит по прямой со скоростью vx и исчезает за экраном
+export function addFlyer(inst, vx) {
+	spirits.push({ inst, vx, state: "fly", timer: 0, phase: random(0, 6), home: { x: inst.x, y: inst.y } });
+}
+
 export function updateSpirits(ghost, dt) {
 	for (const s of spirits) update(s, ghost, dt);
 	spirits = spirits.filter(s => !s.isGone);
@@ -59,15 +66,15 @@ export function retreatAll() {
 		s.isRetired = true;
 		if (s.state === "hide")
 			s.timer = Infinity;
-		else if (s.state !== "vapor")
+		else if (s.state !== "vapor" && s.state !== "fly")
 			enter(s, "home", 0);
 	}
 }
 
 // Дух, который сейчас касается призрака
 export function findAttacker(ghost) {
-	const s = spirits.find(s => s.state !== "hide" && s.state !== "vapor" && distance(s.inst, ghost) < TOUCH_RADIUS);
-	return s && { inst: s.inst, retreat: () => enter(s, "home", 0) };
+	const s = spirits.find(s => s.state !== "hide" && s.state !== "vapor" && distance(s.inst, ghost) < (s.state === "fly" ? CROW_TOUCH_RADIUS : TOUCH_RADIUS));
+	return s && { inst: s.inst, retreat: () => s.state !== "fly" && enter(s, "home", 0) };
 }
 
 // Испаряет всех видимых духов вдоль отрезка a-b, возвращает их позиции
@@ -121,6 +128,16 @@ function update(s, ghost, dt) {
 		inst.width *= 1 - 0.9 * dt;
 		inst.opacity = Math.max(0, s.timer / VAPOR_TIME);
 		if (s.timer <= 0) {
+			inst.destroy();
+			s.isGone = true;
+		}
+		return;
+	}
+
+	if (s.state === "fly") {
+		s.phase += dt * 4;
+		inst.setPosition(inst.x + s.vx * dt, home.y + Math.sin(s.phase) * 8);
+		if (inst.x < ghost.x - 900) {
 			inst.destroy();
 			s.isGone = true;
 		}

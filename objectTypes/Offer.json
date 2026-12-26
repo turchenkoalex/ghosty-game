@@ -1,7 +1,7 @@
 {
 	"name": "Offer",
 	"plugin-id": "Sprite",
-	"sid": 384131692901527,
+	"sid": 892661039461926,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 741276,
+						"imageSpriteId": 5054177,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 435385145455870,
+				"sid": 344988453920646,
 				"name": "Good",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6339799,
+						"imageSpriteId": 4883860,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 568568726587280,
+				"sid": 293112298909144,
 				"name": "Poison",
 				"isLooping": false,
 				"isPingPong": false,

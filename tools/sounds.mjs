@@ -45,7 +45,9 @@ boss(){const beat=60/144,b=make(64*beat),r=[45,45,41,43,45,45,48,44];
 for(let q=0;q<16;q++){const n=r[q%8],t=q*4*beat;for(let i=0;i<8;i++)tone(b,t+i*beat/2,beat*.48,f(n-(i%4==3?0:12)),.2,{a:.02,p:1.4,h:[1,.6,.4,.25],loop:true});
 for(let i=0;i<4;i++){tone(b,t+i*beat,.16,u=>130*2**(-2*u),i%2?.2:.4,{a:.01,loop:true});if(i%2)noise(b,t+i*beat,.14,5000,.4,{a:.01,loop:true});noise(b,t+(i+.5)*beat,.04,9000,.22,{a:.02,loop:true})}
 [n+12,n+15+(n%2?0:1),n+19].forEach(k=>pad(b,t,4*beat,k,.03,true))}
-[[0,69],[.75,72],[1.5,71],[2,69],[4,76],[5,74],[6,72],[8,69],[8.75,72],[9.5,77],[10,76],[12,74],[13,71],[14,67]].forEach(([t,n])=>{for(const o of[0,16,32,48])tone(b,(t+o)*beat,beat*.8,f(n+(o>=32?12:0)),o>=32?.09:.14,{a:.02,p:1.5,h:[1,.5,.33,.2],loop:true})});return b}};
+[[0,69],[.75,72],[1.5,71],[2,69],[4,76],[5,74],[6,72],[8,69],[8.75,72],[9.5,77],[10,76],[12,74],[13,71],[14,67]].forEach(([t,n])=>{for(const o of[0,16,32,48])tone(b,(t+o)*beat,beat*.8,f(n+(o>=32?12:0)),o>=32?.09:.14,{a:.02,p:1.5,h:[1,.5,.33,.2],loop:true})});return b},
+// Новые звуки добавлять в конец: шум общий, иначе прежние слегка изменятся
+caw(){const b=make(.75);[[0,1],[.36,.8]].forEach(([t,v])=>{tone(b,t,.3,u=>620+130*Math.sin(u*Math.PI)-170*u,.3*v,{a:.12,p:1,h:[1,.8,.9,.6,.4,.25],vib:.03});noise(b,t,.28,2600,.5*v,{a:.15,p:1.2})});return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

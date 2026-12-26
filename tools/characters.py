@@ -295,3 +295,27 @@ def panel():
     for x in(85,170):
         for y in range(12,74,4): c.rect(x,y,1,2,'d9c3a6')
     return c
+
+# ---- вороны: мельче духов, 30x24, лицом вправо; и значок-предупреждение
+def crow(i):
+    c=C(30,24); ph=2*math.pi*i/6; f=math.sin(ph); by=13-round(f); pal=('1d1a2b','332f47','4c4866'); O='100e1a'
+    body=disc(14,by,8,4.2)|disc(21,by-2,4.2,3.8)
+    for k in range(8):                               # рваный дымный хвост
+        for y in range(-2,3-(k%3)): body.add((7-k,by+y//(1+k//4)+(k%2)))
+    shade(c,body,pal,17,by-4,6)
+    if f>.3 or f<-.3:                                # крыло: широкое у плеча, острое к концу
+        n=10 if f>0 else 8; d=-1 if f>0 else 1
+        for k in range(n):
+            x0=round(17-k*.9); w=max(2,round(9*(1-k/n)))
+            for x in range(x0-w,x0+1): c.put(x,by+d*(k+1),pal[2] if x>x0-2 else pal[0] if x<x0-w+2 else pal[1])
+    else: c.rect(8,by-2,10,2,pal[2]); c.rect(6,by,9,1,pal[0])
+    c.outline(O)
+    c.rect(25,by-2,3,2,'e0a74e'); c.put(28,by-1,'e0a74e'); c.rect(25,by,2,1,'a86f34')
+    c.rect(21,by-4,3,2,'ff7a55'); c.put(23,by-3,'fff0b0')
+    return c
+def crow_sign():
+    c=C(16,16); s=disc(8,7.5,6.5,6.5)|{(x,y) for x in range(0,3) for y in range(7,9)}
+    for p in s: c.put(*p,'d9654a')
+    for x,y in s:
+        if x<8 and y<5: c.put(x,y,'ee8a66')
+    c.outline('4a2530'); c.rect(7,3,2,6,'fff6e4'); c.rect(7,10,2,2,'fff6e4'); return c
