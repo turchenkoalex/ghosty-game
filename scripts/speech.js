@@ -42,7 +42,8 @@ export function say(runtime, inst, text, ghost, hint = "") {
 	if (inst !== ghost)
 		x = side > 0 ? Math.max(x, ghost.x + GHOST_GAP + half) : Math.min(x, ghost.x - GHOST_GAP - half);
 
-	const bottom = inst.y - Math.abs(inst.height) / 2 - tail.height;
+	// У высоких персонажей облачко не вылезает за верхний край
+	const bottom = Math.max(60 + bubble.height, inst.y - Math.abs(inst.height) / 2 - tail.height);
 	const y = bottom - bubble.height / 2;
 	bubble.setPosition(x, y);
 	tail.setPosition(Math.max(x - half + 24, Math.min(x + half - 24, inst.x)), bottom + tail.height / 2 - 2);

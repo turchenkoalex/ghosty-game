@@ -15,8 +15,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 342,
-					"sid": 443782013955501,
+					"uid": 367,
+					"sid": 211048571077964,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -40,7 +40,7 @@
 					}
 				}
 			],
-			"sid": 291756128794956,
+			"sid": 764997280073849,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -80,12 +80,12 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
-						"initial-frame": 0,
+						"initial-frame": 2,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 310,
-					"sid": 714039310873968,
+					"uid": 334,
+					"sid": 920084617835373,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -93,138 +93,6 @@
 					"locked": false,
 					"world": {
 						"x": 80,
-						"y": 156,
-						"width": 184,
-						"height": 60,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Cloud",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 2,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 311,
-					"sid": 652600615349826,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 367,
-						"y": 90,
-						"width": 88,
-						"height": 32,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Cloud",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 2,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 312,
-					"sid": 965891699804428,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 696,
-						"y": 102,
-						"width": 88,
-						"height": 32,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Cloud",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 2,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 313,
-					"sid": 742373386071854,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 886,
-						"y": 144,
-						"width": 88,
-						"height": 32,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Cloud",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 2,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 314,
-					"sid": 531510549269701,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1104,
 						"y": 154,
 						"width": 88,
 						"height": 32,
@@ -249,15 +117,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 315,
-					"sid": 419808439530131,
+					"uid": 335,
+					"sid": 323920314534366,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1276,
+						"x": 252,
 						"y": 74,
 						"width": 184,
 						"height": 60,
@@ -282,15 +150,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 316,
-					"sid": 221757214242641,
+					"uid": 336,
+					"sid": 776476511464357,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1530,
+						"x": 506,
 						"y": 176,
 						"width": 184,
 						"height": 60,
@@ -315,15 +183,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 317,
-					"sid": 232933636504722,
+					"uid": 337,
+					"sid": 681993127996206,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1818,
+						"x": 794,
 						"y": 132,
 						"width": 184,
 						"height": 60,
@@ -348,15 +216,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 318,
-					"sid": 941347883742443,
+					"uid": 338,
+					"sid": 901787692981408,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2031,
+						"x": 1007,
 						"y": 94,
 						"width": 88,
 						"height": 32,
@@ -381,15 +249,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 319,
-					"sid": 713935566954391,
+					"uid": 339,
+					"sid": 891383395437045,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2222,
+						"x": 1198,
 						"y": 108,
 						"width": 88,
 						"height": 32,
@@ -414,15 +282,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 320,
-					"sid": 956883229728655,
+					"uid": 340,
+					"sid": 605965058825991,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2525,
+						"x": 1501,
 						"y": 130,
 						"width": 88,
 						"height": 32,
@@ -447,15 +315,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 321,
-					"sid": 253792683052082,
+					"uid": 341,
+					"sid": 853047868966773,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 2838,
+						"x": 1814,
 						"y": 68,
 						"width": 184,
 						"height": 60,
@@ -480,15 +348,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 322,
-					"sid": 663366888160010,
+					"uid": 342,
+					"sid": 322211003432582,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 3015,
+						"x": 1991,
 						"y": 176,
 						"width": 128,
 						"height": 44,
@@ -513,15 +381,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 323,
-					"sid": 744663311374106,
+					"uid": 343,
+					"sid": 692436447614236,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 3292,
+						"x": 2268,
 						"y": 78,
 						"width": 184,
 						"height": 60,
@@ -536,9 +404,141 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "Cloud",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 344,
+					"sid": 863975912825605,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2578,
+						"y": 120,
+						"width": 88,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Cloud",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 345,
+					"sid": 752286944618917,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2807,
+						"y": 140,
+						"width": 128,
+						"height": 44,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Cloud",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 346,
+					"sid": 478315344877976,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3064,
+						"y": 100,
+						"width": 128,
+						"height": 44,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Cloud",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 347,
+					"sid": 799890094740099,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3315,
+						"y": 116,
+						"width": 88,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
-			"sid": 798097324464620,
+			"sid": 178535292051148,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -582,8 +582,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 343,
-					"sid": 697802190708788,
+					"uid": 368,
+					"sid": 175434036094607,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -615,8 +615,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 344,
-					"sid": 504672666288696,
+					"uid": 369,
+					"sid": 598193257653745,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -648,8 +648,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 345,
-					"sid": 103962219818753,
+					"uid": 370,
+					"sid": 284799642633612,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -681,8 +681,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 346,
-					"sid": 538158298010966,
+					"uid": 371,
+					"sid": 899664959224112,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -706,7 +706,7 @@
 					}
 				}
 			],
-			"sid": 579488342231131,
+			"sid": 281977532949175,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -750,8 +750,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 347,
-					"sid": 556275723184321,
+					"uid": 372,
+					"sid": 204770102701152,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -783,8 +783,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 348,
-					"sid": 758008839474698,
+					"uid": 373,
+					"sid": 816041493969191,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -816,8 +816,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 349,
-					"sid": 926222749150708,
+					"uid": 374,
+					"sid": 410520504404569,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -849,8 +849,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 350,
-					"sid": 943046106022062,
+					"uid": 375,
+					"sid": 442728103748025,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -882,8 +882,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 351,
-					"sid": 654729676982451,
+					"uid": 376,
+					"sid": 694578989762174,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -915,8 +915,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 352,
-					"sid": 939661758286863,
+					"uid": 377,
+					"sid": 367100613271424,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -940,7 +940,7 @@
 					}
 				}
 			],
-			"sid": 820975748711692,
+			"sid": 475989537508776,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -984,8 +984,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 353,
-					"sid": 830423471479122,
+					"uid": 378,
+					"sid": 177186012919894,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1017,8 +1017,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 354,
-					"sid": 808950026060110,
+					"uid": 379,
+					"sid": 887220582344192,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1050,8 +1050,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 355,
-					"sid": 558238739978432,
+					"uid": 380,
+					"sid": 841725919267326,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1083,8 +1083,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 356,
-					"sid": 808488018138901,
+					"uid": 381,
+					"sid": 626848039773152,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1116,8 +1116,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 357,
-					"sid": 813519292297129,
+					"uid": 382,
+					"sid": 727857696155504,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1149,8 +1149,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 358,
-					"sid": 980985398221292,
+					"uid": 383,
+					"sid": 156005242785292,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1182,8 +1182,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 359,
-					"sid": 964126710271778,
+					"uid": 384,
+					"sid": 434252258776130,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1215,8 +1215,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 360,
-					"sid": 781691952513831,
+					"uid": 385,
+					"sid": 927634412905984,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1248,8 +1248,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 361,
-					"sid": 493444817617110,
+					"uid": 386,
+					"sid": 726274156679386,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1281,8 +1281,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 362,
-					"sid": 397894261560266,
+					"uid": 387,
+					"sid": 500652887853156,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1314,8 +1314,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 363,
-					"sid": 897162243700570,
+					"uid": 388,
+					"sid": 932990050719651,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1347,8 +1347,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 364,
-					"sid": 712770221279499,
+					"uid": 389,
+					"sid": 541983196450980,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1380,8 +1380,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 365,
-					"sid": 271215880535497,
+					"uid": 390,
+					"sid": 550041967845282,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1413,8 +1413,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 366,
-					"sid": 645547859841369,
+					"uid": 391,
+					"sid": 644512399112908,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1446,8 +1446,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 367,
-					"sid": 625910883981155,
+					"uid": 392,
+					"sid": 392198607107601,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1471,7 +1471,7 @@
 					}
 				}
 			],
-			"sid": 151103712723246,
+			"sid": 787254324459736,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -1516,7 +1516,7 @@
 						"live-preview": false
 					},
 					"uid": 108,
-					"sid": 916799981043234,
+					"sid": 752973049252031,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1549,7 +1549,7 @@
 						"live-preview": false
 					},
 					"uid": 116,
-					"sid": 427878292628872,
+					"sid": 761363181278454,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1582,7 +1582,7 @@
 						"live-preview": false
 					},
 					"uid": 123,
-					"sid": 987340205701227,
+					"sid": 228711258092638,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1615,7 +1615,7 @@
 						"live-preview": false
 					},
 					"uid": 129,
-					"sid": 351880720486005,
+					"sid": 565596323498901,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1648,7 +1648,7 @@
 						"live-preview": false
 					},
 					"uid": 136,
-					"sid": 113938439060316,
+					"sid": 866613726536714,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1681,7 +1681,7 @@
 						"live-preview": false
 					},
 					"uid": 143,
-					"sid": 230103845200343,
+					"sid": 333749730168924,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1714,7 +1714,7 @@
 						"live-preview": false
 					},
 					"uid": 150,
-					"sid": 385312745636003,
+					"sid": 548730938682552,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1747,7 +1747,7 @@
 						"live-preview": false
 					},
 					"uid": 157,
-					"sid": 771680170743422,
+					"sid": 975858154264417,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1780,7 +1780,7 @@
 						"live-preview": false
 					},
 					"uid": 164,
-					"sid": 711267868249247,
+					"sid": 200670944420747,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1813,7 +1813,7 @@
 						"live-preview": false
 					},
 					"uid": 170,
-					"sid": 377399908372541,
+					"sid": 146219460700773,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1846,7 +1846,7 @@
 						"live-preview": false
 					},
 					"uid": 176,
-					"sid": 539638124174089,
+					"sid": 788365335894863,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1879,7 +1879,7 @@
 						"live-preview": false
 					},
 					"uid": 181,
-					"sid": 476424874633012,
+					"sid": 920970418311983,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1912,7 +1912,7 @@
 						"live-preview": false
 					},
 					"uid": 188,
-					"sid": 181434305536869,
+					"sid": 975664380899434,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1945,7 +1945,7 @@
 						"live-preview": false
 					},
 					"uid": 193,
-					"sid": 427435464338182,
+					"sid": 268396116566470,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1978,7 +1978,7 @@
 						"live-preview": false
 					},
 					"uid": 198,
-					"sid": 995074524879633,
+					"sid": 242199037763748,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2011,7 +2011,7 @@
 						"live-preview": false
 					},
 					"uid": 203,
-					"sid": 220333411372303,
+					"sid": 802033463135016,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2044,7 +2044,7 @@
 						"live-preview": false
 					},
 					"uid": 209,
-					"sid": 940129720061279,
+					"sid": 154671316873001,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2077,7 +2077,7 @@
 						"live-preview": false
 					},
 					"uid": 215,
-					"sid": 851854907720952,
+					"sid": 381722148942912,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2110,7 +2110,7 @@
 						"live-preview": false
 					},
 					"uid": 219,
-					"sid": 709534243399661,
+					"sid": 293111774135668,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2143,7 +2143,7 @@
 						"live-preview": false
 					},
 					"uid": 223,
-					"sid": 390447900054516,
+					"sid": 878785212616549,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2176,7 +2176,7 @@
 						"live-preview": false
 					},
 					"uid": 229,
-					"sid": 499632497867170,
+					"sid": 293850776572413,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2209,7 +2209,7 @@
 						"live-preview": false
 					},
 					"uid": 233,
-					"sid": 547880378964885,
+					"sid": 457180341026637,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2242,7 +2242,7 @@
 						"live-preview": false
 					},
 					"uid": 237,
-					"sid": 108420223240103,
+					"sid": 873435542015493,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2275,7 +2275,7 @@
 						"live-preview": false
 					},
 					"uid": 241,
-					"sid": 593504285485523,
+					"sid": 919904562147311,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2308,7 +2308,7 @@
 						"live-preview": false
 					},
 					"uid": 245,
-					"sid": 657402199934708,
+					"sid": 826530275555914,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2341,7 +2341,7 @@
 						"live-preview": false
 					},
 					"uid": 248,
-					"sid": 564147292427581,
+					"sid": 992252681037529,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2374,7 +2374,7 @@
 						"live-preview": false
 					},
 					"uid": 252,
-					"sid": 154263559430628,
+					"sid": 721854781307755,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2407,7 +2407,7 @@
 						"live-preview": false
 					},
 					"uid": 255,
-					"sid": 279544101386715,
+					"sid": 623293388301790,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2440,7 +2440,7 @@
 						"live-preview": false
 					},
 					"uid": 259,
-					"sid": 518400906294189,
+					"sid": 678660772329898,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2473,7 +2473,7 @@
 						"live-preview": false
 					},
 					"uid": 263,
-					"sid": 743152085143301,
+					"sid": 910196486841222,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2506,7 +2506,7 @@
 						"live-preview": false
 					},
 					"uid": 266,
-					"sid": 345016832224588,
+					"sid": 543161948174865,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2539,7 +2539,7 @@
 						"live-preview": false
 					},
 					"uid": 269,
-					"sid": 158698382885274,
+					"sid": 712737922119227,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2572,7 +2572,7 @@
 						"live-preview": false
 					},
 					"uid": 272,
-					"sid": 491793947486281,
+					"sid": 387311012390559,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2605,7 +2605,7 @@
 						"live-preview": false
 					},
 					"uid": 275,
-					"sid": 921788494934253,
+					"sid": 194261272994292,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2638,7 +2638,7 @@
 						"live-preview": false
 					},
 					"uid": 278,
-					"sid": 401206490459629,
+					"sid": 192331920190580,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2671,7 +2671,7 @@
 						"live-preview": false
 					},
 					"uid": 281,
-					"sid": 842775796549583,
+					"sid": 593286981751489,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2703,16 +2703,676 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 284,
-					"sid": 530492522066095,
-					"tags": "",
+					"uid": 292,
+					"sid": 751990804950683,
+					"tags": "flier",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 23528,
-						"y": 310,
+						"x": 2000,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 293,
+					"sid": 134686246225736,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3855.01246105919,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 294,
+					"sid": 372737319413783,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 5626.401018769227,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bat",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 295,
+					"sid": 393182350317405,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 7175.259236532827,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 296,
+					"sid": 294614445481589,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 8776.819350446138,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bat",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 297,
+					"sid": 267092630811322,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 10282.131718712344,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 298,
+					"sid": 325685680865732,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 11720.756908245961,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bat",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 299,
+					"sid": 450307296091796,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 12967.161929163653,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Raven",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 300,
+					"sid": 952781157248597,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 14341.45773007076,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 301,
+					"sid": 602600008704686,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 15548.913148934966,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bat",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 302,
+					"sid": 289128771561420,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 16628.700240387916,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Raven",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 303,
+					"sid": 501895317165012,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 17799.54193710254,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 304,
+					"sid": 572839352593746,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 19077.06978600256,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bat",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 305,
+					"sid": 237137685987622,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 20150.337064168354,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Raven",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 306,
+					"sid": 335251546823073,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 21120.900140065554,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Owl",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 307,
+					"sid": 330607030130483,
+					"tags": "flier",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 22160.558429276523,
+						"y": 130,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Wolf",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 308,
+					"sid": 127190611380618,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 3100,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Wolf",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 309,
+					"sid": 740981426368398,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 5892.996884735203,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Wolf",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 310,
+					"sid": 114880976193093,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 8564.727584165526,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Boar",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 311,
+					"sid": 433729890824005,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 11094.803183159618,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Boar",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 312,
+					"sid": 858761656854578,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 13412.946311803564,
+						"y": 350,
 						"width": 80,
 						"height": 88,
 						"originX": 0.5,
@@ -2736,16 +3396,148 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 287,
-					"sid": 466446223509173,
-					"tags": "",
+					"uid": 313,
+					"sid": 915510184080122,
+					"tags": "walker",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 23772,
-						"y": 228,
+						"x": 15437.710920973152,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Wolf",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 314,
+					"sid": 831145053968304,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 17365.09116671449,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Boar",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 315,
+					"sid": 184645802136387,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 19280.396165413855,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Deer",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 316,
+					"sid": 520780095068228,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 21040.28422493179,
+						"y": 350,
+						"width": 80,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Spirit",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Wolf",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 317,
+					"sid": 592208883903733,
+					"tags": "walker",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 22780.228231360743,
+						"y": 350,
 						"width": 80,
 						"height": 88,
 						"originX": 0.5,
@@ -2761,7 +3553,7 @@
 					}
 				}
 			],
-			"sid": 674526053449117,
+			"sid": 906201137005869,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -2806,7 +3598,7 @@
 						"live-preview": false
 					},
 					"uid": 101,
-					"sid": 481784518344113,
+					"sid": 387435708985472,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2839,7 +3631,7 @@
 						"live-preview": false
 					},
 					"uid": 102,
-					"sid": 339849997251387,
+					"sid": 481510641013612,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2872,7 +3664,7 @@
 						"live-preview": false
 					},
 					"uid": 103,
-					"sid": 859368542563013,
+					"sid": 228253479939822,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2905,7 +3697,7 @@
 						"live-preview": false
 					},
 					"uid": 104,
-					"sid": 487142114164845,
+					"sid": 364798869460440,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2938,7 +3730,7 @@
 						"live-preview": false
 					},
 					"uid": 105,
-					"sid": 873617402185785,
+					"sid": 977683455990092,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2971,7 +3763,7 @@
 						"live-preview": false
 					},
 					"uid": 106,
-					"sid": 645497501260426,
+					"sid": 905142962994752,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3004,7 +3796,7 @@
 						"live-preview": false
 					},
 					"uid": 107,
-					"sid": 364181430567430,
+					"sid": 650335150280276,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3037,7 +3829,7 @@
 						"live-preview": false
 					},
 					"uid": 109,
-					"sid": 195339857555253,
+					"sid": 967229278765599,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3070,7 +3862,7 @@
 						"live-preview": false
 					},
 					"uid": 110,
-					"sid": 291057896498987,
+					"sid": 461104118236207,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3103,7 +3895,7 @@
 						"live-preview": false
 					},
 					"uid": 111,
-					"sid": 339781745790029,
+					"sid": 557787847274312,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3136,7 +3928,7 @@
 						"live-preview": false
 					},
 					"uid": 112,
-					"sid": 954686758096034,
+					"sid": 528101179592139,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3169,7 +3961,7 @@
 						"live-preview": false
 					},
 					"uid": 113,
-					"sid": 775775876251869,
+					"sid": 265879316873199,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3202,7 +3994,7 @@
 						"live-preview": false
 					},
 					"uid": 114,
-					"sid": 514452555629568,
+					"sid": 240758226630575,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3235,7 +4027,7 @@
 						"live-preview": false
 					},
 					"uid": 115,
-					"sid": 483125423061561,
+					"sid": 229129655897701,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3268,7 +4060,7 @@
 						"live-preview": false
 					},
 					"uid": 117,
-					"sid": 780026226402904,
+					"sid": 186300401546388,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3301,7 +4093,7 @@
 						"live-preview": false
 					},
 					"uid": 118,
-					"sid": 252387539011283,
+					"sid": 719555778903270,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3334,7 +4126,7 @@
 						"live-preview": false
 					},
 					"uid": 119,
-					"sid": 720565135626456,
+					"sid": 737219488748371,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3367,7 +4159,7 @@
 						"live-preview": false
 					},
 					"uid": 120,
-					"sid": 217406239248318,
+					"sid": 510831947300912,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3400,7 +4192,7 @@
 						"live-preview": false
 					},
 					"uid": 121,
-					"sid": 144063446997161,
+					"sid": 432765007012176,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3433,7 +4225,7 @@
 						"live-preview": false
 					},
 					"uid": 122,
-					"sid": 182409283837446,
+					"sid": 701564133693033,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3466,7 +4258,7 @@
 						"live-preview": false
 					},
 					"uid": 124,
-					"sid": 483815994384752,
+					"sid": 221291066929959,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3499,7 +4291,7 @@
 						"live-preview": false
 					},
 					"uid": 125,
-					"sid": 792636983511077,
+					"sid": 151512922983174,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3532,7 +4324,7 @@
 						"live-preview": false
 					},
 					"uid": 126,
-					"sid": 980346264526229,
+					"sid": 432970894859570,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3565,7 +4357,7 @@
 						"live-preview": false
 					},
 					"uid": 127,
-					"sid": 525635236883875,
+					"sid": 790935737053992,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3598,7 +4390,7 @@
 						"live-preview": false
 					},
 					"uid": 128,
-					"sid": 742639105847568,
+					"sid": 116379589695722,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3631,7 +4423,7 @@
 						"live-preview": false
 					},
 					"uid": 130,
-					"sid": 192034990026370,
+					"sid": 989324024581105,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3664,7 +4456,7 @@
 						"live-preview": false
 					},
 					"uid": 131,
-					"sid": 400308203202737,
+					"sid": 311578850835328,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3697,7 +4489,7 @@
 						"live-preview": false
 					},
 					"uid": 132,
-					"sid": 735510400308723,
+					"sid": 984407809907883,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3730,7 +4522,7 @@
 						"live-preview": false
 					},
 					"uid": 133,
-					"sid": 615400861471231,
+					"sid": 760673293448349,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3763,7 +4555,7 @@
 						"live-preview": false
 					},
 					"uid": 134,
-					"sid": 412080470247027,
+					"sid": 282417659235317,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3796,7 +4588,7 @@
 						"live-preview": false
 					},
 					"uid": 135,
-					"sid": 986099460504828,
+					"sid": 607674220640411,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3829,7 +4621,7 @@
 						"live-preview": false
 					},
 					"uid": 137,
-					"sid": 854817368190533,
+					"sid": 278955144247382,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3862,7 +4654,7 @@
 						"live-preview": false
 					},
 					"uid": 138,
-					"sid": 203225306475921,
+					"sid": 589880116483765,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3895,7 +4687,7 @@
 						"live-preview": false
 					},
 					"uid": 139,
-					"sid": 229593824339091,
+					"sid": 711281092688216,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3928,7 +4720,7 @@
 						"live-preview": false
 					},
 					"uid": 140,
-					"sid": 145061894403432,
+					"sid": 719481575792931,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3961,7 +4753,7 @@
 						"live-preview": false
 					},
 					"uid": 141,
-					"sid": 369802062719368,
+					"sid": 901201467653274,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3994,7 +4786,7 @@
 						"live-preview": false
 					},
 					"uid": 142,
-					"sid": 574020880846550,
+					"sid": 454049087853932,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4027,7 +4819,7 @@
 						"live-preview": false
 					},
 					"uid": 144,
-					"sid": 288456511651665,
+					"sid": 457378439299871,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4060,7 +4852,7 @@
 						"live-preview": false
 					},
 					"uid": 145,
-					"sid": 371814224695115,
+					"sid": 130692006464767,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4093,7 +4885,7 @@
 						"live-preview": false
 					},
 					"uid": 146,
-					"sid": 937673924205203,
+					"sid": 985922949269496,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4126,7 +4918,7 @@
 						"live-preview": false
 					},
 					"uid": 147,
-					"sid": 215783062726838,
+					"sid": 917947726129091,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4159,7 +4951,7 @@
 						"live-preview": false
 					},
 					"uid": 148,
-					"sid": 525905985301544,
+					"sid": 460569361717919,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4192,7 +4984,7 @@
 						"live-preview": false
 					},
 					"uid": 149,
-					"sid": 431042414093460,
+					"sid": 540528137683700,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4225,7 +5017,7 @@
 						"live-preview": false
 					},
 					"uid": 151,
-					"sid": 637067241874062,
+					"sid": 172271685121515,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4258,7 +5050,7 @@
 						"live-preview": false
 					},
 					"uid": 152,
-					"sid": 212735652179713,
+					"sid": 457306547310379,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4291,7 +5083,7 @@
 						"live-preview": false
 					},
 					"uid": 153,
-					"sid": 834143946570565,
+					"sid": 777170184040153,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4324,7 +5116,7 @@
 						"live-preview": false
 					},
 					"uid": 154,
-					"sid": 144608893629062,
+					"sid": 613252757116256,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4357,7 +5149,7 @@
 						"live-preview": false
 					},
 					"uid": 155,
-					"sid": 111828457024945,
+					"sid": 381544174484894,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4390,7 +5182,7 @@
 						"live-preview": false
 					},
 					"uid": 156,
-					"sid": 432760861662411,
+					"sid": 983982503176170,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4423,7 +5215,7 @@
 						"live-preview": false
 					},
 					"uid": 158,
-					"sid": 606481098882247,
+					"sid": 627957515646212,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4456,7 +5248,7 @@
 						"live-preview": false
 					},
 					"uid": 159,
-					"sid": 452721574704508,
+					"sid": 500624507026220,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4489,7 +5281,7 @@
 						"live-preview": false
 					},
 					"uid": 160,
-					"sid": 170890147001877,
+					"sid": 306288391992766,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4522,7 +5314,7 @@
 						"live-preview": false
 					},
 					"uid": 161,
-					"sid": 225380643199995,
+					"sid": 334005029351989,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4555,7 +5347,7 @@
 						"live-preview": false
 					},
 					"uid": 162,
-					"sid": 342284474146304,
+					"sid": 324297397033174,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4588,7 +5380,7 @@
 						"live-preview": false
 					},
 					"uid": 163,
-					"sid": 795590505588183,
+					"sid": 505845402900110,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4621,7 +5413,7 @@
 						"live-preview": false
 					},
 					"uid": 165,
-					"sid": 874833006440653,
+					"sid": 948127120544641,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4654,7 +5446,7 @@
 						"live-preview": false
 					},
 					"uid": 166,
-					"sid": 845157365016025,
+					"sid": 201882842953892,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4687,7 +5479,7 @@
 						"live-preview": false
 					},
 					"uid": 167,
-					"sid": 391702822107704,
+					"sid": 746670256318849,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4720,7 +5512,7 @@
 						"live-preview": false
 					},
 					"uid": 168,
-					"sid": 709787358719895,
+					"sid": 481550478373217,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4753,7 +5545,7 @@
 						"live-preview": false
 					},
 					"uid": 169,
-					"sid": 446012047953070,
+					"sid": 356061400676956,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4786,7 +5578,7 @@
 						"live-preview": false
 					},
 					"uid": 171,
-					"sid": 191613200603003,
+					"sid": 310330248943595,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4819,7 +5611,7 @@
 						"live-preview": false
 					},
 					"uid": 172,
-					"sid": 416138884563992,
+					"sid": 992534219181541,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4852,7 +5644,7 @@
 						"live-preview": false
 					},
 					"uid": 173,
-					"sid": 604292525434208,
+					"sid": 751906659504879,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4885,7 +5677,7 @@
 						"live-preview": false
 					},
 					"uid": 174,
-					"sid": 834096198877202,
+					"sid": 376799057881488,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4918,7 +5710,7 @@
 						"live-preview": false
 					},
 					"uid": 175,
-					"sid": 824477550330503,
+					"sid": 213654860537822,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4951,7 +5743,7 @@
 						"live-preview": false
 					},
 					"uid": 177,
-					"sid": 445409716418794,
+					"sid": 203631530557522,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -4984,7 +5776,7 @@
 						"live-preview": false
 					},
 					"uid": 178,
-					"sid": 468439650838165,
+					"sid": 347872205274686,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5017,7 +5809,7 @@
 						"live-preview": false
 					},
 					"uid": 179,
-					"sid": 456611936941970,
+					"sid": 552355592487532,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5050,7 +5842,7 @@
 						"live-preview": false
 					},
 					"uid": 180,
-					"sid": 440934166163608,
+					"sid": 401811957501601,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5083,7 +5875,7 @@
 						"live-preview": false
 					},
 					"uid": 182,
-					"sid": 712741942850563,
+					"sid": 124219643262146,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5116,7 +5908,7 @@
 						"live-preview": false
 					},
 					"uid": 183,
-					"sid": 751879877192554,
+					"sid": 111165348947636,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5149,7 +5941,7 @@
 						"live-preview": false
 					},
 					"uid": 184,
-					"sid": 770997619196346,
+					"sid": 945246517954554,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5182,7 +5974,7 @@
 						"live-preview": false
 					},
 					"uid": 185,
-					"sid": 375952044093658,
+					"sid": 504413228031688,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5215,7 +6007,7 @@
 						"live-preview": false
 					},
 					"uid": 186,
-					"sid": 122936070921011,
+					"sid": 627862189153049,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5248,7 +6040,7 @@
 						"live-preview": false
 					},
 					"uid": 187,
-					"sid": 374451881679115,
+					"sid": 213641201881212,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5281,7 +6073,7 @@
 						"live-preview": false
 					},
 					"uid": 189,
-					"sid": 720602450760859,
+					"sid": 469400666655190,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5314,7 +6106,7 @@
 						"live-preview": false
 					},
 					"uid": 190,
-					"sid": 179847168157511,
+					"sid": 673387055122574,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5347,7 +6139,7 @@
 						"live-preview": false
 					},
 					"uid": 191,
-					"sid": 184588217685585,
+					"sid": 849003423652444,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5380,7 +6172,7 @@
 						"live-preview": false
 					},
 					"uid": 192,
-					"sid": 815374140191317,
+					"sid": 302173444626521,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5413,7 +6205,7 @@
 						"live-preview": false
 					},
 					"uid": 194,
-					"sid": 991921902846506,
+					"sid": 259360401679058,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5446,7 +6238,7 @@
 						"live-preview": false
 					},
 					"uid": 195,
-					"sid": 655362288924493,
+					"sid": 444101268315484,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5479,7 +6271,7 @@
 						"live-preview": false
 					},
 					"uid": 196,
-					"sid": 273593383073658,
+					"sid": 898628152891091,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5512,7 +6304,7 @@
 						"live-preview": false
 					},
 					"uid": 197,
-					"sid": 664556704700219,
+					"sid": 777672478505465,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5545,7 +6337,7 @@
 						"live-preview": false
 					},
 					"uid": 199,
-					"sid": 186815583105148,
+					"sid": 332769591271541,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5578,7 +6370,7 @@
 						"live-preview": false
 					},
 					"uid": 200,
-					"sid": 295054501996578,
+					"sid": 714168046939855,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5611,7 +6403,7 @@
 						"live-preview": false
 					},
 					"uid": 201,
-					"sid": 973932126687417,
+					"sid": 913608155304873,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5644,7 +6436,7 @@
 						"live-preview": false
 					},
 					"uid": 202,
-					"sid": 460046530946648,
+					"sid": 977912926546789,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5677,7 +6469,7 @@
 						"live-preview": false
 					},
 					"uid": 204,
-					"sid": 679114961879506,
+					"sid": 856828229699174,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5710,7 +6502,7 @@
 						"live-preview": false
 					},
 					"uid": 205,
-					"sid": 430440188994321,
+					"sid": 722567995685553,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5743,7 +6535,7 @@
 						"live-preview": false
 					},
 					"uid": 206,
-					"sid": 259515973317357,
+					"sid": 331299835580250,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5776,7 +6568,7 @@
 						"live-preview": false
 					},
 					"uid": 207,
-					"sid": 135758706405195,
+					"sid": 436558697451199,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5809,7 +6601,7 @@
 						"live-preview": false
 					},
 					"uid": 208,
-					"sid": 455862864282688,
+					"sid": 705162750172472,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5842,7 +6634,7 @@
 						"live-preview": false
 					},
 					"uid": 210,
-					"sid": 876418361854815,
+					"sid": 378432712985647,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5875,7 +6667,7 @@
 						"live-preview": false
 					},
 					"uid": 211,
-					"sid": 300584444990780,
+					"sid": 975697671864509,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5908,7 +6700,7 @@
 						"live-preview": false
 					},
 					"uid": 212,
-					"sid": 587106409820258,
+					"sid": 867949019116245,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5941,7 +6733,7 @@
 						"live-preview": false
 					},
 					"uid": 213,
-					"sid": 277775299860647,
+					"sid": 602936218137856,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -5974,7 +6766,7 @@
 						"live-preview": false
 					},
 					"uid": 214,
-					"sid": 904816950286707,
+					"sid": 584329753519357,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6007,7 +6799,7 @@
 						"live-preview": false
 					},
 					"uid": 216,
-					"sid": 384388026669402,
+					"sid": 594718133189080,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6040,7 +6832,7 @@
 						"live-preview": false
 					},
 					"uid": 217,
-					"sid": 172523863317745,
+					"sid": 705804498407650,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6073,7 +6865,7 @@
 						"live-preview": false
 					},
 					"uid": 218,
-					"sid": 718421303621293,
+					"sid": 112234013809253,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6106,7 +6898,7 @@
 						"live-preview": false
 					},
 					"uid": 220,
-					"sid": 610381864667979,
+					"sid": 646943718277923,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6139,7 +6931,7 @@
 						"live-preview": false
 					},
 					"uid": 221,
-					"sid": 545529889187355,
+					"sid": 992910920770230,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6172,7 +6964,7 @@
 						"live-preview": false
 					},
 					"uid": 222,
-					"sid": 481310788381407,
+					"sid": 121292603610235,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6205,7 +6997,7 @@
 						"live-preview": false
 					},
 					"uid": 224,
-					"sid": 127481287182397,
+					"sid": 753102841434833,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6238,7 +7030,7 @@
 						"live-preview": false
 					},
 					"uid": 225,
-					"sid": 827828564177292,
+					"sid": 768271735379574,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6271,7 +7063,7 @@
 						"live-preview": false
 					},
 					"uid": 226,
-					"sid": 569147578365260,
+					"sid": 255929325106327,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6304,7 +7096,7 @@
 						"live-preview": false
 					},
 					"uid": 227,
-					"sid": 742445401363790,
+					"sid": 411779531229992,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6337,7 +7129,7 @@
 						"live-preview": false
 					},
 					"uid": 228,
-					"sid": 170166961936776,
+					"sid": 735089932651374,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6370,7 +7162,7 @@
 						"live-preview": false
 					},
 					"uid": 230,
-					"sid": 255695055864131,
+					"sid": 200483390320851,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6403,7 +7195,7 @@
 						"live-preview": false
 					},
 					"uid": 231,
-					"sid": 240881771538178,
+					"sid": 647184131479915,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6436,7 +7228,7 @@
 						"live-preview": false
 					},
 					"uid": 232,
-					"sid": 391731953448417,
+					"sid": 299935054710329,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6469,7 +7261,7 @@
 						"live-preview": false
 					},
 					"uid": 234,
-					"sid": 551579579139267,
+					"sid": 819577474355984,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6502,7 +7294,7 @@
 						"live-preview": false
 					},
 					"uid": 235,
-					"sid": 789549148920857,
+					"sid": 354149241239567,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6535,7 +7327,7 @@
 						"live-preview": false
 					},
 					"uid": 236,
-					"sid": 362929691240462,
+					"sid": 452390205546361,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6568,7 +7360,7 @@
 						"live-preview": false
 					},
 					"uid": 238,
-					"sid": 695261755081309,
+					"sid": 902592915303228,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6601,7 +7393,7 @@
 						"live-preview": false
 					},
 					"uid": 239,
-					"sid": 663960633278306,
+					"sid": 479371936872040,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6634,7 +7426,7 @@
 						"live-preview": false
 					},
 					"uid": 240,
-					"sid": 830530527966907,
+					"sid": 788249441279111,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6667,7 +7459,7 @@
 						"live-preview": false
 					},
 					"uid": 242,
-					"sid": 872947784207556,
+					"sid": 835671709782427,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6700,7 +7492,7 @@
 						"live-preview": false
 					},
 					"uid": 243,
-					"sid": 923506889393330,
+					"sid": 347100834805504,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6733,7 +7525,7 @@
 						"live-preview": false
 					},
 					"uid": 244,
-					"sid": 368384885897905,
+					"sid": 959277234352395,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6766,7 +7558,7 @@
 						"live-preview": false
 					},
 					"uid": 246,
-					"sid": 639111540386258,
+					"sid": 515108062698842,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6799,7 +7591,7 @@
 						"live-preview": false
 					},
 					"uid": 247,
-					"sid": 353398588836261,
+					"sid": 676045993615502,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6832,7 +7624,7 @@
 						"live-preview": false
 					},
 					"uid": 249,
-					"sid": 730962207749123,
+					"sid": 329509664926282,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6865,7 +7657,7 @@
 						"live-preview": false
 					},
 					"uid": 250,
-					"sid": 409876106836589,
+					"sid": 436327343227398,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6898,7 +7690,7 @@
 						"live-preview": false
 					},
 					"uid": 251,
-					"sid": 827799269436724,
+					"sid": 437282461297116,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6931,7 +7723,7 @@
 						"live-preview": false
 					},
 					"uid": 253,
-					"sid": 180560364860705,
+					"sid": 285973679988220,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6964,7 +7756,7 @@
 						"live-preview": false
 					},
 					"uid": 254,
-					"sid": 676113011110839,
+					"sid": 889568324846253,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -6997,7 +7789,7 @@
 						"live-preview": false
 					},
 					"uid": 256,
-					"sid": 962470285184378,
+					"sid": 195672950210636,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7030,7 +7822,7 @@
 						"live-preview": false
 					},
 					"uid": 257,
-					"sid": 451058617377466,
+					"sid": 238761186114189,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7063,7 +7855,7 @@
 						"live-preview": false
 					},
 					"uid": 258,
-					"sid": 879748300605355,
+					"sid": 782414024678689,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7096,7 +7888,7 @@
 						"live-preview": false
 					},
 					"uid": 260,
-					"sid": 889574612231920,
+					"sid": 524688819654237,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7129,7 +7921,7 @@
 						"live-preview": false
 					},
 					"uid": 261,
-					"sid": 929133563548252,
+					"sid": 275390041598682,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7162,7 +7954,7 @@
 						"live-preview": false
 					},
 					"uid": 262,
-					"sid": 769437073798893,
+					"sid": 580479067702598,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7195,7 +7987,7 @@
 						"live-preview": false
 					},
 					"uid": 264,
-					"sid": 298467763832690,
+					"sid": 980759313000780,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7228,7 +8020,7 @@
 						"live-preview": false
 					},
 					"uid": 265,
-					"sid": 382145660675492,
+					"sid": 657349539977816,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7261,7 +8053,7 @@
 						"live-preview": false
 					},
 					"uid": 267,
-					"sid": 741221186998224,
+					"sid": 817168129301288,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7294,7 +8086,7 @@
 						"live-preview": false
 					},
 					"uid": 268,
-					"sid": 953151099358594,
+					"sid": 532320017682687,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7327,7 +8119,7 @@
 						"live-preview": false
 					},
 					"uid": 270,
-					"sid": 867452652372818,
+					"sid": 690167336018540,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7360,7 +8152,7 @@
 						"live-preview": false
 					},
 					"uid": 271,
-					"sid": 907442657276367,
+					"sid": 201786349292960,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7393,7 +8185,7 @@
 						"live-preview": false
 					},
 					"uid": 273,
-					"sid": 679899543538530,
+					"sid": 213767792902213,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7426,7 +8218,7 @@
 						"live-preview": false
 					},
 					"uid": 274,
-					"sid": 285546218431740,
+					"sid": 929681456421277,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7459,7 +8251,7 @@
 						"live-preview": false
 					},
 					"uid": 276,
-					"sid": 145835866549113,
+					"sid": 794572558059242,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7492,7 +8284,7 @@
 						"live-preview": false
 					},
 					"uid": 277,
-					"sid": 807571188218823,
+					"sid": 873075471907988,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7525,7 +8317,7 @@
 						"live-preview": false
 					},
 					"uid": 279,
-					"sid": 256645939076228,
+					"sid": 371334233829311,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7558,7 +8350,7 @@
 						"live-preview": false
 					},
 					"uid": 280,
-					"sid": 973428712119424,
+					"sid": 547253983785739,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7591,7 +8383,7 @@
 						"live-preview": false
 					},
 					"uid": 282,
-					"sid": 888589009366639,
+					"sid": 800763111631595,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7619,12 +8411,12 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
-						"initial-frame": 7,
+						"initial-frame": 2,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 283,
-					"sid": 601089891679932,
+					"sid": 649403235232767,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7633,41 +8425,8 @@
 					"world": {
 						"x": 23528,
 						"y": 374,
-						"width": 116,
-						"height": 196,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Tree",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 9,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 285,
-					"sid": 587426833705963,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 23624,
-						"y": 374,
-						"width": 92,
-						"height": 164,
+						"width": 180,
+						"height": 220,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -7689,16 +8448,16 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 286,
-					"sid": 285497048679671,
+					"uid": 284,
+					"sid": 338709813072128,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 23800,
-						"y": 380,
+						"x": 23650,
+						"y": 376,
 						"width": 200,
 						"height": 240,
 						"originX": 0.5,
@@ -7718,22 +8477,22 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
-						"initial-frame": 0,
+						"initial-frame": 10,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 288,
-					"sid": 242234018723861,
+					"uid": 285,
+					"sid": 585555154650518,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 23976,
-						"y": 390,
-						"width": 184,
-						"height": 224,
+						"x": 23816,
+						"y": 382,
+						"width": 128,
+						"height": 164,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -7751,22 +8510,121 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
-						"initial-frame": 3,
+						"initial-frame": 11,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 289,
-					"sid": 234192868794283,
+					"uid": 286,
+					"sid": 701293706369704,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 24170,
-						"y": 386,
-						"width": 192,
-						"height": 232,
+						"x": 24024,
+						"y": 394,
+						"width": 140,
+						"height": 176,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Tree",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 6,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 287,
+					"sid": 843665504560613,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 24218,
+						"y": 382,
+						"width": 104,
+						"height": 180,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Tree",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 9,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 288,
+					"sid": 412631938533528,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 24314,
+						"y": 380,
+						"width": 92,
+						"height": 164,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Tree",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 11,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 289,
+					"sid": 526547153148842,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 24490,
+						"y": 374,
+						"width": 140,
+						"height": 176,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -7789,15 +8647,15 @@
 						"live-preview": false
 					},
 					"uid": 290,
-					"sid": 776304582547096,
+					"sid": 729800043824142,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 24264,
-						"y": 380,
+						"x": 24686,
+						"y": 384,
 						"width": 200,
 						"height": 240,
 						"originX": 0.5,
@@ -7817,88 +8675,22 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
-						"initial-frame": 2,
+						"initial-frame": 11,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 291,
-					"sid": 559619628993643,
+					"sid": 694883850618082,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 24420,
-						"y": 378,
-						"width": 180,
-						"height": 220,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Tree",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 10,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 292,
-					"sid": 232958913011741,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 24596,
-						"y": 376,
-						"width": 128,
-						"height": 164,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Tree",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 7,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 293,
-					"sid": 432678118713861,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 24794,
+						"x": 24802,
 						"y": 390,
-						"width": 116,
-						"height": 196,
+						"width": 140,
+						"height": 176,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -7912,7 +8704,7 @@
 					}
 				}
 			],
-			"sid": 938511183778381,
+			"sid": 391345766407809,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -7951,13 +8743,13 @@
 					"type": "Resident",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Fox",
+						"initial-animation": "Raccoon",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 294,
-					"sid": 379466124610174,
+					"uid": 318,
+					"sid": 862530654239933,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -7989,8 +8781,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 295,
-					"sid": 943949815908346,
+					"uid": 319,
+					"sid": 954120203843946,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8017,20 +8809,20 @@
 					"type": "Resident",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Raccoon",
+						"initial-animation": "Wolf",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 296,
-					"sid": 104512118154371,
+					"uid": 320,
+					"sid": 464438834435008,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 5883,
+						"x": 5183,
 						"y": 382,
 						"width": 104,
 						"height": 124,
@@ -8055,15 +8847,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 297,
-					"sid": 313743169812788,
+					"uid": 321,
+					"sid": 239496246434829,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 5911,
+						"x": 5211,
 						"y": 378,
 						"width": 36,
 						"height": 36,
@@ -8088,15 +8880,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 298,
-					"sid": 594013702655698,
+					"uid": 322,
+					"sid": 908357694505755,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 10376,
+						"x": 9616,
 						"y": 382,
 						"width": 104,
 						"height": 124,
@@ -8121,15 +8913,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 299,
-					"sid": 123684936811098,
+					"uid": 323,
+					"sid": 494305698388329,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 10404,
+						"x": 9644,
 						"y": 378,
 						"width": 36,
 						"height": 36,
@@ -8149,20 +8941,20 @@
 					"type": "Resident",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Bear",
+						"initial-animation": "Fox",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 300,
-					"sid": 806530842447633,
+					"uid": 324,
+					"sid": 707193720639959,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 15149,
+						"x": 14549,
 						"y": 382,
 						"width": 104,
 						"height": 124,
@@ -8187,15 +8979,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 301,
-					"sid": 781877482276349,
+					"uid": 325,
+					"sid": 482090596008507,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 15177,
+						"x": 14577,
 						"y": 378,
 						"width": 36,
 						"height": 36,
@@ -8215,20 +9007,20 @@
 					"type": "Resident",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "WolfEvil",
+						"initial-animation": "BearEvil",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 302,
-					"sid": 332616547147061,
+					"uid": 326,
+					"sid": 923185385220346,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 19682,
+						"x": 18802,
 						"y": 382,
 						"width": 104,
 						"height": 124,
@@ -8253,15 +9045,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 303,
-					"sid": 420632935943061,
+					"uid": 327,
+					"sid": 743358971405724,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 19710,
+						"x": 18830,
 						"y": 378,
 						"width": 36,
 						"height": 36,
@@ -8281,20 +9073,20 @@
 					"type": "Resident",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Hare",
+						"initial-animation": "Fox",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 304,
-					"sid": 710620432857624,
+					"uid": 328,
+					"sid": 227335009833194,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 24416,
+						"x": 23416,
 						"y": 382,
 						"width": 104,
 						"height": 124,
@@ -8319,15 +9111,15 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 305,
-					"sid": 407623598523100,
+					"uid": 329,
+					"sid": 530529143351223,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 24444,
+						"x": 23444,
 						"y": 378,
 						"width": 36,
 						"height": 36,
@@ -8352,8 +9144,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 306,
-					"sid": 759480679716369,
+					"uid": 330,
+					"sid": 726997381543436,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8385,8 +9177,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 307,
-					"sid": 382470367248730,
+					"uid": 331,
+					"sid": 815547038855082,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8418,8 +9210,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 308,
-					"sid": 869584404969060,
+					"uid": 332,
+					"sid": 913224561822184,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8451,8 +9243,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 309,
-					"sid": 990687940135645,
+					"uid": 333,
+					"sid": 931552404892000,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8476,7 +9268,76 @@
 					}
 				}
 			],
-			"sid": 575803308781461,
+			"sid": 786743640266355,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": false,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				1,
+				1,
+				1,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Boss",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "Boss",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 393,
+					"sid": 374975431436294,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 24356,
+						"y": 235,
+						"width": 328,
+						"height": 300,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 844042283584264,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -8520,8 +9381,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 324,
-					"sid": 450438431120752,
+					"uid": 348,
+					"sid": 887571304846754,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8605,8 +9466,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 325,
-					"sid": 666362035081674,
+					"uid": 349,
+					"sid": 176277540167215,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8638,8 +9499,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 326,
-					"sid": 501741264788030,
+					"uid": 350,
+					"sid": 378811005070487,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8671,8 +9532,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 327,
-					"sid": 694920653211439,
+					"uid": 351,
+					"sid": 427511222529627,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8683,6 +9544,39 @@
 						"y": -300,
 						"width": 22,
 						"height": 20,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Orb",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 352,
+					"sid": 123393096329111,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": -900,
+						"y": -300,
+						"width": 40,
+						"height": 40,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -8740,8 +9634,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 329,
-					"sid": 598001990121000,
+					"uid": 354,
+					"sid": 275735584543007,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8773,8 +9667,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 330,
-					"sid": 606152094579288,
+					"uid": 355,
+					"sid": 976914784619303,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8822,8 +9716,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 331,
-					"sid": 549689687114371,
+					"uid": 356,
+					"sid": 404284613751306,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8871,8 +9765,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 332,
-					"sid": 869455121208003,
+					"uid": 357,
+					"sid": 182655647030729,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8896,7 +9790,7 @@
 					}
 				}
 			],
-			"sid": 499891819621071,
+			"sid": 553284931896486,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -8940,8 +9834,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 333,
-					"sid": 654280868659604,
+					"uid": 358,
+					"sid": 973788828365319,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -8973,8 +9867,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 334,
-					"sid": 829208623190393,
+					"uid": 359,
+					"sid": 111405738612076,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9006,8 +9900,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 335,
-					"sid": 525094035128371,
+					"uid": 360,
+					"sid": 998800352475750,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9039,8 +9933,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 336,
-					"sid": 329584824174246,
+					"uid": 361,
+					"sid": 562901731183844,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9072,8 +9966,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 337,
-					"sid": 104361783623641,
+					"uid": 362,
+					"sid": 871281095666426,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9105,8 +9999,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 338,
-					"sid": 412574812699629,
+					"uid": 363,
+					"sid": 441898914152811,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9138,8 +10032,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 339,
-					"sid": 773475076442539,
+					"uid": 364,
+					"sid": 620245746732716,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9171,8 +10065,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 328,
-					"sid": 100950578001110,
+					"uid": 353,
+					"sid": 912094164374952,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9220,8 +10114,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 340,
-					"sid": 619695008395975,
+					"uid": 365,
+					"sid": 290977801913326,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9269,8 +10163,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 341,
-					"sid": 938381642610400,
+					"uid": 366,
+					"sid": 404912808185165,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -9294,7 +10188,7 @@
 					}
 				}
 			],
-			"sid": 839537821554458,
+			"sid": 379704426234431,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,

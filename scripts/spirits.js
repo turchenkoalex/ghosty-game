@@ -1,15 +1,23 @@
 // Злые духи животных. Начальная позиция Spirit в редакторе — его укрытие за деревом.
 // hide (спрятан) -> peek (выглядывает) -> hunt (летит к призраку) -> home (возвращается) -> hide
 // vapor: испаряется от луча
+// Духи с тегами flier и walker не прячутся: patrol, стерегут небо или поле и встают на пути призрака
 
 import { face } from "./ghost.js";
 
 const PEEK_OFFSET = 66;     // насколько высовывается из-за дерева
 const PEEK_SPEED = 90;
-const HUNT_SPEED = 95;      // медленнее призрака (260)
+const HUNT_SPEED = 130;     // медленнее призрака (260)
 const HOME_SPEED = 130;
 const TURN_RATE = 2.5;      // плавность поворота в погоне
 const NOTICE_RADIUS = 450;  // ближе этого дух выходит из укрытия
+const NOTICE_CHANCE = 0.8;
+const AMBUSH_RADIUS = 430;  // первый раз выскакивает навстречу, не дожидаясь своего времени
+const LEAD_TIME = 0.5;      // целится туда, где призрак будет через это время
+const GUARD_RADIUS = 430;   // ближе этого патруль перекрывает путь
+const GUARD_SPEED = 120;
+const SKY_ZONE = [48, 270];     // высоты, которые стерегут воздушный и наземный патрули
+const GROUND_ZONE = [230, 425];
 const TOUCH_RADIUS = 54;
 const VAPOR_TIME = 0.7;
 const LEASH_RADIUS = 550;   // дальше этого от дерева не гонится
@@ -21,11 +29,15 @@ let spirits = [];
 
 export function setupSpirits(runtime) {
 	spirits = runtime.objects.Spirit.getAllInstances().map(inst => {
-		inst.opacity = 0;
+		const zone = inst.hasTags("flier") ? SKY_ZONE : inst.hasTags("walker") ? GROUND_ZONE : null;
+		inst.opacity = zone ? 1 : 0;
 		return {
 			inst,
+			zone,
+			hasAmbushed: false,
+			phase: random(0, 6),
 			home: { x: inst.x, y: inst.y },
-			state: "hide",
+			state: zone ? "patrol" : "hide",
 			timer: random(1, 4),
 			side: 1,
 			vx: 0,
@@ -42,6 +54,7 @@ export function updateSpirits(ghost, dt) {
 // Все духи прячутся и больше не выходят
 export function retreatAll() {
 	for (const s of spirits) {
+		s.zone = null;
 		if (s.state === "hide")
 			s.timer = Infinity;
 		else if (s.state !== "vapor")
@@ -117,10 +130,13 @@ function update(s, ghost, dt) {
 	switch (s.state) {
 	case "hide":
 		s.timer -= dt;
+		if (!s.hasAmbushed && s.timer < Infinity && Math.abs(ghost.x - home.x) < AMBUSH_RADIUS)
+			s.timer = 0;
 		if (s.timer <= 0) {
 			s.side = ghost.x < home.x ? -1 : 1;
 			face(inst, s.side);
-			enter(s, "peek", random(0.9, 1.6));
+			enter(s, "peek", s.hasAmbushed ? random(0.9, 1.6) : random(0.1, 0.4));
+			s.hasAmbushed = true;
 		}
 		break;
 
@@ -129,7 +145,7 @@ function update(s, ghost, dt) {
 			look(inst, ghost.x);
 			s.timer -= dt;
 			if (s.timer <= 0) {
-				if (distance(ghost, home) < NOTICE_RADIUS && Math.random() < 0.65) {
+				if (distance(ghost, home) < NOTICE_RADIUS && Math.random() < NOTICE_CHANCE) {
 					s.vx = s.vy = 0;
 					enter(s, "hunt", random(5, 8));
 				} else {
@@ -140,12 +156,14 @@ function update(s, ghost, dt) {
 		break;
 
 	case "hunt": {
-		const d = distance(ghost, inst) || 1;
+		const move = ghost.behaviors["8Direction"];
+		const aim = { x: ghost.x + move.vectorX * LEAD_TIME, y: ghost.y + move.vectorY * LEAD_TIME };
+		const d = distance(aim, inst) || 1;
 		const k = Math.min(1, TURN_RATE * dt);
 		// У самого призрака останавливается, чтобы не дрожать на месте
 		const speed = d > 8 ? HUNT_SPEED : 0;
-		s.vx += ((ghost.x - inst.x) / d * speed - s.vx) * k;
-		s.vy += ((ghost.y - inst.y) / d * speed - s.vy) * k;
+		s.vx += ((aim.x - inst.x) / d * speed - s.vx) * k;
+		s.vy += ((aim.y - inst.y) / d * speed - s.vy) * k;
 		inst.setPosition(inst.x + s.vx * dt, inst.y + s.vy * dt);
 		look(inst, ghost.x);
 		s.timer -= dt;
@@ -154,10 +172,20 @@ function update(s, ghost, dt) {
 		break;
 	}
 
+	case "patrol": {
+		s.phase += dt * 1.3;
+		const isGuarding = Math.abs(ghost.x - inst.x) < GUARD_RADIUS;
+		const x = home.x + Math.sin(s.phase * 0.6) * 70;
+		const y = isGuarding ? Math.max(s.zone[0], Math.min(s.zone[1], ghost.y)) : home.y + Math.sin(s.phase) * (s.zone === SKY_ZONE ? 80 : 25);
+		moveTo(inst, x, y, GUARD_SPEED * dt);
+		look(inst, ghost.x);
+		break;
+	}
+
 	case "home":
 		look(inst, home.x);
 		if (moveTo(inst, home.x, home.y, HOME_SPEED * dt))
-			enter(s, "hide", random(2, 5));
+			enter(s, s.zone ? "patrol" : "hide", random(2, 5));
 		break;
 	}
 }

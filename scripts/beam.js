@@ -2,6 +2,8 @@
 
 import { face, isAlive } from "./ghost.js";
 import { evaporateAlong } from "./spirits.js";
+import { hitBoss } from "./boss.js";
+import { burst } from "./sparks.js";
 
 const FIRE_TIME = 0.4;
 const COOLDOWN = 0.45;
@@ -13,7 +15,7 @@ let beam, glow, length;
 let firing = 0;
 let cooldown = 0;
 let byMouse = false;
-let sparks = [];
+let shot = 0;              // номер выстрела: босс получает один удар за выстрел
 
 export function setupBeam(runtime) {
 	beam = runtime.objects.Beam.getFirstInstance();
@@ -21,23 +23,20 @@ export function setupBeam(runtime) {
 	length = beam.width;
 	beam.isVisible = glow.isVisible = false;
 	firing = cooldown = 0;
-	sparks = [];
 }
 
 export function hideBeam() {
 	beam.isVisible = glow.isVisible = false;
-	for (const s of sparks) s.inst.destroy();
-	sparks = [];
 }
 
 export function updateBeam(runtime, ghost, dt) {
-	updateSparks(dt);
 	cooldown -= dt;
 	firing -= dt;
 
 	if (firing <= 0 && cooldown <= 0 && isAlive()) {
 		const mouse = runtime.mouse.isMouseButtonDown(0);
 		if (mouse || runtime.keyboard.isKeyDown("Space")) {
+			shot++;
 			byMouse = mouse;
 			firing = FIRE_TIME;
 			cooldown = FIRE_TIME + COOLDOWN;
@@ -71,27 +70,5 @@ export function updateBeam(runtime, ghost, dt) {
 	const end = { x: x + Math.cos(angle) * reach, y: y + Math.sin(angle) * reach };
 	for (const hit of evaporateAlong({ x, y }, end, HIT_RADIUS))
 		burst(runtime, hit.x, hit.y);
-}
-
-function burst(runtime, x, y) {
-	for (let i = 0; i < 12; i++) {
-		const inst = runtime.objects.Spark.createInstance(LAYER, x, y);
-		const a = Math.random() * Math.PI * 2;
-		const v = 60 + Math.random() * 150;
-		inst.isVisible = true;
-		sparks.push({ inst, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, life: 0.5 + Math.random() * 0.4 });
-	}
-}
-
-function updateSparks(dt) {
-	sparks = sparks.filter(s => {
-		s.life -= dt;
-		if (s.life <= 0) {
-			s.inst.destroy();
-			return false;
-		}
-		s.inst.setPosition(s.inst.x + s.vx * dt, s.inst.y + s.vy * dt);
-		s.inst.opacity = Math.min(1, s.life * 3);
-		return true;
-	});
+	hitBoss(runtime, { x, y }, end, shot);
 }

@@ -3,14 +3,19 @@
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 from art import *
-from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home
+from characters import AN,family,resident,offer,house,bubble,bubble_tail,heart,path_bar,path_fill,path_ghost,path_home,boss,orb
 
 CHUNKS=15                       # длина карты в кусках поля (1712 px каждый)
 FIRST_SPIRIT=1100               # px от начала карты до первого духа
 SPIRIT_GAP=(1050,150)           # расстояние между духами в начале и в конце
 KINDS=((0,('Wolf','Hare','Owl')),(.25,('Bat','Boar')),(.5,('Deer','Raven')))   # с какой доли пути появляются духи
+FLIER_GAP=(1800,850)            # то же для воздушных патрулей
+FLIERS=((0,'Owl'),(.25,'Bat'),(.5,'Raven'))
+WALKER_GAP=(2900,1500)          # и для наземных патрулей
+WALKERS=((0,'Wolf'),(.25,'Boar'),(.5,'Deer'))
 RESIDENTS=[0,0,1,0,1,0]   # жители по порядку: 0 добрый, 1 заколдованный
-W=CHUNKS*FIELD_W*2; HOUSE_X=W-314; H=480; VIEW=854
+W=CHUNKS*FIELD_W*2; HOUSE_X=W-314; ARENA_X=HOUSE_X-1250; CALM_X=ARENA_X-900;   # центр арены босса; дальше CALM_X духов нет
+H=480; VIEW=854
 rnd=random.Random(2026)         # расстановка
 ids=random.Random(1)
 sid=lambda:ids.randrange(10**14,10**15)
@@ -62,6 +67,8 @@ HS=house(); BB=bubble(); TAIL=bubble_tail(); HT=heart(); DM=C(8,8); DM.rect(0,0,
 object_type('Resident',{k:(v,7) for k,v in people.items()},(.5,.5))
 object_type('Family',{k:(v,8) for k,v in kin.items()})
 object_type('Offer',offers); object_type('House',{'Default':([HS],0)},(.5,1))
+BOSS=[boss(i) for i in range(6)]; ORB=[orb(i) for i in range(4)]
+object_type('Boss',{'Idle':(BOSS,8),'Angry':([boss(i,True) for i in range(6)],12)}); object_type('Orb',{'Default':(ORB,10)})
 PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
 object_type('PathFill',{'Default':([PF],0)},(0,.5))
 for n,c in(('PathBar',PB),('PathGhost',PG),('PathHome',PH),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
@@ -86,7 +93,7 @@ missing=set(spirits)-{k for _,k in hide}; assert not missing,f'негде спр
 T=[];E=[];x=14;prev=None;next_spirit=FIRST_SPIRIT
 while x*2<HOUSE_X-420:
     t=rnd.choice([i for i in range(len(trees)) if i!=prev]); k=None
-    if next_spirit<=x*2<HOUSE_X-1300:
+    if next_spirit<=x*2<CALM_X:
         # дух, который дольше всех не встречался, и подходящее ему дерево; новые виды выходят сразу
         known=[k for at,g in KINDS if x*2/W>=at for k in g]; seen=[e['properties']['initial-animation'] for e in E]
         ago=lambda k:seen[::-1].index(k) if k in seen else 99
@@ -99,8 +106,16 @@ while x*2<HOUSE_X-420:
         next_spirit=x*2+SPIRIT_GAP[0]+(SPIRIT_GAP[1]-SPIRIT_GAP[0])*x*2/W
     prev=t; x+=rnd.randint(46,112)
 
+# ---- патрули: воздушные и наземные
+for tag,x,y,kinds_at,gap in(('flier',2000,130,FLIERS,FLIER_GAP),('walker',3100,350,WALKERS,WALKER_GAP)):
+    n=0
+    while x<CALM_X:
+        known=[k for at,k in kinds_at if x/W>=at]; k=known[n%len(known)]; n+=1
+        i=inst('Spirit',x,y,spirits[k][0],anim=k,locked=False); i['tags']=tag; E.append(i)
+        x+=gap[0]+(gap[1]-gap[0])*x/W+rnd.randint(-150,150)
+
 # ---- жители: в стороне от укрытий духов; дом и семья
-P=[];step=(HOUSE_X-2200)/(len(RESIDENTS)-1); order=[]
+P=[];step=(CALM_X-1050)/(len(RESIDENTS)-1); order=[]
 while len(order)<len(RESIDENTS):
     q=list(AN); rnd.shuffle(q)
     if not order or q[0]!=order[-1]: order+=q
@@ -117,11 +132,11 @@ while x<VIEW+.1*(W-VIEW)+100:
     f=rnd.randrange(3); CL.append(inst('Cloud',x,rnd.randint(28,90)*2,clouds[f],frame=f,locked=False)); x+=rnd.randint(170,330)
 
 ghost['uid']=0
-main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False),inst('Heart',-900,-300,HT,visible=False)]
+main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False),inst('Heart',-900,-300,HT,visible=False),inst('Orb',-900,-300,ORB[0],visible=False)]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
 hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
-layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),main,layer('Talk',1,talk),layer('HUD',0,hud)]
+layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Boss',1,[inst('Boss',ARENA_X+240,235,BOSS[0],anim='Idle',locked=False)]),main,layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
 
@@ -134,7 +149,7 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
 save('project.c3proj',p)
-n=len(E); print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
+print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

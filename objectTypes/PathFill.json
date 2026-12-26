@@ -1,7 +1,7 @@
 {
 	"name": "PathFill",
 	"plugin-id": "Sprite",
-	"sid": 293112298909144,
+	"sid": 552981059393104,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6973743,
+						"imageSpriteId": 244285,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 742080004877865,
+				"sid": 789193324501576,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

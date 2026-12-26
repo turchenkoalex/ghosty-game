@@ -192,3 +192,49 @@ def path_home():
     c.ell(10,9,8.6,8,'cf5c54',lambda x,y:y<=9); c.outline('6e3f3d')
     for x,y in((6,4),(12,3),(14,7),(4,7),(9,7)): c.rect(x,y,2,2,'fff3dc')
     return c
+
+# ---- босс: сгусток злых духов, 164x150, лицом вправо
+def boss(i,angry=False):
+    c=C(164,150); X=82; Y=70; ph=2*math.pi*i/6; pal=('33243f','463357','5b4570')
+    s=disc(X,Y,60,52)|disc(X-34,Y-22,32,28)|disc(X+36,Y-20,30,27)|disc(X-4,Y-34,36,26)
+    for y in range(Y,146):
+        t=(y-Y)/70
+        for x in range(8,156):
+            if abs(x-X+5*t*math.sin(ph+t*3))<=60-12*t and y<=126+11*math.sin(x*.24+ph)+4*math.sin(x*.6-ph): s.add((x,y))
+    shade(c,s,pal,X-24,Y-30,26)
+    # дымные завитки
+    for x,y in s:
+        if (math.sin(x*.13+ph)+math.sin(y*.17-ph)+math.sin((x+y)*.08))>2.1 and (x+3,y+2) in s: c.put(x,y,'6d5585')
+    c.outline('1a1224')
+    # чужие лица внутри сгустка
+    for x,y,k in((36,98,'f0a08a'),(128,96,'ffd98a'),(60,118,'ffb0a0'),(104,118,'ffcf7a'),(24,62,'ffcf7a'),(140,60,'f0a08a')):
+        dy=round(math.sin(ph+x)); 
+        if (i+x)%6==0: continue
+        c.rect(x-5,y+dy,4,2,k); c.rect(x+2,y+dy,4,2,k); c.put(x-5,y+dy,pal[0]); c.put(x+5,y+dy,pal[0]); c.rect(x-2,y+4+dy,5,1,pal[0])
+    # главные глаза
+    E,P=('ff7a5a','fff0b0') if angry else ('ffcf7a','fff6d8')
+    for sg in(-1,1):
+        cx=X+6+sg*25
+        for x in range(-15,16):
+            for y in range(-9,10):
+                if (x/15)**2+(y/9)**2<=1 and y>=-4-x*sg*-.35-3: c.put(cx+x,Y-14+y,E if (x/11)**2+(y/6)**2>1 else P)
+        c.ell(cx+3,Y-12,3.2,5.5,'2a1220')
+        for k in range(20): c.rect(cx+sg*(k-5),Y-22-int(k*.45),2,4,'1a1224')
+    # пасть
+    h=15 if angry else 9; my=Y+22
+    m={(x,y) for x in range(X-30,X+44) for y in range(my-3,my+h+8) if ((x-X-6)/35)**2+((y-my-2)/h)**2<=1 and y>=my-6+abs(x-X-6)*-.1}
+    for x,y in m: c.put(x,y,'1a0f1c' if y<my+h*.55 else '8e3a48')
+    for k in range(-30,31,9):
+        x=X+6+k; top=min((y for a,y in m if a==x),default=None); bot=max((y for a,y in m if a==x),default=None)
+        if top is None: continue
+        for j in range(6): 
+            w=max(0,3-j//2)
+            c.rect(x-w,top+j,2*w+1,1,'f4e6d4')
+            if k%2==0: c.rect(x-w+4,bot-j,2*w+1,1,'dcc9b4') if (x+4,bot-j) in m else None
+    return c
+def orb(i):
+    c=C(20,20); r=6.2; s=disc(11,11,r)
+    for j in range(8): s|=disc(11-j*.9,11-j*.7+math.sin(i*1.6+j)*1.2,max(.8,r-j*.8))
+    shade(c,s,('4a2f5c','74508a','a57fb8'),9,8,3); c.outline('1f1430')
+    for x in(9,14): c.rect(x,9,2,3,'ffcf7a')
+    c.rect(10,14,4,1,'1f1430'); return c

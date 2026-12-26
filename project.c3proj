@@ -53,6 +53,8 @@
 	"objectTypes": {
 		"items": [
 			"Ghost",
+			"Boss",
+			"Orb",
 			"Family",
 			"House",
 			"Resident",
@@ -167,6 +169,30 @@
 					"name": "progress.js",
 					"type": "application/javascript",
 					"sid": 575803308781461,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "boss.js",
+					"type": "application/javascript",
+					"sid": 391345766407809,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "camera.js",
+					"type": "application/javascript",
+					"sid": 786743640266355,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "sparks.js",
+					"type": "application/javascript",
+					"sid": 374975431436294,
 					"script-info": {
 						"purpose": "none"
 					}
