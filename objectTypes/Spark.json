@@ -1,7 +1,7 @@
 {
-	"name": "FrontTrees",
+	"name": "Spark",
 	"plugin-id": "Sprite",
-	"sid": 149280135310853,
+	"sid": 200954668276053,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,21 +12,21 @@
 			{
 				"frames": [
 					{
-						"width": 854,
-						"height": 240,
+						"width": 6,
+						"height": 6,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 609863,
+						"imageSpriteId": 5449561,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 467071185288742,
+				"sid": 914150033453938,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

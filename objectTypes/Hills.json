@@ -1,7 +1,7 @@
 {
 	"name": "Hills",
 	"plugin-id": "Sprite",
-	"sid": 115055064102968,
+	"sid": 974342514989689,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,7 +12,7 @@
 			{
 				"frames": [
 					{
-						"width": 513,
+						"width": 856,
 						"height": 240,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6157003,
+						"imageSpriteId": 3628373,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 363991787623493,
+				"sid": 744656480856181,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
