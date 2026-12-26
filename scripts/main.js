@@ -5,6 +5,7 @@ import { setupSpeech } from "./speech.js";
 import { setupResidents, updateResidents } from "./residents.js";
 import { setupSparks, updateSparks } from "./sparks.js";
 import { setupBoss, updateBoss } from "./boss.js";
+import { setupCheckpoint, updateCheckpoint } from "./checkpoint.js";
 import { setupCamera, updateCamera } from "./camera.js";
 import { setupProgress, updateProgress } from "./progress.js";
 import { setupEnding, checkEnding, updateEnding, isEnding } from "./ending.js";
@@ -13,7 +14,7 @@ runOnStartup(runtime => {
 	runtime.addEventListener("beforeprojectstart", () => {
 		// Срабатывает и при первом запуске, и при перезапуске уровня
 		runtime.getLayout("Layout 1").addEventListener("beforelayoutstart", () => {
-			for (const setup of [setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupCamera, setupProgress, setupEnding])
+			for (const setup of [setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCamera, setupEnding])
 				setup(runtime);
 		});
 		runtime.addEventListener("tick", () => tick(runtime));
@@ -37,6 +38,7 @@ function tick(runtime) {
 	updateGhost(runtime, ghost, dt);
 	updateBeam(runtime, ghost, dt);
 	updateBoss(runtime, ghost, dt);
+	updateCheckpoint(ghost, dt);
 	updateResidents(runtime, ghost, dt);
 
 	const attacker = findAttacker(ghost);

@@ -135,7 +135,7 @@ ghost['uid']=0
 main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False),inst('Heart',-900,-300,HT,visible=False),inst('Orb',-900,-300,ORB[0],visible=False)]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
-hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
+hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён'),dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
 layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),layer('Boss',1,[inst('Boss',ARENA_X+240,235,BOSS[0],anim='Idle',locked=False)]),main,layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
@@ -149,7 +149,7 @@ p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"applicatio
 scripts=p['rootFileFolders']['script']['items']
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

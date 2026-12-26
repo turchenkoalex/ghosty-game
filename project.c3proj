@@ -67,6 +67,7 @@
 			"Dim",
 			"EndTitle",
 			"EndText",
+			"Toast",
 			"Spirit",
 			"Beam",
 			"BeamGlow",
@@ -193,6 +194,14 @@
 					"name": "sparks.js",
 					"type": "application/javascript",
 					"sid": 374975431436294,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "checkpoint.js",
+					"type": "application/javascript",
+					"sid": 617226856800932,
 					"script-info": {
 						"purpose": "none"
 					}

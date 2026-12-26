@@ -55,6 +55,7 @@ export function updateSpirits(ghost, dt) {
 export function retreatAll() {
 	for (const s of spirits) {
 		s.zone = null;
+		s.isRetired = true;
 		if (s.state === "hide")
 			s.timer = Infinity;
 		else if (s.state !== "vapor")
@@ -185,7 +186,7 @@ function update(s, ghost, dt) {
 	case "home":
 		look(inst, home.x);
 		if (moveTo(inst, home.x, home.y, HOME_SPEED * dt))
-			enter(s, s.zone ? "patrol" : "hide", random(2, 5));
+			enter(s, s.zone ? "patrol" : "hide", s.isRetired ? Infinity : random(2, 5));
 		break;
 	}
 }

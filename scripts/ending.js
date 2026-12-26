@@ -4,6 +4,7 @@ import { face, freeze } from "./ghost.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { retreatAll } from "./spirits.js";
+import { clearCheckpoint } from "./checkpoint.js";
 import { stopTalking } from "./residents.js";
 
 const TRIGGER = 440;                  // px до дома, где начинается сцена
@@ -72,6 +73,7 @@ export function updateEnding(runtime, ghost, dt) {
 	runtime.objects.EndText.getFirstInstance().opacity = clamp(t - 1.4);
 	if (t > 1.4 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
+		clearCheckpoint();
 		runtime.goToLayout("Layout 1");
 	}
 }

@@ -23,6 +23,7 @@ let parts = [];
 let orbs = [];
 
 const isFighting = () => state !== "wait" && state !== "dead";
+export const arenaX = () => center;
 export const arenaCenter = () => (isFighting() ? center : null);
 
 export function setupBoss(runtime) {

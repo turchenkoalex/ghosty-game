@@ -6,7 +6,8 @@ class I{constructor(t,w,p={},tags=''){this.t=t;Object.assign(this,{x:w.x,y:w.y,w
 setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
 let R,cb;globalThis.runOnStartup=f=>cb=f;
 await import(P+'scripts/main.js');
-function make(){const h={},lh={};const pool={};
+const{clearCheckpoint}=await import(P+'scripts/checkpoint.js');
+function make(){clearCheckpoint();const h={},lh={};const pool={};
 R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarted:0,
 objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const i=new I(n,{x,y,width:n=='Spirit'?80:40,height:n=='Spirit'?88:40});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:()=>R.m.x,getMouseY:()=>R.m.y},
