@@ -238,3 +238,32 @@ def orb(i):
     shade(c,s,('4a2f5c','74508a','a57fb8'),9,8,3); c.outline('1f1430')
     for x in(9,14): c.rect(x,9,2,3,'ffcf7a')
     c.rect(10,14,4,1,'1f1430'); return c
+
+# ---- стартовый экран: клавиши и панель
+GLYPH={'W':'10001 10001 10101 10101 01010','A':'01110 10001 11111 10001 10001','S':'01111 10000 01110 00001 11110','D':'11110 10001 10001 10001 11110',
+       'E':'11111 10000 11110 10000 11111','Q':'01110 10001 10001 10011 01111'}
+def keycap(k):
+    w={'Space':46,'Mouse':16}.get(k,16); h=20 if k=='Mouse' else 17; c=C(w,h); ink='5a4148'
+    if k=='Mouse':
+        s=disc(7.5,7,6.5,6)|disc(7.5,12,6.5,6.5)
+        for p in s: c.put(*p,'fffaf0')
+        for x,y in s:
+            if x<7 and y<9: c.put(x,y,'8fe6a4')
+        c.outline(ink); c.rect(7,1,1,8,ink); c.rect(1,9,13,1,ink); return c
+    c.rect(1,1,w-2,h-2,'d9c3a6'); c.rect(1,1,w-2,h-5,'fffaf0'); c.outline(ink)
+    for x,y in((0,0),(w-1,0),(0,h-1),(w-1,h-1)): c.p[y][x]=None
+    if k=='Space': c.rect(12,9,22,2,ink); c.rect(12,7,2,3,ink); c.rect(32,7,2,3,ink)
+    else:
+        for y,row in enumerate(GLYPH[k].split()):
+            for x,v in enumerate(row):
+                if v=='1': c.put(5+x,5+y,ink)
+    return c
+def panel():
+    c=C(256,86); 
+    for y in range(1,85):
+        for x in range(1,255):
+            if min(x-1,254-x)+min(y-1,84-y)>=4: c.put(x,y,'fff6e4')
+    c.outline('5a4148')
+    for x in(85,170):
+        for y in range(12,74,4): c.rect(x,y,1,2,'d9c3a6')
+    return c

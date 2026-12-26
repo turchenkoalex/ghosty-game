@@ -1,12 +1,12 @@
 {
 	"name": "Keyboard",
 	"plugin-id": "Keyboard",
-	"sid": 924524739844373,
+	"sid": 350023340215455,
 	"singleglobal-inst": {
 		"type": "Keyboard",
 		"properties": {},
 		"uid": 1,
-		"sid": 752061819128626,
+		"sid": 362578837331375,
 		"tags": ""
 	}
 }

@@ -25,6 +25,11 @@ export function setupBeam(runtime) {
 	firing = cooldown = 0;
 }
 
+// Чтобы щелчок, начавший игру, не стал выстрелом
+export function delayBeam() {
+	cooldown = 0.5;
+}
+
 export function hideBeam() {
 	beam.isVisible = glow.isVisible = false;
 }

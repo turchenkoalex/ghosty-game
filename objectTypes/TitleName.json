@@ -1,0 +1,10 @@
+{
+	"name": "TitleName",
+	"plugin-id": "Text",
+	"sid": 111405738612076,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

@@ -15,7 +15,7 @@ layout:{width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(4
 getLayout:()=>({addEventListener:(e,f)=>lh[e]=f}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};
-cb(R);h.beforeprojectstart();lh.beforelayoutstart();return h}
+cb(R);h.beforeprojectstart();lh.beforelayoutstart();if(R.pool.TitleName[0].isVisible){h.tick();R.keys.add('Enter');h.tick();R.keys.clear()}return h}
 function run(bot,max=400){const h=make();const g=R.pool.Ghost[0],mv=g.behaviors['8Direction'];const life=()=>R.pool.Life.filter((l,i)=>l.opacity>0.99).length;
 let t=0,hits=[],prev=3,bossAt=null,bossDead=null,maxX=0;
 for(;t<max&&!R.restarted;t+=R.dt){R.keys.clear();R.m.down=false;const[dx,dy]=bot(g,R,t);

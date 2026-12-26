@@ -1,12 +1,13 @@
 import { setupGhost, updateGhost, hurtGhost } from "./ghost.js";
 import { setupSpirits, updateSpirits, findAttacker } from "./spirits.js";
-import { setupBeam, updateBeam } from "./beam.js";
+import { setupBeam, updateBeam, delayBeam } from "./beam.js";
 import { setupSpeech } from "./speech.js";
 import { setupResidents, updateResidents } from "./residents.js";
 import { setupSparks, updateSparks } from "./sparks.js";
 import { setupBoss, updateBoss } from "./boss.js";
 import { setupCheckpoint, updateCheckpoint } from "./checkpoint.js";
 import { setupCamera, updateCamera } from "./camera.js";
+import { setupTitle, updateTitle, isTitle } from "./title.js";
 import { setupProgress, updateProgress } from "./progress.js";
 import { setupEnding, checkEnding, updateEnding, isEnding } from "./ending.js";
 
@@ -14,7 +15,7 @@ runOnStartup(runtime => {
 	runtime.addEventListener("beforeprojectstart", () => {
 		// Срабатывает и при первом запуске, и при перезапуске уровня
 		runtime.getLayout("Layout 1").addEventListener("beforelayoutstart", () => {
-			for (const setup of [setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCamera, setupEnding])
+			for (const setup of [setupGhost, setupSpirits, setupBeam, setupSparks, setupSpeech, setupResidents, setupBoss, setupProgress, setupCheckpoint, setupCamera, setupTitle, setupEnding])
 				setup(runtime);
 		});
 		runtime.addEventListener("tick", () => tick(runtime));
@@ -27,6 +28,12 @@ function tick(runtime) {
 		return;
 
 	const dt = runtime.dt;
+	if (isTitle()) {
+		if (updateTitle(runtime, ghost, dt))
+			delayBeam();
+		return;
+	}
+
 	updateSpirits(ghost, dt);
 	updateProgress(ghost);
 	updateSparks(dt);

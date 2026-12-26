@@ -68,6 +68,12 @@
 			"EndTitle",
 			"EndText",
 			"Toast",
+			"TitlePanel",
+			"TitleName",
+			"TitleSub",
+			"TitleStart",
+			"Keycap",
+			"KeyLabel",
 			"Spirit",
 			"Beam",
 			"BeamGlow",
@@ -200,6 +206,14 @@
 				},
 				{
 					"name": "checkpoint.js",
+					"type": "application/javascript",
+					"sid": 617226856800932,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "title.js",
 					"type": "application/javascript",
 					"sid": 617226856800932,
 					"script-info": {
