@@ -7,7 +7,7 @@ const isBeaten=b=>!b.isVisible||b.animationName=='Down';     // охотник �
 const P=new URL('../',import.meta.url).pathname;
 const L=JSON.parse(fs.readFileSync(P+'layouts/Layout '+LEVEL+'.json','utf8'));
 class I{constructor(t,w,p={},tags=''){this.t=t;Object.assign(this,{x:w.x,y:w.y,width:w.width,height:w.height,opacity:1,isVisible:true,angle:0,animationName:p['initial-animation']||'',text:'',_g:tags.split(' '),behaviors:{},uid:I.n=(I.n||0)+1})}
-setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
+setPosition(x,y){this.x=x;this.y=y}setSize(w,h){this.width=w;this.height=h}setAnimation(a){this.animationName=a}moveToLayer(){}hasTags(t){return this._g.includes(t)}typewriterText(t){this.text=t}destroy(){this.dead=1;const a=R.pool[this.t];a.splice(a.indexOf(this),1)}}
 let R,cb;globalThis.runOnStartup=f=>cb=f;
 await import(P+'scripts/main.js');
 const{clearCheckpoint}=await import(P+'scripts/checkpoint.js');
@@ -16,7 +16,7 @@ const size={};for(const l of L.layers)for(const i of l.instances)size[i.type]??=
 R={pool,dt:1/60,viewportWidth:854,keys:new Set(),m:{down:false,x:0,y:0},restarted:0,
 objects:new Proxy({},{get:(_,n)=>({getFirstInstance:()=>pool[n]?.[0]??null,getAllInstances:()=>[...(pool[n]||[])],createInstance:(l,x,y)=>{const q=size[n],i=new I(n,{x,y,width:q.width,height:q.height});(pool[n]??=[]).push(i);return i}})}),
 keyboard:{isKeyDown:k=>R.keys.has(k)},mouse:{isMouseButtonDown:()=>R.m.down,getMouseX:()=>R.m.x,getMouseY:()=>R.m.y},
-layout:{name:'Layout '+LEVEL,width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
+layout:{getLayer:n=>n,name:'Layout '+LEVEL,width:L.width,height:480,scrollX:427,scrollTo(x){this.scrollX=Math.max(427,Math.min(L.width-427,x))}},
 gameTime:0,storage:{getItem:async()=>null,setItem:async()=>{}},getLayout:n=>({addEventListener:(e,f)=>{if(n=='Layout '+LEVEL)lh[e]=f}}),addEventListener:(e,f)=>h[e]=f,goToLayout:()=>R.restarted++,callFunction(){}};
 for(const l of L.layers)for(const i of l.instances){(pool[i.type]??=[]).push(new I(i.type,i.world,i.properties,i.tags))}
 pool.Ghost[0].behaviors['8Direction']={vectorX:0,vectorY:0,isEnabled:true};

@@ -13,6 +13,7 @@ import { forgetLabCoins } from "./labcoins.js";
 import { clamp } from "./geometry.js";
 
 const NEXT_LAYOUT = "Layout 1";    // там стартовый экран с выбором уровня
+const FRONT = "Layer 0";
 const REMOTE_Y = 412;
 const REMOTE_FLIGHT = 0.8;
 const REACH = 150;                 // с такого расстояния можно нажать кнопку
@@ -26,7 +27,7 @@ const EXIT_GAP = 0.22;             // пауза между улетающими
 const EXIT_TIME = 1.1;
 
 // Места освобождённых вокруг героя, от центра арены
-const SEATS = [[-350, 190], [-270, 330], [-190, 150], [-130, 350], [110, 350], [170, 140], [250, 330], [300, 180]];
+const SEATS = [[-350, 190], [-270, 330], [-190, 215], [-130, 350], [110, 350], [170, 140], [250, 330], [300, 180]];
 
 // Сцена по шагам: [имя, секунд, кто говорит, реплика]
 const STEPS = [
@@ -96,10 +97,10 @@ export function updateRemote(runtime, ghost, dt) {
 	}
 	say(runtime, remote, QUESTION, ghost, HINT);
 	if (isPressed)
-		begin(ghost);
+		begin(runtime, ghost);
 }
 
-function begin(ghost) {
+function begin(runtime, ghost) {
 	active = true;
 	step = -1;
 	hero = { inst: ghost, width: Math.abs(ghost.width), height: ghost.height };
@@ -107,12 +108,12 @@ function begin(ghost) {
 	hush();
 	hideBeam();
 	freeze(ghost);
-	nextStep(ghost);
+	nextStep(runtime, ghost);
 }
 
 const current = () => STEPS[step]?.[0] ?? "end";
 
-function nextStep(ghost) {
+function nextStep(runtime, ghost) {
 	step++;
 	time = 0;
 	switch (current()) {
@@ -123,7 +124,7 @@ function nextStep(ghost) {
 	case "open":
 		sound("door");
 		music("forest");
-		gather();
+		gather(runtime);
 		break;
 	case "thanks":
 		hush();
@@ -140,12 +141,14 @@ function nextStep(ghost) {
 }
 
 // Пленники с арены вылетают из клеток, остальные прилетают из глубины лаборатории
-function gather() {
+function gather(runtime) {
 	prisoners = getPrisoners();
 	const near = prisoners.filter(p => Math.abs(p.x - center) < 427);
 	const far = prisoners.filter(p => !near.includes(p));
 	far.forEach((p, i) => p.setPosition(center - 520 - i * 80, 160 + (i % 3) * 90));
+	const front = runtime.layout.getLayer(FRONT);
 	freed = [...near, ...far].map((inst, i) => {
+		inst.moveToLayer(front);        // перед дверью, клетками и охотником
 		inst.setAnimation(`${inst.animationName}Free`);
 		return { inst, seat: SEATS[i % SEATS.length], delay: near.includes(inst) ? 0.9 : 0.3 + i * 0.12, phase: i * 1.3, width: Math.abs(inst.width), height: inst.height };
 	});
@@ -156,7 +159,7 @@ export function updateEscape(runtime, ghost, dt) {
 	time += dt;
 	clock += dt;
 	if (step < STEPS.length && time >= STEPS[step][1])
-		nextStep(ghost);
+		nextStep(runtime, ghost);
 
 	const name = current();
 	const isLeaving = name === "leave" || name === "end";
@@ -226,7 +229,7 @@ function updateHearts(runtime, isJoy, dt) {
 	if (isJoy && nextHeart <= 0 && step > 1) {
 		nextHeart = 0.25;
 		const f = freed[Math.floor(Math.random() * freed.length)].inst;
-		const inst = runtime.objects.Heart.createInstance("Layer 0", f.x, f.y - 40);
+		const inst = runtime.objects.Heart.createInstance(FRONT, f.x, f.y - 40);
 		inst.isVisible = true;
 		hearts.push({ inst, life: 1.6 });
 	}
