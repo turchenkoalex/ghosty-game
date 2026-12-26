@@ -24,6 +24,12 @@ export function setupBeam(runtime) {
 	sparks = [];
 }
 
+export function hideBeam() {
+	beam.isVisible = glow.isVisible = false;
+	for (const s of sparks) s.inst.destroy();
+	sparks = [];
+}
+
 export function updateBeam(runtime, ghost, dt) {
 	updateSparks(dt);
 	cooldown -= dt;

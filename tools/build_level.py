@@ -3,13 +3,16 @@
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
 from art import *
+from characters import AN,family,resident,offer,house,bubble,heart
 
 CHUNKS=15                       # длина карты в кусках поля (1712 px каждый)
 FIRST_SPIRIT=1100               # px от начала карты до первого духа
 SPIRIT_GAP=(950,430)            # расстояние между духами в начале и в конце
-W=CHUNKS*FIELD_W*2; H=480; VIEW=854
-rnd=random.Random(2026)
-sid=lambda:rnd.randrange(10**14,10**15)
+RESIDENTS=[0,0,1,0,1,0,0,1,1,0,1,0]   # жители по порядку: 0 добрый, 1 заколдованный
+W=CHUNKS*FIELD_W*2; HOUSE_X=W-314; H=480; VIEW=854
+rnd=random.Random(2026)         # расстановка
+ids=random.Random(1)
+sid=lambda:ids.randrange(10**14,10**15)
 load=lambda p:json.load(open(p))
 def save(p,o): open(p,'w',newline='').write(json.dumps(o,indent='\t',ensure_ascii=False))
 
@@ -19,7 +22,7 @@ def object_type(name,anims,origin=(.5,.5)):
     items=[]
     for an,(frames,speed) in anims.items():
         for i,c in enumerate(frames): c.save(f'images/{name.lower()}-{an.lower()}-{i:03}.png')
-        items.append({"frames":[{"width":c.w,"height":c.h,"originX":origin[0],"originY":origin[1],"originalSource":"","exportFormat":"lossless","exportQuality":.8,"fileType":"image/png","imageSpriteId":rnd.randrange(10**5,7*10**6),"useCollisionPoly":True,"duration":1,"tag":""} for c in frames],"sid":sid(),"name":an,"isLooping":speed>0,"isPingPong":False,"repeatCount":1,"repeatTo":0,"speed":speed})
+        items.append({"frames":[{"width":c.w,"height":c.h,"originX":origin[0],"originY":origin[1],"originalSource":"","exportFormat":"lossless","exportQuality":.8,"fileType":"image/png","imageSpriteId":ids.randrange(10**5,7*10**6),"useCollisionPoly":True,"duration":1,"tag":""} for c in frames],"sid":sid(),"name":an,"isLooping":speed>0,"isPingPong":False,"repeatCount":1,"repeatTo":0,"speed":speed})
     save(f'objectTypes/{name}.json',{"name":name,"plugin-id":"Sprite","sid":sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[],"animations":{"items":items,"subfolders":[]}})
 
 layout=load('layouts/Layout 1.json')
@@ -30,6 +33,11 @@ uid=100
 def inst(name,x,y,c,anim='Default',frame=0,origin=(.5,.5),visible=True,locked=True):
     global uid; uid+=1
     return {"type":name,"properties":{"initially-visible":visible,"initial-animation":anim,"initial-frame":frame,"enable-collisions":False,"live-preview":False},"uid":uid,"sid":sid(),"tags":"","instanceVariables":{},"behaviors":{},"showing":True,"locked":locked,"world":{"x":x,"y":y,"width":c.w*2,"height":c.h*2,"originX":origin[0],"originY":origin[1],"color":[1,1,1,1],"z":0,"angle":0}}
+def text(name,x,y,w,h,size,color,value=''):
+    save(f'objectTypes/{name}.json',{"name":name,"plugin-id":"Text","sid":sid(),"isGlobal":False,"editorNewInstanceIsReplica":True,"instanceVariables":[],"behaviorTypes":[],"effectTypes":[]})
+    i=inst(name,x,y,C(1,1)); i['world'].update(width=w,height=h)
+    i['properties']={"text":value,"enable-bbcode":False,"font":"Handjet","size":size,"line-height":0,"bold":False,"italic":False,"color":[int(color[k:k+2],16)/255 for k in(0,2,4)]+[1],"horizontal-alignment":"center","vertical-alignment":"center","wrapping":"word","text-direction":"ltr","icon-set":-1,"initially-visible":True,"origin":"center","read-aloud":False}
+    return i
 def layer(name,parallax,instances):
     l=copy.deepcopy(main); l.update(name=name,sid=sid(),parallaxX=parallax,parallaxY=1 if parallax else 0,isTransparent=name!='Sky',isInitiallyInteractive=False,instances=instances); return l
 def tiles(name,c,parallax,frames=1):
@@ -45,6 +53,15 @@ for n,a in {'Sky':([S],0),'Cloud':(clouds,0),'Hills':([HI],0),'Trees':([BT],0),'
 object_type('Tree',{'Default':(trees,0)},(.5,1))
 object_type('Beam',{'Default':(beams,16)},(0,.5))
 object_type('Spirit',{k:(v,8) for k,v in spirits.items()})
+
+people={k+s:[resident(k,i,s!='') for i in range(8)] for k in AN for s in('','Evil')}
+kin={k:[family(k.lower(),i) for i in range(8)] for k in('Grandpa','Mom','Kid')}
+offers={'Good':([offer(False)],0),'Poison':([offer(True)],0)}
+HS=house(); BB=bubble(); HT=heart(); DM=C(8,8); DM.rect(0,0,8,8,'2f2338')
+object_type('Resident',{k:(v,7) for k,v in people.items()},(.5,.5))
+object_type('Family',{k:(v,8) for k,v in kin.items()})
+object_type('Offer',offers); object_type('House',{'Default':([HS],0)},(.5,1))
+for n,c in(('Bubble',BB),('Heart',HT),('Dim',DM)): object_type(n,{'Default':([c],0)})
 
 # ---- где дух полностью скрыт кроной: {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
@@ -64,16 +81,28 @@ print('укрытий:',len(hide),'деревья:',sorted({t for t,_ in hide}))
 
 # ---- расстановка деревьев и духов
 T=[];E=[];x=14;prev=None;next_spirit=FIRST_SPIRIT
-while x<W/2-10:
+while x*2<HOUSE_X-420:
     t=rnd.choice([i for i in range(len(trees)) if i!=prev]); 
     kinds=[k for k in spirits if (t,k) in hide]
     if x*2>=next_spirit and not kinds: t=rnd.choice(sorted({a for a,_ in hide}-{prev})); kinds=[k for k in spirits if (t,k) in hide]
     y=ground(x%FIELD_W)+11; T.append(inst('Tree',x*2,y*2,trees[t],frame=t,origin=(.5,1)))
-    if x*2>=next_spirit:
+    if x*2>=next_spirit and x*2<HOUSE_X-1300:
         k=rnd.choice(kinds); dx,dy=hide[t,k]
         E.append(inst('Spirit',(x+dx)*2,(y+dy)*2,spirits[k][0],anim=k,locked=False))
         next_spirit=x*2+SPIRIT_GAP[0]+(SPIRIT_GAP[1]-SPIRIT_GAP[0])*x*2/W
     prev=t; x+=rnd.randint(46,112)
+
+# ---- жители: в стороне от укрытий духов; дом и семья
+P=[];step=(HOUSE_X-2200)/(len(RESIDENTS)-1); order=[]
+while len(order)<len(RESIDENTS):
+    q=list(AN); rnd.shuffle(q)
+    if not order or q[0]!=order[-1]: order+=q
+for i,evil in enumerate(RESIDENTS):
+    at=1000+i*step; free=lambda x:min([abs(x-e['world']['x']) for e in E])
+    px=max(range(int(at-250),int(at+251),20),key=free); k=order[i]+('Evil' if evil else ''); py=444-62
+    P+=[inst('Resident',px,py,people[k][0],anim=k,locked=False),inst('Offer',px+28,py-4,offers['Good'][0][0],anim='Poison' if evil else 'Good',locked=False)]
+P+=[inst('House',HOUSE_X,436,HS,origin=(.5,1))]
+P+=[inst('Family',HOUSE_X+dx,y,kin[k][0],anim=k,locked=False) for k,dx,y in(('Grandpa',-118,402),('Mom',150,392),('Kid',-196,412))]
 
 # ---- облака: равномерно со случайным сдвигом
 CL=[];x=80
@@ -81,8 +110,11 @@ while x<VIEW+.1*(W-VIEW)+100:
     f=rnd.randrange(3); CL.append(inst('Cloud',x,rnd.randint(28,90)*2,clouds[f],frame=f,locked=False)); x+=rnd.randint(170,330)
 
 ghost['uid']=0
-main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False)]
-layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),main,layer('HUD',0,[inst('Life',34+i*42,34,L) for i in range(3)])]
+main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),ghost,inst('BeamGlow',-900,-300,glows[0],visible=False),inst('Spark',-900,-300,K,visible=False),inst('Heart',-900,-300,HT,visible=False)]
+dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
+talk=[inst('Bubble',-900,-300,BB),text('BubbleText',-900,-300,296,66,20,'4a3540')]
+hud=[inst('Life',34+i*42,34,L) for i in range(3)]+[text('HintText',VIEW/2,462,500,32,20,'fff6e4'),dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — сыграть ещё раз')]
+layout['layers']=[tiles('Sky',S,0),layer('Clouds',.1,CL),tiles('Hills',HI,.2),tiles('Trees',BT,.5),tiles('Field',F[0],1,3),layer('Spirits',1,E),layer('FrontTrees',1,T),layer('Residents',1,P),main,layer('Talk',1,talk),layer('HUD',0,hud)]
 layout['width']=W; layout['height']=H
 save('layouts/Layout 1.json',layout)
 
@@ -90,6 +122,11 @@ save('layouts/Layout 1.json',layout)
 for n,u in(('Keyboard',1),('Mouse',2)): save(f'objectTypes/{n}.json',{"name":n,"plugin-id":n,"sid":sid(),"singleglobal-inst":{"type":n,"properties":{},"uid":u,"sid":sid(),"tags":""}})
 p=load('project.c3proj')
 if not any(a['id']=='Mouse' for a in p['usedAddons']): p['usedAddons'].append({"type":"plugin","id":"Mouse","name":"Mouse","author":"Scirra","bundled":False})
-p['objectTypes']['items']=['Ghost','Spirit','Beam','BeamGlow','Spark','Life','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
+if not any(a['id']=='Text' for a in p['usedAddons']): p['usedAddons'].append({"type":"plugin","id":"Text","name":"Text","author":"Scirra","bundled":False})
+p['rootFileFolders']['font']['items']=[{"name":"Handjet.woff","type":"application/font-woff","sid":364018275930461,"file-info":{"purpose":"none"}}]
+scripts=p['rootFileFolders']['script']['items']
+for f in sorted(os.listdir('scripts')):
+    if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
+p['objectTypes']['items']=['Ghost','Family','House','Resident','Offer','Bubble','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Spirit','Beam','BeamGlow','Spark','Life','Tree','Field','Trees','Hills','Cloud','Sky','Keyboard','Mouse']
 save('project.c3proj',p)
-print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, облаков {len(CL)}')
+print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

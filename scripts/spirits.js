@@ -39,6 +39,16 @@ export function updateSpirits(ghost, dt) {
 	spirits = spirits.filter(s => !s.isGone);
 }
 
+// Все духи прячутся и больше не выходят
+export function retreatAll() {
+	for (const s of spirits) {
+		if (s.state === "hide")
+			s.timer = Infinity;
+		else if (s.state !== "vapor")
+			enter(s, "home", 0);
+	}
+}
+
 // Дух, который сейчас касается призрака
 export function findAttacker(ghost) {
 	const s = spirits.find(s => s.state !== "hide" && s.state !== "vapor" && distance(s.inst, ghost) < TOUCH_RADIUS);

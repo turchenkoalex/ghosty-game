@@ -15,11 +15,6 @@
 			"behaviorId": "bound",
 			"name": "BoundToLayout",
 			"sid": 146062205535447
-		},
-		{
-			"behaviorId": "scrollto",
-			"name": "ScrollTo",
-			"sid": 928206187362775
 		}
 	],
 	"effectTypes": [],

@@ -1,21 +1,27 @@
-// Призрак: направление взгляда, жизни, отбрасывание, неуязвимость, гибель
+// Призрак: направление взгляда, жизни, лечение и отрава, отбрасывание, неуязвимость, гибель
 
 const INVULNERABLE_TIME = 2;
 const KNOCKBACK_SPEED = 620;
 const KNOCKBACK_FADE = 6;     // чем больше, тем короче отлёт
 const DEATH_TIME = 1.6;
+const POISON_TIME = 1.5;       // сколько видна зелень отравления
 
-let lives = [];               // грибки на экране, последний пропадает первым
-let losing = [];              // грибки, которые сейчас исчезают
+let slots = [];               // грибки на экране слева направо
+let lives = 0;
+let lifeSize = 0;
+let poisoned = 0;
 let invulnerable = 0;
 let knock = { x: 0, y: 0 };
 let death = 0;
 
 export const isAlive = () => death === 0;
+export const isHealthy = () => lives === slots.length;
 
 export function setupGhost(runtime) {
-	lives = runtime.objects.Life.getAllInstances().sort((a, b) => a.x - b.x);
-	losing = [];
+	slots = runtime.objects.Life.getAllInstances().sort((a, b) => a.x - b.x);
+	lives = slots.length;
+	lifeSize = slots[0].width;
+	poisoned = 0;
 	invulnerable = 0;
 	knock = { x: 0, y: 0 };
 	death = 0;
@@ -28,11 +34,13 @@ export function face(inst, dx) {
 }
 
 export function updateGhost(runtime, ghost, dt) {
-	for (const life of losing) {
-		life.width += 60 * dt;
-		life.height += 60 * dt;
-		life.opacity -= 2.5 * dt;
-	}
+	// Потерянный грибок раздувается и тает, полученный появляется большим и сжимается
+	slots.forEach((life, i) => {
+		const isOwned = i < lives;
+		const size = isOwned ? Math.max(lifeSize, life.width - 60 * dt) : life.width + 60 * dt;
+		life.setSize(size, size);
+		life.opacity = isOwned ? 1 : Math.max(0, life.opacity - 2.5 * dt);
+	});
 
 	if (!isAlive()) {
 		death += dt;
@@ -56,8 +64,47 @@ export function updateGhost(runtime, ghost, dt) {
 	knock.x *= fade;
 	knock.y *= fade;
 
+	if (poisoned > 0) {
+		poisoned -= dt;
+		ghost.colorRgb = poisoned > 0 ? [0.75, 0.85, 0.2] : [1, 1, 1];
+	}
+
 	invulnerable = Math.max(0, invulnerable - dt);
 	ghost.opacity = invulnerable > 0 && Math.floor(invulnerable * 10) % 2 ? 0.3 : 1;
+}
+
+function stop(ghost) {
+	const move = ghost.behaviors["8Direction"];
+	move.vectorX = move.vectorY = 0;
+	return move;
+}
+
+function loseLife(ghost) {
+	lives--;
+	const move = stop(ghost);
+	if (lives === 0) {
+		death = Number.EPSILON;
+		move.isEnabled = false;
+	}
+}
+
+export function heal() {
+	if (isHealthy())
+		return;
+	slots[lives].setSize(lifeSize * 1.8, lifeSize * 1.8);
+	lives++;
+}
+
+export function poison(ghost) {
+	poisoned = POISON_TIME;
+	loseLife(ghost);
+}
+
+// Отключает управление для финальной сцены
+export function freeze(ghost) {
+	stop(ghost).isEnabled = false;
+	ghost.opacity = 1;
+	ghost.colorRgb = [1, 1, 1];
 }
 
 // Возвращает true, если удар засчитан
@@ -65,16 +112,9 @@ export function hurtGhost(ghost, from) {
 	if (!isAlive() || invulnerable > 0)
 		return false;
 
-	losing.push(lives.pop());
-
-	const move = ghost.behaviors["8Direction"];
-	move.vectorX = move.vectorY = 0;
-
-	if (lives.length === 0) {
-		death = Number.EPSILON;
-		move.isEnabled = false;
+	loseLife(ghost);
+	if (!isAlive())
 		return true;
-	}
 
 	const dx = ghost.x - from.x;
 	const dy = ghost.y - from.y;

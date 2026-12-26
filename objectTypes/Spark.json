@@ -1,7 +1,7 @@
 {
 	"name": "Spark",
 	"plugin-id": "Sprite",
-	"sid": 200954668276053,
+	"sid": 132696408570336,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5449561,
+						"imageSpriteId": 1916967,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 914150033453938,
+				"sid": 575263768136770,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

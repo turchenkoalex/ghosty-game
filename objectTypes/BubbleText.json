@@ -1,0 +1,10 @@
+{
+	"name": "BubbleText",
+	"plugin-id": "Text",
+	"sid": 649403235232767,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}
