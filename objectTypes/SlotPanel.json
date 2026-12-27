@@ -1,7 +1,7 @@
 {
 	"name": "SlotPanel",
 	"plugin-id": "Sprite",
-	"sid": 787807196183095,
+	"sid": 647134682132745,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3674732,
+						"imageSpriteId": 3175510,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 191342532697738,
+				"sid": 785184433853751,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

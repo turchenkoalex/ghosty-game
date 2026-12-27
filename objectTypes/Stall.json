@@ -1,7 +1,7 @@
 {
 	"name": "Stall",
 	"plugin-id": "Sprite",
-	"sid": 392467029668086,
+	"sid": 991836438863801,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6390473,
+						"imageSpriteId": 2457427,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 131187405663540,
+				"sid": 854599142953552,
 				"name": "Back",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4304846,
+						"imageSpriteId": 5274554,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 235576031767162,
+				"sid": 335827333769533,
 				"name": "Front",
 				"isLooping": false,
 				"isPingPong": false,

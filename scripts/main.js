@@ -10,6 +10,7 @@ import { forest } from "./forest.js";
 import { city } from "./city.js";
 import { lab } from "./lab.js";
 import { factory } from "./factory.js";
+import { moon } from "./moon.js";
 import { shop } from "./shop.js";
 import { slots } from "./slots.js";
 import { loadCoins } from "./coins.js";
@@ -17,7 +18,7 @@ import { loadGoods } from "./goods.js";
 import { setupPause, updatePause } from "./pause.js";
 import { setupOutfit, updateOutfit } from "./outfit.js";
 
-const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab, "Layout 4": factory, "Shop": shop, "Slots": slots };
+const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab, "Layout 4": factory, "Layout 5": moon, "Shop": shop, "Slots": slots };
 
 let level = null;
 

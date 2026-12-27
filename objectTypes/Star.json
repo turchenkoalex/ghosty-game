@@ -1,7 +1,7 @@
 {
 	"name": "Star",
 	"plugin-id": "Sprite",
-	"sid": 514384613144745,
+	"sid": 643707005134679,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6396681,
+						"imageSpriteId": 4937937,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 563179511141306,
+				"sid": 899385853203265,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

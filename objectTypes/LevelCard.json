@@ -1,7 +1,7 @@
 {
 	"name": "LevelCard",
 	"plugin-id": "Sprite",
-	"sid": 689683756644271,
+	"sid": 834732022550246,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,7 +12,7 @@
 			{
 				"frames": [
 					{
-						"width": 84,
+						"width": 72,
 						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 889019,
+						"imageSpriteId": 6765354,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					},
 					{
-						"width": 84,
+						"width": 72,
 						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3663735,
+						"imageSpriteId": 3289207,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 376285974976847,
+				"sid": 231884731483339,
 				"name": "Forest",
 				"isLooping": false,
 				"isPingPong": false,
@@ -51,7 +51,60 @@
 			{
 				"frames": [
 					{
-						"width": 84,
+						"width": 72,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5785729,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 72,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2647993,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 578313731864354,
+				"name": "City",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 72,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2158480,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 72,
 						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -63,24 +116,10 @@
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
-					},
-					{
-						"width": 84,
-						"height": 52,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 4773943,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
 					}
 				],
-				"sid": 471665877194282,
-				"name": "City",
+				"sid": 331273497046830,
+				"name": "Lab",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -90,7 +129,21 @@
 			{
 				"frames": [
 					{
-						"width": 84,
+						"width": 72,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2869139,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 72,
 						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -102,24 +155,10 @@
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
-					},
-					{
-						"width": 84,
-						"height": 52,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 4372486,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
 					}
 				],
-				"sid": 540332002748883,
-				"name": "Lab",
+				"sid": 982278664424901,
+				"name": "Factory",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
@@ -129,7 +168,21 @@
 			{
 				"frames": [
 					{
-						"width": 84,
+						"width": 72,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3380719,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 72,
 						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -141,24 +194,10 @@
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
-					},
-					{
-						"width": 84,
-						"height": 52,
-						"originX": 0.5,
-						"originY": 0.5,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 4136199,
-						"useCollisionPoly": true,
-						"duration": 1,
-						"tag": ""
 					}
 				],
-				"sid": 246055107499015,
-				"name": "Factory",
+				"sid": 217868854038039,
+				"name": "Moon",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

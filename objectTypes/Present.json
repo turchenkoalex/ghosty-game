@@ -1,7 +1,7 @@
 {
 	"name": "Present",
 	"plugin-id": "Sprite",
-	"sid": 695639077629090,
+	"sid": 335356231078367,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 644015,
+						"imageSpriteId": 1220469,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 634999953949955,
+				"sid": 627918193938172,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

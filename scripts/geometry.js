@@ -11,3 +11,11 @@ export function distanceToSegment(p, a, b) {
 	const t = clamp(((p.x - a.x) * lx + (p.y - a.y) * ly) / (lx * lx + ly * ly || 1));
 	return Math.hypot(p.x - a.x - lx * t, p.y - a.y - ly * t);
 }
+
+// Сдвигает объект к точке не дальше чем на step, возвращает true, когда дошёл
+export function moveTo(inst, x, y, step) {
+	const d = Math.hypot(x - inst.x, y - inst.y);
+	const k = d <= step ? 1 : step / d;
+	inst.setPosition(inst.x + (x - inst.x) * k, inst.y + (y - inst.y) * k);
+	return k === 1;
+}

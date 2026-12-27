@@ -1,7 +1,7 @@
 {
 	"name": "Yard",
 	"plugin-id": "Sprite",
-	"sid": 551766840228963,
+	"sid": 764762048442370,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2878943,
+						"imageSpriteId": 5079216,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 208119391317198,
+				"sid": 761072932636233,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "CellBars",
 	"plugin-id": "Sprite",
-	"sid": 960987312252305,
+	"sid": 760595922282993,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4730152,
+						"imageSpriteId": 1062698,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 110329567577161,
+				"sid": 246417958163865,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

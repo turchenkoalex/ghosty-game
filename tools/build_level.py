@@ -1,9 +1,9 @@
 """Пересобирает все уровни: графику фона, деревья, духов и слои Layout 1 (лес), Layout 2 (город) собирает city.py,
-Layout 3 (лаборатория) собирает lab.py, Layout 4 (завод) собирает factory.py, Shop (магазин) собирает shop.py, Slots (однорукий бандит) собирает slots.py.
+Layout 3 (лаборатория) собирает lab.py, Layout 4 (завод) собирает factory.py, Layout 5 (Луна) собирает moon.py, Shop (магазин) собирает shop.py, Slots (однорукий бандит) собирает slots.py.
 Запуск из корня проекта: python3 tools/build_level.py
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
-import city,lab,factory,shop,slots
+import city,lab,factory,moon,shop,slots
 from shop_art import OUTFITS,outfit,shield,plush,pet_gift,shop_sign,plate,button,pause_icon
 from city_art import coin
 from art import *
@@ -117,7 +117,7 @@ PB,PF,PG,PH=path_bar(),path_fill(),path_ghost(),path_home()
 object_type('PathFill',{'Default':([PF],0)},(0,.5))
 for n,c in(('PathBar',PB),('PathGhost',PG),('Bubble',BB),('BubbleTail',TAIL),('Heart',HT),('Dim',DM),('PauseShade',DM)): object_type(n,{'Default':([c],0)})
 
-CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0),'Lab':([lab.lab_goal()],0),'Factory':([factory.factory_goal()],0)})
+CG=city.city_goal(); object_type('PathHome',{'Default':([PH],0),'City':([CG],0),'Lab':([lab.lab_goal()],0),'Factory':([factory.factory_goal()],0),'Moon':([moon.moon_goal()],0)})
 
 # ---- где дух почти скрыт кроной (рога и уши могут торчать, в укрытии дух прозрачен): {(дерево, зверь): (dx, dy)} от основания дерева
 hide={}
@@ -182,13 +182,14 @@ main['instances']=[inst('Beam',-900,-300,beams[0],origin=(0,.5),visible=False),*
 KEYS=['W','A','S','D','E','Q','Space','Mouse']; CAPS=[keycap(k) for k in KEYS]; PN=panel()
 object_type('Keycap',{'Default':(CAPS,0)}); object_type('TitlePanel',{'Default':([PN],0)})
 cap=lambda k,x,y:inst('Keycap',x,y,CAPS[KEYS.index(k)],frame=KEYS.index(k))
-title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбор: клик или клавиши 1–5      Esc — пауза      M — звук'),
+title=[inst('TitlePanel',427,358,PN),text('TitleName',427,58,600,110,76,'fff6e4','Ghosty'),text('TitleSub',427,124,600,44,26,'5a4148','Дорога домой'),text('TitleStart',427,461,600,34,22,'fff6e4','Выбор: клик или клавиши 1–6      Esc — пауза      M — звук'),
     cap('W',257,313),cap('A',223,349),cap('S',257,349),cap('D',291,349),cap('Mouse',373,334),cap('Space',446,334),cap('E',567,334),cap('Q',627,334)]
 title+=[text('KeyLabel',x,404,166,52,16,'5a4148',t) for x,t in((257,'WASD или стрелки\nлететь'),(427,'Мышь или пробел\nлуч из грибка'),(597,'E взять грибок\nQ отказаться'))]
-CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]+[m(a) for m in(lab.lab_card,factory.factory_card) for a in(False,True)]
-object_type('LevelCard',{'Forest':(CARDS[:2],0),'City':(CARDS[2:4],0),'Lab':(CARDS[4:6],0),'Factory':(CARDS[6:],0)})
-title+=[inst('LevelCard',x,192,CARDS[f],anim=k) for k,x,f in(('Forest',133,0),('City',329,2),('Lab',525,4),('Factory',721,6))]+[text('LevelName',133,257,180,26,20,'5a4148','1  Лес'),text_inst('LevelName',329,257,180,26,20,'5a4148','2  Город'),text_inst('LevelName',525,257,190,26,20,'5a4148','3  Лаборатория'),text_inst('LevelName',721,257,180,26,20,'5a4148','4  Завод')]
-SS=[shop_sign(a) for a in(False,True)]; object_type('ShopSign',{'Default':(SS,0)}); title+=[inst('ShopSign',672,72,SS[0]),text('ShopSignText',690,81,130,34,22,'5a4148','5  Магазин')]
+CARDS=[city.level_card(k,a) for k in('Forest','City') for a in(False,True)]+[m(a) for m in(lab.lab_card,factory.factory_card,moon.moon_card) for a in(False,True)]
+CARDS=[moon.narrow(c) for c in CARDS]
+object_type('LevelCard',{'Forest':(CARDS[:2],0),'City':(CARDS[2:4],0),'Lab':(CARDS[4:6],0),'Factory':(CARDS[6:8],0),'Moon':(CARDS[8:],0)})
+title+=[inst('LevelCard',x,192,CARDS[f],anim=k) for k,x,f in(('Forest',107,0),('City',267,2),('Lab',427,4),('Factory',587,6),('Moon',747,8))]+[text('LevelName',107,257,158,26,20,'5a4148','1  Лес'),*(text_inst('LevelName',x,257,158,26,20,'5a4148',t) for x,t in((267,'2  Город'),(427,'3  Лаборатория'),(587,'4  Завод'),(747,'5  Луна')))]
+SS=[shop_sign(a) for a in(False,True)]; object_type('ShopSign',{'Default':(SS,0)}); title+=[inst('ShopSign',672,72,SS[0]),text('ShopSignText',690,81,130,34,22,'5a4148','6  Магазин')]
 dim=inst('Dim',VIEW/2,H/2,DM); dim['world'].update(width=VIEW,height=H)
 talk=[inst('Bubble',-900,-300,BB),inst('BubbleTail',-900,-300,TAIL),text('BubbleText',-900,-300,296,62,20,'4a3540'),text('HintText',-900,-300,296,24,16,'a3563f')]
 hud=[inst('Life',34+i*42,34,L) for i in range(4)]+[inst('CoinPlate',185,34,CP),inst('CoinIcon',164,34,COIN[0]),text('CoinText',214,34,60,34,26,'fff6e4','0'),inst('PathBar',656,34,PB),inst('PathFill',516,34,PF,origin=(0,.5)),inst('PathHome',812,28,PH),inst('PathGhost',516,28,PG)]+[inst('CrowSign',832,100,SIGN),text('Toast',656,72,300,36,20,'fff6e4','Путь сохранён')]+title+[dim,text('EndTitle',VIEW/2,190,700,100,68,'ffe9b8','Дома!'),text('EndText',VIEW/2,270,700,80,25,'fff6e4','Призрак вернулся к своей семье\nEnter — дальше, в город')]+pause_ui()
@@ -208,6 +209,8 @@ CITY_TYPES=city.build(globals())
 LAB_TYPES=lab.build(globals())
 # ---- четвёртый уровень
 FACTORY_TYPES=factory.build(globals())
+# ---- пятый уровень
+MOON_TYPES=moon.build(globals())
 # ---- магазин
 SHOP_TYPES=shop.build(globals())
 SHOP_TYPES+=slots.build(globals())
@@ -227,8 +230,8 @@ for i,s in enumerate(scripts):
     if any(s['sid']==o['sid'] for o in scripts[:i]): s['sid']=sid()
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
-p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+FACTORY_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','PetGift','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
-p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Layout 4','Shop','Slots']
+p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+FACTORY_TYPES+MOON_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','PetGift','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
+p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Layout 4','Layout 5','Shop','Slots']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

@@ -1,7 +1,7 @@
 {
 	"name": "Mayor",
 	"plugin-id": "Sprite",
-	"sid": 821918680239947,
+	"sid": 405043776533665,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1266308,
+						"imageSpriteId": 5407718,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3449799,
+						"imageSpriteId": 2638992,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3221041,
+						"imageSpriteId": 4706378,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6140226,
+						"imageSpriteId": 1216724,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5455103,
+						"imageSpriteId": 552473,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,13 +90,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5899063,
+						"imageSpriteId": 5133931,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 205678709962146,
+				"sid": 223701537203725,
 				"name": "Idle",
 				"isLooping": true,
 				"isPingPong": false,
@@ -115,7 +115,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5801268,
+						"imageSpriteId": 1569237,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -129,7 +129,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2858355,
+						"imageSpriteId": 2118143,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -143,7 +143,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2395401,
+						"imageSpriteId": 1903745,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -157,7 +157,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 166797,
+						"imageSpriteId": 3745791,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -171,7 +171,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4422129,
+						"imageSpriteId": 2402621,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -185,13 +185,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2799686,
+						"imageSpriteId": 4679817,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 496722316111521,
+				"sid": 381938919018322,
 				"name": "Angry",
 				"isLooping": true,
 				"isPingPong": false,

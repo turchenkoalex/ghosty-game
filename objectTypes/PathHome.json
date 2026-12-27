@@ -1,7 +1,7 @@
 {
 	"name": "PathHome",
 	"plugin-id": "Sprite",
-	"sid": 551579579139267,
+	"sid": 200483390320851,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -103,6 +103,31 @@
 				],
 				"sid": 547880378964885,
 				"name": "Factory",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 20,
+						"height": 19,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4831778,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 293850776572413,
+				"name": "Moon",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

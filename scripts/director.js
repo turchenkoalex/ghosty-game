@@ -3,12 +3,14 @@
 // Бухгалтерша летает рядом и бросает отчёты; подбитая, уходит на обед и возвращается, а её грибок лечит призрака.
 // wait -> intro -> hover -> (throw | rain | aim -> press -> stuck) -> hover ... -> dying -> dead
 
-import { face, heal, hurtGhost, isAlive, isHealthy } from "./ghost.js";
+import { face, hurtGhost, isAlive } from "./ghost.js";
 import { sound, music, vary } from "./audio.js";
 import { say, sayAt, hush } from "./speech.js";
 import { burst } from "./sparks.js";
 import { throwAt, dropAt, shootTrash, clearTrash } from "./trash.js";
-import { callCar, fireSpark, clearShots, retreatAll } from "./machines.js";
+import { callCar, retreatAll } from "./machines.js";
+import { fire, clearShots } from "./shots.js";
+import { setupSnacks, dropSnack, updateSnacks, clearSnacks } from "./snacks.js";
 import { dropEngine } from "./parts.js";
 import { random, clamp, distanceToSegment } from "./geometry.js";
 
@@ -39,12 +41,11 @@ const HELPER_WORDS = "А я... а я в отпуск!";
 const ENGINE_OFFSET = -60;
 
 const HELPER = { hits: 3, speed: 130, beam: 56, gap: [4, 5.2], toss: 0.45, lunch: 8, floor: 340 };
-const SNACK = { max: 2, y: 345, speed: 190, radius: 62, aside: 110 };   // грибок с обеда бухгалтерши: сколько за бой, где лежит
+const SNACK = { max: 2, aside: 110 };   // грибок с обеда бухгалтерши: сколько за бой, насколько откатывается
 const LUNCH = "Обеденный перерыв! Мой грибок не трогать!";
 
 let boss, helper, size, home, center, state, timer, clock, health, lastShot, flash, scale, turn, shout, line;
 let signs = [];
-let snacks = [];
 let snackCount = 0;
 
 const isFighting = () => ["hover", "aim", "press", "stuck"].includes(state);
@@ -63,7 +64,7 @@ export function setupDirector(runtime) {
 	lastShot = -1;
 	scale = 1;
 	signs = [];
-	snacks = [];
+	setupSnacks();
 	snackCount = 0;
 	const inst = runtime.objects.Accountant.getFirstInstance();
 	helper = { inst, state: "work", timer: 2, hits: HELPER.hits, lastShot: -1, flash: 0, shout: 0 };
@@ -139,7 +140,7 @@ export function updateDirector(runtime, ghost, dt) {
 			enter("stuck", PRESS.stuck - rage() * 0.3);
 			sound("crash", 0.6);
 			burst(runtime, boss.x, 410, 14);
-			for (const angle of [0, Math.PI]) fireSpark(runtime, boss.x + Math.cos(angle) * 90, 395, angle);
+			for (const angle of [0, Math.PI]) fire(runtime, "Spark", boss.x + Math.cos(angle) * 90, 395, angle);
 		}
 		break;
 
@@ -203,6 +204,7 @@ function dying(runtime, ghost, dt) {
 	burst(runtime, boss.x, boss.y, 30);
 	boss.isVisible = inst.isVisible = false;
 	state = "dead";
+	clearSnacks();
 	dropEngine(boss.x, boss.y, center + ENGINE_OFFSET);
 }
 
@@ -320,31 +322,6 @@ function updateHelper(runtime, ghost, dt) {
 	}
 }
 
-function dropSnack(runtime, x, y) {
-	if (snackCount++ >= SNACK.max)
-		return;
-	const inst = runtime.objects.Snack.createInstance("Boss", x, y);
-	inst.isVisible = true;
-	// Откатывается к середине арены, чтобы бухгалтерша его не закрывала
-	snacks.push({ inst, x: x + (x < center ? 1 : -1) * SNACK.aside });
-}
-
-// Грибок падает и ждёт, пока призраку понадобится лечение
-function updateSnacks(ghost, dt) {
-	snacks = snacks.filter(({ inst, x }) => {
-		inst.x += clamp(x - inst.x, -SNACK.speed * dt, SNACK.speed * dt);
-		inst.y = Math.min(SNACK.y, inst.y + SNACK.speed * dt);
-		inst.angle = Math.sin(clock * 5) * 0.15;
-		const isTaken = isAlive() && !isHealthy() && Math.hypot(ghost.x - inst.x, ghost.y - inst.y) < SNACK.radius;
-		if (isTaken)
-			heal();
-		if (!isTaken && state !== "dead")
-			return true;
-		inst.destroy();
-		return false;
-	});
-}
-
 // Луч сбивает летящие детали и один раз за выстрел ранит директора и бухгалтершу
 export function hitDirector(runtime, from, to, shot) {
 	shootTrash(runtime, from, to);
@@ -360,7 +337,9 @@ export function hitDirector(runtime, from, to, shot) {
 		if (helper.hits === 0) {
 			setHelper("lunch", HELPER.lunch, "Lunch");
 			helper.shout = SHOUT_TIME;
-			dropSnack(runtime, helper.inst.x, helper.inst.y);
+			// Откатывается к середине арены, чтобы бухгалтерша его не закрывала
+			if (snackCount++ < SNACK.max)
+				dropSnack(runtime, helper.inst.x, helper.inst.y, helper.inst.x + (helper.inst.x < center ? 1 : -1) * SNACK.aside);
 		}
 	}
 

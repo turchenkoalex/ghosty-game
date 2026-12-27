@@ -2,8 +2,9 @@
 // Босс — дух директора с бухгалтершей, в финале сборка, зажигание и полёт на Луну
 
 import { updateGhost, hurtGhost } from "./ghost.js";
-import { setupMachines, updateMachines, updateShots, findAttacker, breakAlong, retreatAll } from "./machines.js";
+import { setupMachines, updateMachines, findAttacker, breakAlong, retreatAll } from "./machines.js";
 import { setupTrash, updateTrash } from "./trash.js";
+import { setupShots, updateShots } from "./shots.js";
 import { setupParts, updateParts } from "./parts.js";
 import { updateBeam, delayBeam } from "./beam.js";
 import { setupCitizens, updateCitizens } from "./citizens.js";
@@ -27,7 +28,7 @@ export const factory = {
 	evaporateAlong: breakAlong,
 	hitBoss: hitDirector,
 	finishX: arenaX,
-	before: [setupTrash, setupMachines, setupCitizens, setupCoins, setupPickups, setupParts, setupDirector],
+	before: [setupTrash, setupShots, setupMachines, setupCitizens, setupCoins, setupPickups, setupParts, setupDirector],
 	after: [setupRocket],
 
 	start(runtime) {

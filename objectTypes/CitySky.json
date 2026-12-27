@@ -1,7 +1,7 @@
 {
 	"name": "CitySky",
 	"plugin-id": "Sprite",
-	"sid": 974821856379905,
+	"sid": 972236904043269,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5899217,
+						"imageSpriteId": 966249,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 588081258943037,
+				"sid": 275317357643148,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

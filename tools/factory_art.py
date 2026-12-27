@@ -384,7 +384,7 @@ def ufo(i,kid=False):
 def ufo_beam(i):
     c=trap_light(i); from art import hx
     m={hx('fffbe2'):hx('f2fffb'),hx('ffe9a0'):hx('b8f3e0'),hx('f6c877'):hx('7fd8c8')}
-    c.p=[[v and m.get(v,v) for v in r] for r in c.p]; return c
+    c.p=[[v and m.get(v,v) for v in r] for r in c.p[::-1]]; return c      # из тарелки вниз, расширяясь
 def present():
     c=C(28,28); part(c,box(4,11,20,15),BL,O); part(c,box(2,8,24,6),BL,O); c.rect(12,8,4,18,'f0c765'); c.rect(12,8,1,18,'fff0b8')
     part(c,disc(9.5,5,4.4,2.8)|disc(18,5,4.4,2.8),YE,O); return c
@@ -413,18 +413,6 @@ def planet(k):
         for p in disc(x,y,q,q*.85)&d: c.put(*p,'b8acb8')
         for p in disc(x+1,y+1,q*.8,q*.65)&d: c.put(*p,'c6bac2')
     return c
-def moon_ground():
-    r=random.Random(5); c=C(427,86)
-    for x in range(427):
-        t=int(14+5*math.sin(x*.021)+3*math.sin(x*.06+1))
-        for y in range(t,86): c.put(x,y,'f6eee4' if y<t+2 else ('ded4d4','d2c8cc','bfb3bd','a89cb0')[min(3,(y-t)//18+(1 if ((y-t)%18)*16/18>B[y%4][x%4] else 0))])
-    for _ in range(15):
-        x,y,q=r.randrange(10,417),r.randrange(34,80),r.randint(6,17)
-        for p in disc(x,y,q,q*.35): c.put(*p,'a89cb0')
-        for p in disc(x+1,y+1,q*.85,q*.25): c.put(*p,'bfb3bd')
-        c.rect(x-q//2,y-int(q*.35)-1,q,1,'f6eee4')
-    return c
-
 def factory_goal():
     """Значок ракеты на полоске пути"""
     c=C(20,19); c.rect(8,5,5,10,'e6dcd8'); c.rect(9,2,3,3,'d06a58'); c.rect(5,11,3,5,'d06a58'); c.rect(13,11,3,5,'d06a58'); c.rect(9,15,3,3,'ffb45e'); c.rect(9,7,3,3,'6fa8bc'); c.outline(O); return c

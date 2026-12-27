@@ -1,7 +1,7 @@
 {
 	"name": "Works",
 	"plugin-id": "Sprite",
-	"sid": 459165994943947,
+	"sid": 160826213415060,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4714449,
+						"imageSpriteId": 6936159,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 601764836353483,
+				"sid": 598050992755018,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

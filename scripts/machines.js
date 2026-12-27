@@ -6,11 +6,12 @@
 // Saw: летающая пила, прицеливается и бросается. С тегами flier и walker — часовой, встаёт на пути
 // Welder: летающий сварщик, стреляет искрами
 
-import { face, hurtGhost } from "./ghost.js";
+import { face } from "./ghost.js";
 import { sound, vary } from "./audio.js";
 import { throwAt } from "./trash.js";
 import { burst } from "./sparks.js";
-import { random, clamp, pick, distance, distanceToSegment } from "./geometry.js";
+import { fire, fireAt, shootShots } from "./shots.js";
+import { random, clamp, pick, distance, distanceToSegment, moveTo } from "./geometry.js";
 
 const HEALTH = { Car: 1, Tractor: 2, Roller: 3, Crane: 2, Saw: 1, Welder: 1 };
 const TOUCH = { Car: 52, Tractor: 60, Roller: 62, Crane: 46, Saw: 48, Welder: 44 };
@@ -24,14 +25,11 @@ const CRANE = { top: 58, swing: 0.75, rate: 1.7, reach: [130, 320], grow: 130, r
 const SAW = { aim: 0.55, start: 340, dash: 430, time: 0.85, home: 150, rest: [1.2, 2] };
 const GUARD = { radius: 430, speed: 118, flier: [48, 260], walker: [220, 425] };   // высоты для центра призрака
 const WELDER = { keep: 250, above: 50, speed: 110, leash: 420, windup: 0.5, gap: [2, 2.9], torch: { x: 62, y: 20 } };
-const SHOTS = { Spark: { speed: 250, life: 3, radius: 32 }, Puff: { speed: 135, life: 2.2, radius: 38 } };
-const SHOT_BEAM = 32;
 const FALL = 900;
 const WRECK_TIME = 1.2;
 const LAYER = "Machines";
 
 let machines = [];
-let shots = [];
 
 function add(inst, kind, cable = null) {
 	machines.push({
@@ -43,7 +41,6 @@ function add(inst, kind, cable = null) {
 
 export function setupMachines(runtime) {
 	machines = [];
-	shots = [];
 	const cables = runtime.objects.Cable.getAllInstances();
 	for (const inst of runtime.objects.Machine.getAllInstances())
 		add(inst, inst.animationName, inst.animationName === "Crane" ? cables.find(c => Math.abs(c.x - inst.x) < 2) : null);
@@ -94,14 +91,7 @@ export function findAttacker(ghost) {
 
 // Луч: один удар за выстрел, заодно сбивает искры и пар. Возвращает места попаданий для искр
 export function breakAlong(a, b, radius, shot) {
-	const spots = [];
-	shots = shots.filter(s => {
-		if (distanceToSegment(s.inst, a, b) > SHOT_BEAM)
-			return true;
-		spots.push({ x: s.inst.x, y: s.inst.y });
-		s.inst.destroy();
-		return false;
-	});
+	const spots = shootShots(a, b);
 	for (const m of machines) {
 		if (isHarmless(m) || m.lastShot === shot || distanceToSegment(m.inst, a, b) > radius)
 			continue;
@@ -157,46 +147,6 @@ function fall(runtime, m, dt) {
 		inst.destroy();
 		m.isGone = true;
 	}
-}
-
-function moveTo(inst, x, y, step) {
-	const d = Math.hypot(x - inst.x, y - inst.y);
-	const k = d <= step ? 1 : step / d;
-	inst.setPosition(inst.x + (x - inst.x) * k, inst.y + (y - inst.y) * k);
-	return k === 1;
-}
-
-// ---- снаряды: искра летит прямо, пар поднимается
-
-function shoot(runtime, kind, x, y, angle) {
-	const inst = runtime.objects.Shot.createInstance("Layer 0", x, y);
-	inst.setAnimation(kind);
-	inst.isVisible = true;
-	const { speed, life } = SHOTS[kind];
-	shots.push({ inst, kind, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life });
-}
-
-export const fireSpark = (runtime, x, y, angle) => shoot(runtime, "Spark", x, y, angle);
-
-export function updateShots(ghost, dt) {
-	shots = shots.filter(s => {
-		const { inst } = s;
-		s.life -= dt;
-		inst.setPosition(inst.x + s.vx * dt, inst.y + s.vy * dt);
-		inst.opacity = clamp(s.life * 3);
-		if (s.life > 0 && !(distance(inst, ghost) < SHOTS[s.kind].radius && hurtGhost(ghost, inst)))
-			return true;
-		inst.destroy();
-		return false;
-	});
-}
-
-export function clearShots(runtime) {
-	for (const s of shots) {
-		burst(runtime, s.inst.x, s.inst.y, 4);
-		s.inst.destroy();
-	}
-	shots = [];
 }
 
 const isNear = (m, ghost) => Math.abs(ghost.x - m.inst.x) < NOTICE;
@@ -285,7 +235,7 @@ const MOVES = {
 		drive(m, ghost.x, ROLLER.speed, ROLLER.range, dt);
 		if (m.timer <= 0) {
 			m.timer = random(...ROLLER.gap);
-			shoot(runtime, "Puff", inst.x + ROLLER.pipe.x * Math.sign(inst.width), inst.y + ROLLER.pipe.y, -Math.PI / 2 + random(-0.25, 0.25));
+			fire(runtime, "Puff", inst.x + ROLLER.pipe.x * Math.sign(inst.width), inst.y + ROLLER.pipe.y, -Math.PI / 2 + random(-0.25, 0.25));
 			sound("poof", vary(1.4));
 		}
 	},
@@ -360,7 +310,7 @@ const MOVES = {
 			return;
 		if (m.state === "windup") {
 			const from = { x: inst.x + WELDER.torch.x * Math.sign(inst.width), y: inst.y + WELDER.torch.y };
-			fireSpark(runtime, from.x, from.y, Math.atan2(ghost.y - from.y, ghost.x - from.x));
+			fireAt(runtime, "Spark", from, ghost);
 			sound("zap", vary(1.2));
 			act(m, false);
 			enter(m, "idle", random(...WELDER.gap));

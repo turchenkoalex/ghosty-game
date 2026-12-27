@@ -1,7 +1,7 @@
 {
 	"name": "Smoke",
 	"plugin-id": "Sprite",
-	"sid": 749338900108017,
+	"sid": 997661358475733,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1024004,
+						"imageSpriteId": 453645,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3457803,
+						"imageSpriteId": 2339517,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,13 +48,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2883804,
+						"imageSpriteId": 6976017,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 601459356746281,
+				"sid": 313243060259782,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

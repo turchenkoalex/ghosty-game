@@ -100,7 +100,16 @@ for(let r=0;r<8;r++){const c=ch[r%4],t=r*4*beat;c.forEach(n=>pad(b,t,5*beat,n,.0
 // ---- однорукий бандит
 lever(){const b=make(.6);for(let i=0;i<6;i++){noise(b,i*.05,.03,3500,.6,{a:.05});tone(b,i*.05,.04,520-i*40,.18,{a:.02})}noise(b,.34,.12,1400,1,{a:.02});tone(b,.34,.22,u=>170-70*u,.4,{a:.01,h:[1,.6,.3]});return b},
 reel(){const b=make(.25);noise(b,0,.05,2600,.9,{a:.01});tone(b,0,.2,u=>330-130*u,.4,{a:.01,p:3,h:[1,.5,.25]});return b},
-jackpot(){const b=make(2.4);[72,76,79,84,79,84,88,91].forEach((n,i)=>pluck(b,i*.1,n,.26));for(let i=0;i<14;i++)tone(b,.7+i*.09,.25,f(i%2?95:91),.09*(1-i/18),{a:.01,p:3,h:[1,.3]});return b}};
+jackpot(){const b=make(2.4);[72,76,79,84,79,84,88,91].forEach((n,i)=>pluck(b,i*.1,n,.26));for(let i=0;i<14;i++)tone(b,.7+i*.09,.25,f(i%2?95:91),.09*(1-i/18),{a:.01,p:3,h:[1,.3]});return b},
+// ---- Луна
+laser(){const b=make(.4);tone(b,0,.36,u=>1250*2**(-2.4*u),.35,{a:.01,p:1.5,h:[1,.5,.3,.2]});tone(b,0,.3,u=>640*2**(-2*u),.2,{a:.01});return b},
+field(){const b=make(1.4);tone(b,0,1.2,u=>420*2**(-2.6*u)+20*Math.sin(u*190),.4,{a:.02,p:1.1,h:[1,.6,.4,.25]});noise(b,0,.5,2600,.7,{a:.02});[72,79,84].forEach((n,i)=>pluck(b,.45+i*.1,n,.22));return b},
+// Луна: ля минор, парящие аккорды, мягкий пульс и любопытная мелодия терменвокса
+moon(){const beat=60/96,b=make(64*beat),ch=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62],[45,57,60,64],[41,53,57,60],[50,57,62,65],[52,56,59,64]];
+for(let r=0;r<16;r++){const c=ch[r%8],t=r*4*beat;c.slice(1).forEach(n=>pad(b,t,4.8*beat,n,.045,true));[0,1.5,2.5].forEach(o=>tone(b,t+o*beat,beat*.9,f(c[0]),.2,{a:.02,p:1.8,h:[1,.4,.15],loop:true}));
+[1,2,3,2,1,3,2,3].forEach((k,i)=>pluck(b,t+i*beat/2,c[k]+12,i%2?.05:.08,true));[1,3].forEach(o=>noise(b,t+o*beat,.09,6000,.12,{a:.05,p:2,loop:true}))}
+const m=[[0,76,1.5],[1.5,74,.5],[2,72,2],[4,69,1],[5,72,1],[6,77,2],[8,76,3],[11,79,1],[12,74,3.5],[16,76,1.5],[17.5,77,.5],[18,81,2],[20,79,1],[21,77,1],[22,72,2],[24,74,2],[26,77,2],[28,76,1],[29,71,1],[30,68,2]];
+for(const[t,n,d]of m){tone(b,t*beat,d*beat*1.05,f(n),.13,{a:.12,p:.7,h:[1,.25,.08],vib:.008,loop:true});tone(b,(t+32)*beat,d*beat*1.05,f(n+(t<8?0:0)),.1,{a:.12,p:.7,h:[1,.25],vib:.01,loop:true});pluck(b,(t+32)*beat,n+12,.05,true)}return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

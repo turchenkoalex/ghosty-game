@@ -1,7 +1,7 @@
 {
 	"name": "Ignite",
 	"plugin-id": "Sprite",
-	"sid": 415957839151556,
+	"sid": 224020861545808,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4484969,
+						"imageSpriteId": 988270,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6055889,
+						"imageSpriteId": 6923452,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 643707005134679,
+				"sid": 968613340855459,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

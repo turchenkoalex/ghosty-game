@@ -3,6 +3,7 @@ import copy,random
 from types import SimpleNamespace
 from city_art import *
 from factory_art import scrap                  # гайки и шестерни для завода летают как мусор
+from moon_art import CRITTERS,critter            # лунные зверушки помогают так же, как горожане
 
 CHUNKS=12                       # длина карты в кусках улицы (1712 px каждый)
 W=CHUNKS*STREET_W*2; VIEW=854; H=480
@@ -29,7 +30,7 @@ def build(ctx):
     traps={'Closed':([trap(False)],0),'Open':([trap(True)],0)}; cone=[trap_light(i) for i in range(4)]; wind=[suction(i) for i in range(4)]
     plain=lambda f,speed=0:{'Default':(f,speed)}
     for n,a,o in(('CitySky',plain([sky_]),(.5,.5)),('FarCity',plain([far]),(.5,.5)),('Towers',plain([mid]),(.5,.5)),('Street',plain([road]),(.5,.5)),('Building',plain(houses),(.5,1)),('Prop',plain(props),(.5,1)),
-        ('CityHall',plain([hall]),(.5,1)),('CitySpirit',ghosts,(.5,.5)),('Trash',junk,(.5,.5)),('Citizen',people,(.5,.5)),('Gift',gifts,(.5,.5)),('DropSign',plain([g.SIGN]),(.5,.5)),
+        ('CityHall',plain([hall]),(.5,1)),('CitySpirit',ghosts,(.5,.5)),('Trash',junk,(.5,.5)),('Citizen',{**people,**{k:([critter(k,i) for i in range(8)],7) for k in CRITTERS}},(.5,.5)),('Gift',gifts,(.5,.5)),('DropSign',plain([g.SIGN]),(.5,.5)),
         ('Mayor',boss,(.5,.5)),('Hunter',man,(.5,.5)),('Trap',traps,(.5,.5)),('TrapLight',plain(cone,10),(.5,1)),('Suction',plain(wind,14),(0,.5))): g.object_type(n,a,o)
 
     plate=name_plate(); g.object_type('NamePlate',{'Default':([plate],0),'Wide':([name_plate(210)],0)})

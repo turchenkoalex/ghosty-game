@@ -1,7 +1,7 @@
 {
-	"name": "MoonGround",
+	"name": "FarMoon",
 	"plugin-id": "Sprite",
-	"sid": 614268189499681,
+	"sid": 418333907906042,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -12,21 +12,21 @@
 			{
 				"frames": [
 					{
-						"width": 427,
-						"height": 86,
+						"width": 856,
+						"height": 240,
 						"originX": 0.5,
-						"originY": 1,
+						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 274881,
+						"imageSpriteId": 5618703,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 853746320850941,
+				"sid": 553264395961377,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

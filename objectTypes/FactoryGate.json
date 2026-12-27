@@ -1,7 +1,7 @@
 {
 	"name": "FactoryGate",
 	"plugin-id": "Sprite",
-	"sid": 623897574070776,
+	"sid": 687678008362944,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 551250,
+						"imageSpriteId": 1251827,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 627244804365040,
+				"sid": 634835879130330,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
