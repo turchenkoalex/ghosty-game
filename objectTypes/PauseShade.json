@@ -1,7 +1,7 @@
 {
 	"name": "PauseShade",
 	"plugin-id": "Sprite",
-	"sid": 851854907720952,
+	"sid": 742445401363790,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1424535,
+						"imageSpriteId": 5522722,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 904816950286707,
+				"sid": 569147578365260,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,8 +1,8 @@
-// Наряд и пузырь поверх призрака. Привязаны к нему: двигаются, поворачиваются и уменьшаются вместе с ним.
+// Наряд (шарф, очки и шляпа вместе) и пузырь поверх призрака. Привязаны к нему: двигаются, поворачиваются и уменьшаются вместе с ним.
 // Плюшевый друг не привязан: летит следом с опозданием. В лапках грибок, пока он может помочь
 
 import { face, hasBubble, canPetHelp } from "./ghost.js";
-import { wornIn } from "./goods.js";
+import { OUTFIT_SLOTS, wornIn } from "./goods.js";
 import { sound } from "./audio.js";
 import { burst } from "./sparks.js";
 
@@ -15,19 +15,20 @@ const GIFT = { x: 24, y: 8, time: 0.45, arc: 50, grow: 0.8 };             // г�
 let runtime, gift, giftSize, giftFrom;
 let wasReady = false;
 let flight = 0;               // сколько ещё лететь подброшенному грибку, секунды
-let outfit, shield, shieldSize, pet, petSize, ghostSize;
+let outfits, shield, shieldSize, pet, petSize, ghostSize;
 let clock = 0;
-let preview = null;           // примерка в магазине: { outfit, bubble, pet }
+let preview = null;           // примерка в магазине: { outfit: { слот: вещь }, bubble, pet }
 let wasBubble = false;
 let pop = 0;
 
 export function setupOutfit(rt) {
 	runtime = rt;
 	const ghost = runtime.objects.Ghost.getFirstInstance();
-	outfit = runtime.objects.Outfit.getFirstInstance();
+	const parts = runtime.objects.Outfit.getAllInstances();
+	outfits = OUTFIT_SLOTS.map(slot => ({ slot, inst: parts.find(q => q.hasTags(slot)) }));
 	shield = runtime.objects.Shield.getFirstInstance();
 	shieldSize = shield.width;
-	for (const inst of [outfit, shield]) {
+	for (const inst of [...outfits.map(o => o.inst), shield]) {
 		inst.isVisible = false;
 		inst.setPosition(ghost.x, ghost.y);
 		ghost.addChild(inst, { transformX: true, transformY: true, transformWidth: true, transformHeight: true, transformAngle: true });
@@ -51,12 +52,14 @@ export function tryOn(next) {
 }
 
 export function updateOutfit(ghost, dt) {
-	const kind = preview ? preview.outfit : wornIn("outfit");
-	outfit.isVisible = ghost.isVisible && kind !== null;
-	outfit.opacity = ghost.opacity;
-	if (kind && outfit.animationName !== kind)
-		outfit.setAnimation(kind);
-	outfit.animationFrame = ghost.animationFrame;
+	for (const { slot, inst } of outfits) {
+		const kind = preview ? preview.outfit[slot] : wornIn(slot);
+		inst.isVisible = ghost.isVisible && kind !== null;
+		inst.opacity = ghost.opacity;
+		if (kind && inst.animationName !== kind)
+			inst.setAnimation(kind);
+		inst.animationFrame = ghost.animationFrame;
+	}
 
 	// Лопнувший пузырь раздувается и тает
 	const isBubble = preview ? preview.bubble : hasBubble();

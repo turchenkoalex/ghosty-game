@@ -1,7 +1,7 @@
 {
 	"name": "Street",
 	"plugin-id": "Sprite",
-	"sid": 965407913057706,
+	"sid": 972236904043269,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6656031,
+						"imageSpriteId": 966249,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 815886749343954,
+				"sid": 275317357643148,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

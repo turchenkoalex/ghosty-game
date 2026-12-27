@@ -6,7 +6,7 @@ from city_art import part,box,line,coin
 from lab_art import net
 
 INK='5a4148'; CREAM='fff6e4'
-OUTFITS=('scarf','wizard','cap','crown')
+OUTFITS=('scarf','glasses','wizard','cap','crown')
 
 # ---- наряды: 72x72, призрак (48x48) стоит в середине; 16 кадров, как у Ghost, голова качается вместе с ним
 PAD=12; BOB=(0,1,1,1,0,-1,-1,-1)
@@ -23,6 +23,14 @@ def outfit(kind,i):
         for x,y in at(band):
             if (x-PAD)%7<2: c.put(x,y,CREAM)
         part(c,at(disc(13,27,3.2)),blue,O)
+    if kind=='glasses':
+        lens=lambda x0,x1:{(x,y) for x in range(x0,x1+1) for y in range(14,20) if not(y==19 and x in(x0,x1))}
+        both=lens(21,27)|lens(31,36)
+        for p in at(box(12,15,9,1)|box(28,15,3,1)): c.put(*p,O)
+        part(c,at(both),('5b3f6b',)*3,O)
+        for x,y in both: c.put(x+PAD,y+b,('3d3157','3d3157','5b3f6b','8a4f78','c4697c','ee9a78')[y-14])
+        for x in(22,32):
+            for k in range(3): c.rect(PAD+x+2-k,b+15+k,2 if k<2 else 1,1,'fff6e4')
     if kind=='wizard':
         purple=('4f4180','7461a8','a08fd0')
         cone={(x,y) for y in range(-11,8) for x in range(0,48) if abs(x-(25-((8-y)/19)**2*7))<=(y+12)*.52}

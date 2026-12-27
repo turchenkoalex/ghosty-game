@@ -1,7 +1,7 @@
 {
 	"name": "PathGhost",
 	"plugin-id": "Sprite",
-	"sid": 898628152891091,
+	"sid": 378432712985647,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1287308,
+						"imageSpriteId": 4608812,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 444101268315484,
+				"sid": 154671316873001,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

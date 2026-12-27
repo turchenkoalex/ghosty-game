@@ -1,7 +1,7 @@
 {
 	"name": "FarHall",
 	"plugin-id": "Sprite",
-	"sid": 990447737382222,
+	"sid": 681160010816933,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6606840,
+						"imageSpriteId": 2949319,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 567392776455806,
+				"sid": 433319208193068,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

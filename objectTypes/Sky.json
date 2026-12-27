@@ -1,7 +1,7 @@
 {
 	"name": "Sky",
 	"plugin-id": "Sprite",
-	"sid": 716987768278338,
+	"sid": 741759874865004,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3951476,
+						"imageSpriteId": 3674307,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 403181353825377,
+				"sid": 163191637871959,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

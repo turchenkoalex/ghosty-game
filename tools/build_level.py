@@ -75,9 +75,9 @@ def loose_coins(rnd,x,end,gap):
         x+=n*46+rnd.randint(*gap)
     return M
 def dressed(ghost):
-    """Призрак с покупками: плюшевый друг позади, наряд и пузырь поверх"""
+    """Призрак с покупками: плюшевый друг позади, части наряда (шарф, очки, шляпа) и пузырь поверх"""
     x,y=ghost['world']['x'],ghost['world']['y']
-    return [inst('Pet',x,y,C(30,32),visible=False),ghost,inst('Outfit',x,y,C(72,72),anim='scarf',visible=False),inst('Shield',x,y,C(64,64),visible=False),inst('PetGift',x,y,C(12,12),visible=False)]
+    return [inst('Pet',x,y,C(30,32),visible=False),ghost,*({**inst('Outfit',x,y,C(72,72),anim=a,visible=False),'tags':slot} for slot,a in(('neck','scarf'),('eyes','glasses'),('hat','wizard'))),inst('Shield',x,y,C(64,64),visible=False),inst('PetGift',x,y,C(12,12),visible=False)]
 
 def pause_ui():
     """Кнопка паузы и меню, последними в слое HUD; показывает их pause.js"""

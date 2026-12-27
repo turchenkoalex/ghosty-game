@@ -1,6 +1,7 @@
-// Магазин енота: улучшения, наряды, цвета луча и плюшевый друг за монетки. Мышь, стрелки и Enter; вещь сразу примеряется на призрака
+// Магазин енота: улучшения, наряды, цвета луча и плюшевый друг за монетки. Мышь, стрелки и Enter; вещь сразу примеряется на призрака.
+// Щелчок выбирает карточку, а купленную вещь надевает или снимает
 
-import { GOODS, has, own, wear, wornIn, isLocked } from "./goods.js";
+import { GOODS, OUTFIT_SLOTS, has, own, wear, wornIn, isLocked } from "./goods.js";
 import { getCoins, spendCoins, setupCoins, updateCoins } from "./coins.js";
 import { tryOn } from "./outfit.js";
 import { setupSparks, updateSparks, burst } from "./sparks.js";
@@ -15,10 +16,14 @@ const KEYS = {
 	act: ["Enter", "Space", "KeyE"], exit: ["Escape", "KeyQ"]
 };
 const HELLO = "Заходи, зелёный! Примерка бесплатно.";
-const THANKS = { outfit: "Тебе очень идёт!", beam: "Ух, какой цвет! Блеск!", pet: "Береги его, и он сбережёт тебя!" };
+const THANKS_OUTFIT = "Тебе очень идёт!";
+const THANKS = { neck: THANKS_OUTFIT, eyes: THANKS_OUTFIT, hat: THANKS_OUTFIT, beam: "Ух, какой цвет! Блеск!", pet: "Береги его, и он сбережёт тебя!" };
 const THANKS_UPGRADE = "Отличный выбор! Пригодится в пути.";
 // Слова для слота: [что сделать, что отменить, подпись на карточке]
-const WORDS = { outfit: ["надеть", "снять", "надето"], beam: ["включить", "выключить", "включён"], pet: ["позвать", "отпустить", "рядом"] };
+const WEAR = ["надеть", "снять", "надето"];
+const WORDS = { neck: WEAR, eyes: WEAR, hat: WEAR, beam: ["включить", "выключить", "включён"], pet: ["позвать", "отпустить", "рядом"] };
+const PRICE_COLOR = [0.35, 0.25, 0.28];
+const WORN_COLOR = [0.13, 0.5, 0.3];
 const POOR = "Монеток маловато. Загляни в лабораторию, там их полно!";
 const LOCKED = "Это трофей. Сперва победи хозяина!";
 
@@ -76,9 +81,10 @@ function readInput(runtime) {
 	const input = readKeys(runtime);
 	const { pointer } = input;
 	const pointed = cards.findIndex(c => isOver(c.card, pointer));
-	// Мышь выбирает, только когда двигается или щёлкает, иначе она мешала бы стрелкам
-	input.pointed = pointed >= 0 && (pointer.isClick || pointer.isMoved) ? pointed : null;
-	input.act ||= pointer.isClick && isOver(buyButton, pointer);
+	// Выбирает щелчок, а не наведение: иначе по пути к кнопке выбор перескакивал бы на другие карточки
+	input.pointed = pointed >= 0 && pointer.isClick ? pointed : null;
+	const isWearable = input.pointed !== null && has(GOODS[pointed].id);
+	input.act ||= isWearable || pointer.isClick && isOver(buyButton, pointer);
 	input.exit ||= pointer.isClick && isOver(backButton, pointer);
 	return input;
 }
@@ -142,6 +148,7 @@ function show() {
 		const isShut = isLocked(item) && !has(item.id);
 		card.animationFrame = i === selected ? 1 : 0;
 		icon.colorRgb = isShut ? [0.35, 0.3, 0.38] : [1, 1, 1];
+		price.fontColor = isWorn(item) ? WORN_COLOR : PRICE_COLOR;
 		setText(price, has(item.id) ? isWorn(item) ? WORDS[item.slot][2] : "куплено" : isShut ? "трофей" : String(item.price));
 	});
 
@@ -159,5 +166,5 @@ function show() {
 
 	// Некупленная вещь примеряется, купленная показана как есть: надета или снята
 	const fit = slot => item.slot === slot && !isOwned ? item.id : wornIn(slot);
-	tryOn({ outfit: fit("outfit"), pet: fit("pet"), bubble: item.id === "bubble" || has("bubble") });
+	tryOn({ outfit: Object.fromEntries(OUTFIT_SLOTS.map(slot => [slot, fit(slot)])), pet: fit("pet"), bubble: item.id === "bubble" || has("bubble") });
 }

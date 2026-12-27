@@ -1,7 +1,7 @@
 {
 	"name": "ExitDoor",
 	"plugin-id": "Sprite",
-	"sid": 217960976288346,
+	"sid": 306023953231036,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5247779,
+						"imageSpriteId": 3536485,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 509239404769960,
+				"sid": 483684922375901,
 				"name": "Closed",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 294366,
+						"imageSpriteId": 2050956,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 123255046050218,
+				"sid": 888752035252234,
 				"name": "Open",
 				"isLooping": false,
 				"isPingPong": false,

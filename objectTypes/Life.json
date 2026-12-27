@@ -1,7 +1,7 @@
 {
 	"name": "Life",
 	"plugin-id": "Sprite",
-	"sid": 101783897821192,
+	"sid": 997452963020499,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3567850,
+						"imageSpriteId": 5002813,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 566598189504067,
+				"sid": 998958523314316,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
