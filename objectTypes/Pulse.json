@@ -1,7 +1,7 @@
 {
 	"name": "Pulse",
 	"plugin-id": "Sprite",
-	"sid": 846141108221427,
+	"sid": 121101428614816,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2279046,
+						"imageSpriteId": 962118,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 308062,
+						"imageSpriteId": 4820211,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4843748,
+						"imageSpriteId": 4200070,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 808512,
+						"imageSpriteId": 4818811,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 803985188723432,
+				"sid": 138309692685988,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

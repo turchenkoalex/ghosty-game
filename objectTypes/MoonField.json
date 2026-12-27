@@ -1,7 +1,7 @@
 {
 	"name": "MoonField",
 	"plugin-id": "Sprite",
-	"sid": 737601716739351,
+	"sid": 676700263881100,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3707832,
+						"imageSpriteId": 1166157,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4083593,
+						"imageSpriteId": 2934502,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 297280542584857,
+				"sid": 634622522787354,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

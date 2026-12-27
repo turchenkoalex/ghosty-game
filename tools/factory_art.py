@@ -400,6 +400,16 @@ def space():
 def star():
     c=C(2,12); [c.put(x,y,'fff6e4' if y>5 else 'b9a8d0') for x in range(1 ) for y in range(12)]; return c
 def planet(k):
+    if k=='EarthNight':          # ночная сторона во время затмения: огни городов и красная кромка
+        c=C(180,180); d=disc(90,90,84)
+        for x,y in d:
+            r=math.hypot(x-89.5,y-89.5); q=(r-68)/16*15
+            c.put(x,y,'ffb070' if r>82.4 else 'e2563e' if r>80.5 else '8a2f3c' if q>B[y%4][x%4] else '1c1830')
+        for x,y,a,b in((60,60,26,18),(78,82,16,22),(120,104,28,17),(104,48,14,8),(62,132,16,8)):
+            for p in disc(x,y,a,b)&disc(90,90,68): c.put(*p,'292240')
+            for i in range(int(a*.6)):
+                t=i*2.4; k=(i/(a*.6))**.5*.8; c.put(int(x+a*k*math.cos(t)),int(y+b*k*math.sin(t)),('ffd98a','f0a860')[i%2])
+        return c
     if k=='Earth':
         c=C(180,180); part(c,disc(90,90,84),('4a7f9c','6fb0c4','a8dce0'),'2f3f5c',50)
         d=disc(90,90,82)

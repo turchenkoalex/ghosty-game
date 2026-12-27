@@ -37,7 +37,7 @@ const CAPTIVE = { x: 300, width: 115 };       // в капсулу с брати
 const INTRO = [
 	["ship", "Бип! Он нас нашёл! Как он сюда долетел?!"],
 	["kid", "Братик, я здесь! Вытащи меня!"],
-	["ship", "Подарок наш! И мы им не поделимся!"]
+	["ship", "Подарок наш! И смотри: затмение! Бип!"]
 ];
 const CRASH_LINE = "Бип! Тарелка всё... Сами справимся!";
 const CRASH_LINE_TIME = 2;
@@ -48,6 +48,7 @@ const isShip = () => ["hover", "fan", "cross", "bomb", "aim", "beam"].includes(s
 export const arenaX = () => center;
 export const arenaCenter = () => (state === "wait" ? null : center);
 export const isDefeated = () => state === "dead";
+export const arenaPhase = () => (state === "wait" ? "wait" : state === "dead" ? "won" : "fight");
 
 export function setupInvaders(runtime) {
 	const tagged = (name, tag) => runtime.objects[name].getAllInstances().find(q => q.hasTags(tag));

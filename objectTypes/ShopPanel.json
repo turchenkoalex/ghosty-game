@@ -1,7 +1,7 @@
 {
 	"name": "ShopPanel",
 	"plugin-id": "Sprite",
-	"sid": 939893227710888,
+	"sid": 301922107723453,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3820985,
+						"imageSpriteId": 2923408,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 289678752650808,
+				"sid": 814200646238047,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

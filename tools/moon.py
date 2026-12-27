@@ -25,8 +25,9 @@ def build(ctx):
     foes={k+s:([alien(k,i,s!='') for i in range(4)],8) for k in ALIENS for s in('','Act')}; worms={'Worm':([worm(i) for i in range(4)],6),'WormAct':([worm(i,True) for i in range(4)],9)}
     crew={k+p:([invader(k,i,p) for i in range(4)],7) for k in('Bip','Bup') for p in('','Act','Sad')}
     pulses=[pulse(i) for i in range(4)]; walls=[barrier(i) for i in range(4)]; caps=[capsule(i) for i in range(4)]
+    sun_=sun(); glow=[corona(i) for i in range(4)]
     plain=lambda f,speed=0:{'Default':(f,speed)}; mid=(.5,.5); foot=(.5,1)
-    for n,a,o in(('FarMoon',plain([far]),mid),('MoonBase',plain([base]),mid),('MoonField',plain(lands),mid),('MoonProp',plain(props),foot),('Mound',plain([M_]),foot),('Alien',foes,mid),('Worm',worms,foot),('Pulse',plain(pulses,12),mid),
+    for n,a,o in(('FarMoon',plain([far]),mid),('MoonBase',plain([base]),mid),('MoonField',plain(lands),mid),('MoonProp',plain(props),foot),('Mound',plain([M_]),foot),('Sun',plain([sun_]),mid),('Corona',plain(glow,4),mid),('Alien',foes,mid),('Worm',worms,foot),('Pulse',plain(pulses,12),mid),
         ('Barrier',plain(walls,12),mid),('Generator',{'On':([generator(0,i) for i in range(4)],8),'Off':([generator(1)],0)},foot),('Invader',crew,mid),('Capsule',plain(caps,5),mid)): g.object_type(n,a,o)
 
     # ---- силовые поля и генераторы
@@ -81,8 +82,8 @@ def build(ctx):
         dim,T('EndTitle',VIEW/2,190,760,100,60,'ffe9b8','С днём рождения!'),T('EndText',VIEW/2,270,700,80,25,'fff6e4','')]+g.pause_ui()
     tile=lambda n,c,p,f=1:g.tiles(n,c,p,f,width=W); main=copy.deepcopy(g.main); main.update(sid=g.sid(),instances=play)
     layout=copy.deepcopy({k:v for k,v in g.layout.items() if k!='layers'}); layout.update(name='Layout 5',sid=g.sid(),width=W,height=H)
-    layout['layers']=[g.layer('Sky',0,[inst('Space',VIEW/2,H/2,big(427,240))]),g.layer('Earth',.02,[tagged(inst('Planet',640,170,big(180,180),anim='Earth'),'sky')]),tile('FarMoon',far,.2),tile('MoonBase',base,.5),g.layer('Worms',1,N),tile('MoonField',lands[0],1,2),g.layer('Props',1,P),g.layer('Residents',1,Z),g.layer('Coins',1,M),
+    layout['layers']=[g.layer('Sky',0,[inst('Space',VIEW/2,H/2,big(427,240))]),g.layer('Earth',.02,[inst('Sun',170,140,sun_),inst('Corona',640,170,glow[0]),tagged(inst('Planet',640,170,big(180,180),anim='Earth'),'sky'),tagged(inst('Planet',640,170,big(180,180),anim='EarthNight'),'night')]),tile('FarMoon',far,.2),tile('MoonBase',base,.5),g.layer('Worms',1,N),tile('MoonField',lands[0],1,2),g.layer('Props',1,P),g.layer('Residents',1,Z),g.layer('Coins',1,M),
         g.layer('Aliens',1,[away('Pulse',pulses[0])]+E),g.layer('Fields',1,Q),g.layer('Boss',1,boss),g.layer('Flight',1,flight),main,g.layer('Talk',1,talk),g.layer('HUD',0,hud)]
     g.save('layouts/Layout 5.json',layout)
     print(f'луна {W}x{H}, инопланетян {len(E)+len(N)}, зверушек {len(GIFTS)}, монеток {len(M)}, поля {walls_at}')
-    return ['Alien','Worm','Pulse','Invader','Capsule','Barrier','Generator','Mound','MoonProp','MoonField','MoonBase','FarMoon']
+    return ['Alien','Worm','Pulse','Invader','Capsule','Barrier','Generator','Mound','MoonProp','MoonField','MoonBase','FarMoon','Sun','Corona']

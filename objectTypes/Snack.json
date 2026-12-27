@@ -1,7 +1,7 @@
 {
 	"name": "Snack",
 	"plugin-id": "Sprite",
-	"sid": 367963631617664,
+	"sid": 853746320850941,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1827562,
+						"imageSpriteId": 2096503,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 173509205533892,
+				"sid": 123473026893907,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

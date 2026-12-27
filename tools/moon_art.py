@@ -287,3 +287,23 @@ def moon_card(active):
 def narrow(c,w=72):
     """Карточка уже: пять уровней в ряд. Рамка остаётся, картинка теряет края"""
     cut=(c.w-w)//2; n=C(w,c.h); n.p=[r[:3]+r[3+cut:c.w-3-cut]+r[-3:] for r in c.p]; return n
+
+# ---- затмение
+def sun():
+    c=C(96,96)
+    for y in range(96):
+        for x in range(96):
+            r=math.hypot(x-47.5,y-47.5)
+            if r<26: c.put(x,y,'fffdf0' if r<21 else 'fff0b8')
+            elif r<47 and (47-r)/21*11>B[y%4][x%4]: c.put(x,y,'ffdf94')
+    return c
+def corona(i):
+    """Сияние вокруг Земли, 300x300: середину закрывает сама Земля"""
+    c=C(300,300)
+    for y in range(300):
+        for x in range(300):
+            r=math.hypot(x-149.5,y-149.5); a=math.atan2(y-149.5,x-149.5)
+            w=34+9*math.sin(a*5+i*math.pi/2)+7*math.sin(a*9-i*math.pi/2)
+            k=1-(r-82)/w
+            if r>80 and k>0 and k*17>B[y%4][x%4]+.5: c.put(x,y,'fff0c0' if r<87 else 'ffb066' if r<95 else 'f0683e' if r<108 else 'b03a44')
+    return c

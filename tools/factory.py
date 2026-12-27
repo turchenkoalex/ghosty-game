@@ -34,7 +34,7 @@ def build(ctx):
     helper={p:([accountant(i,p) for i in range(8)],8) for p in('Count','Toss','Lunch')}
     ships={'Ufo':([ufo(i) for i in range(4)],7),'Kid':([ufo(i,True) for i in range(4)],7),'Empty':([empty_ufo(i) for i in range(4)],7),'Wreck':([empty_ufo(i,True) for i in range(4)],5)}
     rockets=[C(84,150)]+[rocket(n) for n in range(1,8)]+[crew_rocket()]; rockets[0].put(42,140,O); fires=[flame(i) for i in range(4)]; buttons=[ignite(i) for i in range(2)]
-    space_=space(); star_=star(); worlds={k:([planet(k)],0) for k in('Earth','Moon')}; plate=part_plate()
+    space_=space(); star_=star(); worlds={k:([planet(k)],0) for k in('Earth','EarthNight','Moon')}; plate=part_plate()
     plain=lambda f,speed=0:{'Default':(f,speed)}; mid=(.5,.5); foot=(.5,1)
     for n,a,o in(('Works',plain([works]),mid),('Hall',plain(halls),mid),('FactoryGate',plain([G]),mid),('Yard',plain([Y]),mid),('FactoryProp',plain(props),foot),('Machine',bots,mid),('Part',details,mid),('Halo',plain([halo(i) for i in range(4)],6),mid),
         ('Shutter',gates,foot),('Shot',shots,mid),('Director',boss,mid),('Accountant',helper,mid),('Ufo',ships,mid),('UfoBeam',plain([ufo_beam(i) for i in range(4)],10),(.5,0)),('Present',plain([present()]),mid),('Rocket',plain(rockets),mid),('Flame',plain(fires,14),(.5,0)),

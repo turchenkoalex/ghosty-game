@@ -1,7 +1,7 @@
 {
 	"name": "FarMoon",
 	"plugin-id": "Sprite",
-	"sid": 418333907906042,
+	"sid": 345563976891766,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5618703,
+						"imageSpriteId": 6040101,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 553264395961377,
+				"sid": 584234314645451,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

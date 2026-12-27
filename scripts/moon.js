@@ -11,6 +11,7 @@ import { setupCitizens, updateCitizens } from "./citizens.js";
 import { setupCoins, updateCoins } from "./coins.js";
 import { setupPickups, updatePickups } from "./pickups.js";
 import { setupInvaders, updateInvaders, hitInvaders, arenaX, arenaCenter } from "./invaders.js";
+import { setupEclipse, updateEclipse } from "./eclipse.js";
 import { startLanding, updateLanding } from "./landing.js";
 import { setupHomecoming, checkHomecoming, updateHomecoming, shakeLaunch, isLeaving } from "./homecoming.js";
 import { updateCheckpoint } from "./checkpoint.js";
@@ -29,7 +30,7 @@ export const moon = {
 	evaporateAlong: (a, b, radius, shot) => [...zapAliens(a, b, radius, shot), ...breakGenerators(a, b, radius, shot)],
 	hitBoss: hitInvaders,
 	finishX: arenaX,
-	before: [setupShots, setupFlight, setupAliens, setupCitizens, setupCoins, setupPickups, setupFields, setupInvaders],
+	before: [setupShots, setupFlight, setupAliens, setupCitizens, setupCoins, setupPickups, setupFields, setupInvaders, setupEclipse],
 	after: [setupHomecoming],
 
 	start(runtime) {
@@ -49,6 +50,7 @@ export const moon = {
 		updateProgress(ghost, dt, isLeaving());
 		updateSparks(dt);
 		updateCoins(dt);
+		updateEclipse(dt);
 		if (isIntro) {
 			updateCamera(runtime, ghost, dt, null);
 			return;
