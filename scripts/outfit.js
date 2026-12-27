@@ -1,14 +1,17 @@
 // Наряд (шарф, очки и шляпа вместе) и пузырь поверх призрака. Привязаны к нему: двигаются, поворачиваются и уменьшаются вместе с ним.
-// Плюшевый друг не привязан: летит следом с опозданием. В лапках грибок, пока он может помочь
+// Плюшевый друг не привязан: летит следом с опозданием и слетает за монетками поблизости. В лапках грибок, пока он может помочь
 
 import { face, hasBubble, canPetHelp } from "./ghost.js";
 import { OUTFIT_SLOTS, wornIn } from "./goods.js";
 import { sound } from "./audio.js";
 import { burst } from "./sparks.js";
+import { nearestCoin, takeCoin } from "./pickups.js";
+import { distance, moveTo } from "./geometry.js";
 
 const POP_TIME = 0.25;
 const SHIELD_OPACITY = 0.85;
 const PET = { behind: 64, below: 12, follow: 5, sway: 6, far: 500 };     // дальше far появляется рядом сразу
+const FETCH = { reach: 270, speed: 430, take: 26 };     // за монетками: не дальше reach от призрака
 
 const GIFT = { x: 24, y: 8, time: 0.45, arc: 50, grow: 0.8 };             // грибок в лапках и его полёт к призраку
 
@@ -92,14 +95,21 @@ function updatePet(ghost, dt) {
 	}
 	// Призрак уменьшается в сценах, друг вместе с ним
 	const scale = Math.abs(ghost.width) / ghostSize;
+	const coin = preview || petSpot ? null : nearestCoin(pet, ghost, FETCH.reach);
 	const x = petSpot?.x ?? ghost.x - Math.sign(ghost.width) * PET.behind * scale;
 	const y = (petSpot?.y ?? ghost.y + PET.below * scale) + Math.sin(clock * 2.6) * PET.sway * scale;
 	const isFar = Math.hypot(x - pet.x, y - pet.y) > PET.far;
 	const k = isFar ? 1 : 1 - Math.exp(-PET.follow * dt);
-	pet.setPosition(pet.x + (x - pet.x) * k, pet.y + (y - pet.y) * k);
+	if (coin && !isFar) {
+		moveTo(pet, coin.inst.x, coin.inst.y, FETCH.speed * dt);
+		if (distance(pet, coin.inst) < FETCH.take)
+			takeCoin(coin, pet);
+	} else {
+		pet.setPosition(pet.x + (x - pet.x) * k, pet.y + (y - pet.y) * k);
+	}
 	pet.setSize(petSize.width * scale, petSize.height * scale);
 	pet.opacity = ghost.opacity;
-	face(pet, petSpot ? 1 : ghost.width);
+	face(pet, petSpot ? 1 : coin ? coin.inst.x - pet.x : ghost.width);
 	updateGift(ghost, dt, scale);
 }
 
