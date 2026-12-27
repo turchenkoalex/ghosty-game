@@ -61,11 +61,11 @@ export function say(runtime, inst, text, ghost, hint = "") {
 }
 
 // Облачко на заданном месте, над говорящим
-export function sayAt(inst, text, x, y) {
+export function sayAt(inst, text, x, y, hint = "") {
 	if (speaker !== inst)
 		current = "";
 	speaker = inst;
-	place(inst, text, x, y, 1, "");
+	place(inst, text, x, y, 1, hint);
 }
 
 // down: 1 хвостик вниз, -1 вверх

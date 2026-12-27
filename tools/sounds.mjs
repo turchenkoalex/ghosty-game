@@ -78,7 +78,9 @@ lab(){const beat=60/112,b=make(64*beat),ch=[[57,60,64],[57,60,65],[55,59,62],[56
 for(let r=0;r<16;r++){const c=ch[r%8],t=r*4*beat;[[0,0],[.75,0],[1.5,2],[2.5,0],[3,1],[3.5,2]].forEach(([o,k])=>tone(b,t+o*beat,beat*.5,f(c[k]-24),.24,{a:.02,p:2,h:[1,.55,.3,.1],loop:true}));
 c.forEach(n=>pad(b,t,4.3*beat,n,.022,true));for(let i=0;i<4;i++){noise(b,t+(i+.5)*beat,.035,9000,.16,{a:.05,loop:true});if(i%2)noise(b,t+i*beat,.05,3500,.14,{a:.03,loop:true})}
 if(r%2)[0,.33,.66].forEach((o,i)=>pluck(b,t+(3+o)*beat,c[i]+24,.06,true))}
-[[0,76],[.5,72],[1,69],[2.5,71],[3,72],[4,77],[4.5,72],[5,69],[8,74],[8.5,71],[9,67],[10.5,69],[11,71],[12,68],[13,71],[14,76],[16,76],[16.5,72],[17,81],[18.5,79],[19,76],[20,77],[21,72],[24,74],[24.5,77],[25,74],[26,69],[28,71],[28.5,68],[29,64]].forEach(([t,n])=>{pluck(b,t*beat,n,.17,true);pluck(b,(t+32)*beat,n+(t%8<4?12:0),.13,true)});return b}};
+[[0,76],[.5,72],[1,69],[2.5,71],[3,72],[4,77],[4.5,72],[5,69],[8,74],[8.5,71],[9,67],[10.5,69],[11,71],[12,68],[13,71],[14,76],[16,76],[16.5,72],[17,81],[18.5,79],[19,76],[20,77],[21,72],[24,74],[24.5,77],[25,74],[26,69],[28,71],[28.5,68],[29,64]].forEach(([t,n])=>{pluck(b,t*beat,n,.17,true);pluck(b,(t+32)*beat,n+(t%8<4?12:0),.13,true)});return b},
+// Банка разбивается: хлопок, звон осколков и плеск
+glass(){const b=make(1.5);noise(b,0,.18,u=>9000-5000*u,1.4,{a:.01});tone(b,0,.12,u=>260-140*u,.35,{a:.01});for(let i=0;i<16;i++){const t=.02+Math.abs(rnd())*.8,h=2100+2600*Math.abs(rnd());tone(b,t,.3,h,.13*(1-t*.8),{a:.004,p:5,h:[1,.4,.2]})}noise(b,.08,.7,u=>1500-900*u,.7,{a:.15,p:1.6});return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

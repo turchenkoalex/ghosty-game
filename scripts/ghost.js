@@ -19,8 +19,11 @@ let knock = { x: 0, y: 0 };
 let death = 0;
 let bubble = false;           // пузырь из магазина, гасит один удар
 let isHelpUsed = false;       // плюшевый друг уже отдал грибок на этом уровне
+let afterDeath = false;
 let isRetry = false;          // уровень перезапущен после гибели: помощь не возвращается
 
+// Уровень начат заново после гибели, а не с начала
+export const isAfterDeath = () => afterDeath;
 export const hasBubble = () => bubble;
 // Плюшевый друг летит рядом и ещё не отдал свой грибок
 export const canPetHelp = () => wornIn("pet") !== null && !isHelpUsed;
@@ -33,6 +36,7 @@ export function setupGhost(runtime) {
 		for (const extra of slots.splice(BASE_LIVES)) extra.destroy();
 	bubble = has("bubble");
 	isHelpUsed = isHelpUsed && isRetry;
+	afterDeath = isRetry;
 	isRetry = false;
 	lives = slots.length;
 	lifeSize = slots[0].width;
@@ -131,6 +135,11 @@ export function freeze(ghost) {
 	stop(ghost).isEnabled = false;
 	ghost.opacity = 1;
 	ghost.colorRgb = [1, 1, 1];
+}
+
+// Возвращает управление после сцены
+export function release(ghost) {
+	stop(ghost).isEnabled = true;
 }
 
 // Возвращает true, если удар засчитан

@@ -260,16 +260,55 @@ def coil():
     for a,b in(((25,8),(12,2)),((36,14),(46,6))):
         for p in line(*a,*b,.6): c.put(*p,'fff0a8')
     c.outline(O); return c
+JO='5a4654'
+def jar_case():
+    c=C(76,100); c.rect(6,84,64,14,'8a7590'); c.rect(6,84,64,2,'ab96ae'); c.rect(12,89,8,4,'ff6a50'); c.rect(6,2,64,8,'8a7590'); c.rect(6,2,64,2,'ab96ae'); return c
 def broken_jar():
     """Банка, из которой сбежал призрак"""
-    c=C(76,100); O='5a4654'; c.rect(6,84,64,14,'8a7590'); c.rect(6,84,64,2,'ab96ae'); c.rect(12,89,8,4,'ff6a50'); c.rect(6,2,64,8,'8a7590'); c.rect(6,2,64,2,'ab96ae')
+    c=jar_case()
     for y in range(10,84):
         a=30+8*math.sin(y*.55)+5*math.sin(y*1.3)
         for x in range(9,67):
             edge=min(x-9,66-x)
             if abs(x-40)>a*.8 or y>74-abs(x-40)*.2: c.put(x,y,'cfe0e2') if edge<2 or (x+y)%3==0 else None
     for x,y in((30,80),(38,78),(47,81),(56,79)): c.rect(x,y,4,2,'eef6f4')
-    c.outline(O); return c
+    c.outline(JO); return c
+def jar_glass(cracks):
+    """Целая банка, стекло поверх призрака; cracks: сколько раз в него ударили, 0-2"""
+    c=jar_case()
+    for y in range(10,84):
+        for x in(9,10,65,66): c.put(x,y,'cfe0e2')
+        if y<74 and y%2: c.put(12,y,'cfe0e2')
+    for y in range(16,40): c.rect(16-(y-16)//8,y,2,1,'eef6f4')
+    c.rect(13,45,2,5,'eef6f4')
+    web=((64,48),((58,40),(60,30)),((55,49),(48,46)),((58,57),(54,66)),((63,38),(61,22)),((62,60),(64,72)))
+    def crack(pts):
+        for (a,b),(q,r) in zip(pts,pts[1:]):
+            for x,y in line(a,b,q,r,.5): c.put(x,y,'ffffff')
+    if cracks:
+        for arm in web[1:]: crack((web[0],*arm))
+        for p in disc(63,48,2.2): c.put(*p,'ffffff')
+    if cracks>1:
+        crack(((60,30),(52,24),(47,15))); crack(((48,46),(38,50),(30,45),(24,48))); crack(((54,66),(44,72),(40,81))); crack(((58,40),(50,37),(44,30))); crack(((58,57),(49,60),(42,57)))
+    c.outline(JO); return c
+def jar_fluid(i):
+    """Раствор в банке, на сцене полупрозрачный"""
+    c=C(76,100); c.rect(11,20,54,64,'7fd0dc'); c.rect(11,20,54,2,'e4fbfa')
+    for x,y,r in((20,70,2),(31,52,1.4),(47,76,1.6),(56,36,2),(26,30,1.2),(41,62,1)):
+        for p in disc(x+(i%2),24+(y-24-i*2)%56,r): c.put(*p,'e4fbfa')
+    return c
+def shard(i):
+    c=C(12,12); tri=(((1,9),(9,1),(8,10)),((2,2),(10,5),(4,10)),((3,3),(9,6),(5,8)))[i]
+    side=lambda p,a,b:(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+    for y in range(12):
+        for x in range(12):
+            s=[side((x,y),tri[k],tri[(k+1)%3]) for k in range(3)]
+            if min(s)>=0 or max(s)<=0: c.put(x,y,'ffffff' if (x+y)%5==0 else 'cfe0e2')
+    c.outline('7f9aa4'); return c
+def drop(i):
+    c=C(12,12)
+    for p in disc(6,6,(2.6,1.8,1.3)[i]): c.put(*p,'7fd0dc')
+    c.put(5,5,'e4fbfa'); return c
 
 # ---- выход: дверь закрыта и открыта на рассвет, 70x120
 def door(open_):

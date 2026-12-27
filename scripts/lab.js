@@ -9,6 +9,7 @@ import { setupCoins, updateCoins } from "./coins.js";
 import { setupPickups, updatePickups } from "./pickups.js";
 import { setupHuntBoss, updateHuntBoss, hitHunter, arenaX, arenaCenter } from "./huntboss.js";
 import { setupEscape, updateRemote, updateEscape, isEscaping } from "./escape.js";
+import { startJar, updateJar } from "./jar.js";
 import { updateCheckpoint } from "./checkpoint.js";
 import { updateCamera } from "./camera.js";
 import { updateProgress } from "./progress.js";
@@ -27,15 +28,19 @@ export const lab = {
 	before: [setupNets, setupRobots, setupPrisoners, setupCoins, setupPickups, setupHuntBoss],
 	after: [setupEscape],
 
-	start() {
+	start(runtime) {
+		startJar(runtime);
 		nameTime = NAME_TIME;
 		delayBeam();
 		music("lab");
 	},
 
 	tick(runtime, ghost, dt) {
-		nameTime = Math.max(0, nameTime - dt);
-		for (const name of ["NamePlate", "TitleName", "TitleSub"]) runtime.objects[name].getFirstInstance().opacity = Math.min(1, nameTime);
+		// Название уровня появляется, когда призрак выбрался из банки
+		const isInJar = updateJar(ghost, dt);
+		if (!isInJar)
+			nameTime = Math.max(0, nameTime - dt);
+		for (const name of ["NamePlate", "TitleName", "TitleSub"]) runtime.objects[name].getFirstInstance().opacity = isInJar ? 0 : Math.min(1, nameTime);
 
 		updateProgress(ghost, dt, isEscaping());
 		updateSparks(dt);
@@ -44,6 +49,11 @@ export const lab = {
 			updateRobots(runtime, ghost, dt);
 			updateEscape(runtime, ghost, dt);
 			updateCamera(runtime, ghost, dt, arenaCenter());
+			return;
+		}
+
+		if (isInJar) {
+			updateCamera(runtime, ghost, dt, null);
 			return;
 		}
 

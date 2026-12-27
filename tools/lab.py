@@ -25,9 +25,10 @@ def build(ctx):
     bots={k+s:([robot(k,i,s!='') for i in range(4)],10) for k in ROBOTS for s in('','Act')}
     props=[broken_jar(),crates(),barrel(),desk(),rack(),coil()]; doors={'Closed':([door(False)],0),'Open':([door(True)],0)}
     pads={'Ready':([remote(False)],0),'Pressed':([remote(True)],0)}; nets=[net(i) for i in range(4)]; CB=cable()
+    jars={'Glass':([jar_glass(i) for i in range(3)],0),'Fluid':([jar_fluid(i) for i in range(4)],5)}; bits={'Glass':([shard(i) for i in range(3)],0),'Drop':([drop(i) for i in range(3)],0)}
     plain=lambda f,speed=0:{'Default':(f,speed)}
     for n,a,o in(('FarHall',plain([far]),(.5,.5)),('Basement',plain(walls),(.5,.5)),('LabWall',plain(panels),(.5,.5)),('Gate',plain([G]),(.5,.5)),('Cell',plain([CE]),(.5,1)),('CellBars',plain([BR]),(.5,0)),
-        ('Prisoner',held,(.5,.5)),('Robot',bots,(.5,.5)),('Cable',plain([CB]),(.5,0)),('Net',plain(nets),(.5,.5)),('LabProp',plain(props),(.5,1)),('ExitDoor',doors,(.5,1)),('Remote',pads,(.5,.5))): g.object_type(n,a,o)
+        ('Prisoner',held,(.5,.5)),('Robot',bots,(.5,.5)),('Cable',plain([CB]),(.5,0)),('Net',plain(nets),(.5,.5)),('LabProp',plain(props),(.5,1)),('Jar',jars,(.5,1)),('Shard',bits,(.5,.5)),('ExitDoor',doors,(.5,1)),('Remote',pads,(.5,.5))): g.object_type(n,a,o)
 
     wall=[inst('Basement' if i<BASEMENT else 'LabWall',CHUNK*(i+.5),H/2,walls[0],frame=i%2) for i in range(CHUNKS)]+[inst('Gate',BASEMENT*CHUNK,H/2,G)]
 
@@ -42,7 +43,7 @@ def build(ctx):
         cells.append(inst('CellBars',x,FLOOR_Y-198,BR,origin=(.5,0)))
 
     # ---- предметы между клетками
-    P=[inst('LabProp',300,PROP_Y,props[0],frame=0,origin=(.5,1))]; x=620; prev=0
+    P=[{**inst('LabProp',300,PROP_Y,props[0],frame=0,origin=(.5,1)),'tags':'jar'}]; x=620; prev=0
     while x<ARENA_X-520:
         k=rnd.choice([q for q in((1,2,1,5) if x<BASEMENT*CHUNK else (3,4,5,3)) if q!=prev] or [2]); prev=k
         if min(abs(x-c) for c in at)>210 and abs(x-BASEMENT*CHUNK)>190: P.append(inst('LabProp',x,PROP_Y,props[k],frame=k,origin=(.5,1)))
@@ -66,7 +67,7 @@ def build(ctx):
     # ---- слои
     T=g.text_inst; big=lambda n:C(*n); away=lambda n,c,**k:inst(n,-900,-300,c,visible=False,**k)
     ghost=copy.deepcopy(g.ghost); q=inst('Ghost',0,0,g.SIGN); ghost.update(uid=q['uid'],sid=q['sid'],world={**ghost['world'],'x':300,'y':270})
-    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),*g.dressed(ghost),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
+    play=[away('Beam',g.beams[0],origin=(0,.5)),away('Suction',big((150,70)),origin=(0,.5)),*g.dressed(ghost),*({**inst('Jar',300,PROP_Y,jars[a][0][0],anim=a,origin=(.5,1),visible=False),'tags':a.lower()} for a in('Fluid','Glass')),away('Shard',bits['Glass'][0][0]),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Heart',g.HT),away('Net',nets[0])]
     arena=[inst('ExitDoor',DOOR_X,FLOOR_Y-24,doors['Closed'][0][0],anim='Closed',origin=(.5,1)),away('TrapLight',big((96,120)),origin=(.5,1)),away('Trap',big((36,22)),anim='Closed'),inst('Hunter',ARENA_X+240,348,big((84,84)),anim='Stand',locked=False),away('Remote',pads['Ready'][0][0],anim='Ready'),away('DropSign',g.SIGN)]
     talk=[inst('Bubble',-900,-300,g.BB),inst('BubbleTail',-900,-300,g.TAIL),T('BubbleText',-900,-300,296,62,20,'4a3540'),T('HintText',-900,-300,296,24,16,'a3563f')]
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)
@@ -79,4 +80,4 @@ def build(ctx):
     layout['layers']=[back,g.layer('Walls',1,wall),g.layer('Props',1,P),g.layer('Cells',1,cells),g.layer('Coins',1,M),g.layer('Robots',1,ropes+E),g.layer('Boss',1,arena),main,g.layer('Talk',1,talk),g.layer('HUD',0,hud)]
     g.save('layouts/Layout 3.json',layout)
     print(f'лаборатория {W}x{H}, роботов {len(E)}, клеток {len(spots)}, монеток {len(M)}')
-    return ['Robot','Cable','Net','Prisoner','CellBars','Cell','Remote','ExitDoor','LabProp','Gate','LabWall','Basement','FarHall']
+    return ['Shard','Jar','Robot','Cable','Net','Prisoner','CellBars','Cell','Remote','ExitDoor','LabProp','Gate','LabWall','Basement','FarHall']

@@ -17,6 +17,7 @@ let wasReady = false;
 let flight = 0;               // сколько ещё лететь подброшенному грибку, секунды
 let outfits, shield, shieldSize, pet, petSize, ghostSize;
 let clock = 0;
+let petSpot = null;           // в сцене друг ждёт на этом месте, а не летит следом
 let preview = null;           // примерка в магазине: { outfit: { слот: вещь }, bubble, pet }
 let wasBubble = false;
 let pop = 0;
@@ -43,12 +44,18 @@ export function setupOutfit(rt) {
 	petSize = { width: pet.width, height: pet.height };
 	ghostSize = Math.abs(ghost.width);
 	preview = null;
+	petSpot = null;
 	wasBubble = false;
 	pop = 0;
 }
 
 export function tryOn(next) {
 	preview = next;
+}
+
+// spot: { x, y } или null, чтобы снова летел за призраком
+export function holdPet(spot) {
+	petSpot = spot;
 }
 
 export function updateOutfit(ghost, dt) {
@@ -85,14 +92,14 @@ function updatePet(ghost, dt) {
 	}
 	// Призрак уменьшается в сценах, друг вместе с ним
 	const scale = Math.abs(ghost.width) / ghostSize;
-	const x = ghost.x - Math.sign(ghost.width) * PET.behind * scale;
-	const y = ghost.y + (PET.below + Math.sin(clock * 2.6) * PET.sway) * scale;
+	const x = petSpot?.x ?? ghost.x - Math.sign(ghost.width) * PET.behind * scale;
+	const y = (petSpot?.y ?? ghost.y + PET.below * scale) + Math.sin(clock * 2.6) * PET.sway * scale;
 	const isFar = Math.hypot(x - pet.x, y - pet.y) > PET.far;
 	const k = isFar ? 1 : 1 - Math.exp(-PET.follow * dt);
 	pet.setPosition(pet.x + (x - pet.x) * k, pet.y + (y - pet.y) * k);
 	pet.setSize(petSize.width * scale, petSize.height * scale);
 	pet.opacity = ghost.opacity;
-	face(pet, ghost.width);
+	face(pet, petSpot ? 1 : ghost.width);
 	updateGift(ghost, dt, scale);
 }
 
