@@ -1,7 +1,7 @@
 {
 	"name": "Cable",
 	"plugin-id": "Sprite",
-	"sid": 465325687486530,
+	"sid": 483684922375901,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 553235,
+						"imageSpriteId": 2568672,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 526418554198804,
+				"sid": 561240658843445,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

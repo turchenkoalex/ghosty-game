@@ -9,13 +9,14 @@ import { setupCamera } from "./camera.js";
 import { forest } from "./forest.js";
 import { city } from "./city.js";
 import { lab } from "./lab.js";
+import { factory } from "./factory.js";
 import { shop } from "./shop.js";
 import { loadCoins } from "./coins.js";
 import { loadGoods } from "./goods.js";
 import { setupPause, updatePause } from "./pause.js";
 import { setupOutfit, updateOutfit } from "./outfit.js";
 
-const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab, "Shop": shop };
+const LEVELS = { "Layout 1": forest, "Layout 2": city, "Layout 3": lab, "Layout 4": factory, "Shop": shop };
 
 let level = null;
 

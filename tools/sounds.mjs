@@ -80,7 +80,23 @@ c.forEach(n=>pad(b,t,4.3*beat,n,.022,true));for(let i=0;i<4;i++){noise(b,t+(i+.5
 if(r%2)[0,.33,.66].forEach((o,i)=>pluck(b,t+(3+o)*beat,c[i]+24,.06,true))}
 [[0,76],[.5,72],[1,69],[2.5,71],[3,72],[4,77],[4.5,72],[5,69],[8,74],[8.5,71],[9,67],[10.5,69],[11,71],[12,68],[13,71],[14,76],[16,76],[16.5,72],[17,81],[18.5,79],[19,76],[20,77],[21,72],[24,74],[24.5,77],[25,74],[26,69],[28,71],[28.5,68],[29,64]].forEach(([t,n])=>{pluck(b,t*beat,n,.17,true);pluck(b,(t+32)*beat,n+(t%8<4?12:0),.13,true)});return b},
 // Банка разбивается: хлопок, звон осколков и плеск
-glass(){const b=make(1.5);noise(b,0,.18,u=>9000-5000*u,1.4,{a:.01});tone(b,0,.12,u=>260-140*u,.35,{a:.01});for(let i=0;i<16;i++){const t=.02+Math.abs(rnd())*.8,h=2100+2600*Math.abs(rnd());tone(b,t,.3,h,.13*(1-t*.8),{a:.004,p:5,h:[1,.4,.2]})}noise(b,.08,.7,u=>1500-900*u,.7,{a:.15,p:1.6});return b}};
+glass(){const b=make(1.5);noise(b,0,.18,u=>9000-5000*u,1.4,{a:.01});tone(b,0,.12,u=>260-140*u,.35,{a:.01});for(let i=0;i<16;i++){const t=.02+Math.abs(rnd())*.8,h=2100+2600*Math.abs(rnd());tone(b,t,.3,h,.13*(1-t*.8),{a:.004,p:5,h:[1,.4,.2]})}noise(b,.08,.7,u=>1500-900*u,.7,{a:.15,p:1.6});return b},
+// ---- завод
+horn(){const b=make(.5);[[0,.16],[.2,.28]].forEach(([t,d])=>[370,466].forEach(h=>tone(b,t,d,h,.25,{a:.05,p:.4,h:[1,.7,.5,.4,.3]})));return b},
+part(){const b=make(1.4);[69,73,76,81,85].forEach((n,i)=>pluck(b,i*.07,n,.28));[1760,2640].forEach(h=>tone(b,.35,.9,h,.06,{a:.02,p:3}));noise(b,0,.05,5000,.3);return b},
+ufo(){const b=make(1.8);tone(b,0,1.75,u=>520+260*Math.sin(u*46)+300*Math.sin(u*Math.PI),.3,{a:.15,p:.9,h:[1,.3,.15]});tone(b,0,1.7,u=>130+40*Math.sin(u*46),.2,{a:.15,p:.9,h:[1,.5]});return b},
+launch(){const b=make(5);noise(b,0,4.9,u=>300+1500*Math.sin(Math.min(1,u*2.2)*Math.PI/2)*(1-u*.7),2.4,{a:.1,p:.9});noise(b,0,4.6,160,3,{a:.08,p:.9});tone(b,0,4.5,u=>48+60*u+4*Math.sin(u*300),.3,{a:.1,p:1,h:[1,.7,.4]});return b},
+// Завод: ре минор, ход поршней, наковальня и упрямая мелодия
+factory(){const beat=60/116,b=make(64*beat),ch=[[50,53,57],[50,53,57],[46,50,53],[48,52,55],[50,53,57],[53,57,60],[43,46,50],[45,49,52]];
+for(let r=0;r<16;r++){const c=ch[r%8],t=r*4*beat;for(let i=0;i<8;i++)tone(b,t+i*beat/2,beat*.42,f(c[i%4==3?2:0]-12),i%2?.13:.22,{a:.02,p:1.7,h:[1,.6,.35,.2],loop:true});
+c.forEach(n=>pad(b,t,4.2*beat,n+12,.022,true));
+for(let i=0;i<4;i++){tone(b,t+i*beat,.14,u=>120*2**(-1.8*u),.3,{a:.01,loop:true});noise(b,t+(i+.5)*beat,.12,u=>5200-4000*u,.24,{a:.15,p:1.2,loop:true});if(i%2)[1180,1870,2750].forEach((h,k)=>tone(b,t+i*beat,.2,h,.035/(k+1),{a:.005,p:4,loop:true}))}}
+const m=[[0,74],[.5,74],[1,77],[2,76],[2.5,74],[3,69],[4,74],[5,77],[6,81],[8,82],[8.5,81],[9,77],[10,74],[12,76],[13,79],[14,76],[16,74],[16.5,77],[17,81],[18,79],[19,77],[20,81],[21,77],[22,72],[24,70],[25,74],[26,79],[28,76],[29,73],[30,69]];
+for(const[t,n]of m){pluck(b,t*beat,n,.17,true);tone(b,(t+32)*beat,beat*.8,f(n-12),.09,{a:.03,p:1.5,h:[1,.5,.33,.2],loop:true});pluck(b,(t+32)*beat,n,.08,true)}return b},
+// Космос: медленные аккорды и редкие звёздочки
+space(){const beat=60/72,b=make(32*beat),ch=[[53,60,64,69],[50,57,65,69],[46,58,62,69],[48,55,64,67]];
+for(let r=0;r<8;r++){const c=ch[r%4],t=r*4*beat;c.forEach(n=>pad(b,t,5*beat,n,.07,true));tone(b,t,3.8*beat,f(c[0]-12),.13,{a:.15,p:1,h:[1,.2],loop:true});
+[0,1,2,3,2,1].forEach((k,i)=>pluck(b,t+(i*.66)*beat,c[k]+12,.09,true));[[1.5,24],[3,31]].forEach(([o,d])=>pluck(b,t+o*beat,c[r%3+1]+d-(d>24?12:0),.05,true))}return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

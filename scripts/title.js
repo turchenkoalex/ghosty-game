@@ -1,4 +1,4 @@
-// Стартовый экран: название, управление, выбор уровня и вход в магазин (мышь, клавиши 1–4, стрелки и Enter).
+// Стартовый экран: название, управление, выбор уровня и вход в магазин (мышь, клавиши 1–5, стрелки и Enter).
 // Показывается при запуске игры и после финала последнего уровня
 
 import { sound } from "./audio.js";
@@ -7,7 +7,7 @@ const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keyca
 const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome", "CoinPlate", "CoinIcon", "CoinText"];
 const GHOST_SPOT = { x: 190, y: 82 };          // рядом с названием, чтобы не закрывать карточки
 const SHOP = "Shop";
-const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3", SHOP];      // карточки слева направо и вывеска магазина
+const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3", "Layout 4", SHOP];      // карточки слева направо и вывеска магазина
 const LAYER = "HUD";
 
 let isStarted = false;        // переживает перезапуск уровня

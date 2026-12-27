@@ -1,7 +1,7 @@
 {
 	"name": "Cell",
 	"plugin-id": "Sprite",
-	"sid": 362152766783244,
+	"sid": 385203714371143,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4511269,
+						"imageSpriteId": 178450,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 307581887937745,
+				"sid": 136324637551359,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

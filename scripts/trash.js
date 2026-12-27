@@ -1,4 +1,4 @@
-// Мусор, которым кидаются городские духи и мэр: летит по дуге, сбивается лучом, на асфальте безвреден
+// Мусор, которым кидаются городские духи и мэр, а на заводе гайки, шестерни и отчёты: летит по дуге, сбивается лучом, на асфальте безвреден
 
 import { hurtGhost } from "./ghost.js";
 import { sound, vary } from "./audio.js";
@@ -41,9 +41,9 @@ export function throwAt(runtime, from, ghost, kind, shift = 0) {
 	sound("throw", vary());
 }
 
-// Падает с неба отвесно
-export function dropAt(runtime, x) {
-	create(runtime, null, x, -20, 0, DROP_SPEED);
+// Падает с неба отвесно; без kind случайный мусор
+export function dropAt(runtime, x, kind = null) {
+	create(runtime, kind, x, -20, 0, DROP_SPEED);
 }
 
 export function updateTrash(ghost, dt) {

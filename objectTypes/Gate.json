@@ -1,7 +1,7 @@
 {
 	"name": "Gate",
 	"plugin-id": "Sprite",
-	"sid": 808676748984289,
+	"sid": 815399527883032,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6029726,
+						"imageSpriteId": 5254765,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 890452603081857,
+				"sid": 499336280546650,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

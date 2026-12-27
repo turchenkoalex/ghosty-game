@@ -6,13 +6,12 @@ import { sound, music } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { clearCheckpoint } from "./checkpoint.js";
-import { resetTitle } from "./title.js";
 import { arenaX, isDefeated, getHunter } from "./huntboss.js";
 import { getPrisoners, stopTalking } from "./prisoners.js";
 import { forgetPickups } from "./pickups.js";
 import { clamp } from "./geometry.js";
 
-const NEXT_LAYOUT = "Layout 1";    // там стартовый экран с выбором уровня
+const NEXT_LAYOUT = "Layout 4";
 const FRONT = "Layer 0";
 const REMOTE_Y = 412;
 const REMOTE_FLIGHT = 0.8;
@@ -196,7 +195,6 @@ export function updateEscape(runtime, ghost, dt) {
 		active = false;
 		clearCheckpoint();
 		forgetPickups(runtime);
-		resetTitle();
 		runtime.goToLayout(NEXT_LAYOUT);
 	}
 }

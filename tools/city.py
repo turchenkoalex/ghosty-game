@@ -2,6 +2,7 @@
 import copy,random
 from types import SimpleNamespace
 from city_art import *
+from factory_art import scrap                  # гайки и шестерни для завода летают как мусор
 
 CHUNKS=12                       # длина карты в кусках улицы (1712 px каждый)
 W=CHUNKS*STREET_W*2; VIEW=854; H=480
@@ -22,7 +23,7 @@ def build(ctx):
     props=[lamp(),bench(),bin_(),hydrant(),kiosk()]+[city_tree(k) for k in range(3)]; hall=city_hall()
     ghosts={k+s:([city_spirit(k,i,s!='') for i in range(8 if s=='' else 2)],8) for k in CITY_SPIRITS for s in('','Throw')}
     people={k:([person(k,i) for i in range(8)],7) for k in CT}
-    junk={k:([trash(k)],0) for k in TRASH}; gifts={'Coin':([coin(i) for i in range(6)],9),'Mushroom':g.offers['Good']}
+    junk={**{k:([trash(k)],0) for k in TRASH},**{k:([scrap(k)],0) for k in('Nut','Gear')}}; gifts={'Coin':([coin(i) for i in range(6)],9),'Mushroom':g.offers['Good']}
     boss={'Idle':([mayor(i) for i in range(6)],8),'Angry':([mayor(i,True) for i in range(6)],12)}
     man={p:([hunter(i,p) for i in range(4)],s) for p,s in(('Stand',5),('Walk',7),('Suck',14))}; man['Down']=([hunter_down(i) for i in range(4)],7)
     traps={'Closed':([trap(False)],0),'Open':([trap(True)],0)}; cone=[trap_light(i) for i in range(4)]; wind=[suction(i) for i in range(4)]
@@ -63,7 +64,7 @@ def build(ctx):
     # ---- горожане: в стороне от духов
     Z=[]; step=(CALM_X-FIRST_CITIZEN)/(len(GIFTS)-1); order=[]
     while len(order)<len(GIFTS):
-        q=list(CT); rnd.shuffle(q)
+        q=list(CITIZENS); rnd.shuffle(q)
         if not order or q[0]!=order[-1]: order+=q
     for i,gift in enumerate(GIFTS):
         px=FIRST_CITIZEN+i*step; px=max(range(int(px-200),int(px+201),20),key=lambda v:min([abs(v-e['world']['x']) for e in E])); k=order[i]

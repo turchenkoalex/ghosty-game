@@ -1,4 +1,4 @@
-// Горожане: обычные люди, помогают призраку. Дают грибок (лечит) или монетки. E — взять.
+// Горожане и рабочие завода: обычные люди, помогают призраку. Дают грибок (лечит) или монетки. E — взять.
 
 import { face, isAlive, isHealthy, heal } from "./ghost.js";
 import { sound } from "./audio.js";
@@ -10,7 +10,7 @@ const LEAVE_DISTANCE = 240;
 const FLY_TIME = 0.35;             // полёт подарка к призраку
 const HAND = { x: 30, y: -14 };    // подарок над ладонью, относительно центра горожанина
 const BOY_HAND_Y = 6;              // мальчик ниже остальных
-const COINS = { Postman: 2, Baker: 2, Student: 1, Granny: 3, Lady: 3, Boy: 1 };
+const COINS = { Postman: 2, Baker: 2, Student: 1, Granny: 3, Lady: 3, Boy: 1, Worker: 3, Engineer: 3 };
 
 const LINES = {
 	Postman: { Coin: "Срочная доставка! Две монетки лично в руки.", Mushroom: "Вам посылка: свежий грибок!" },
@@ -18,7 +18,9 @@ const LINES = {
 	Student: { Coin: "Стипендия! Одна монетка твоя.", Mushroom: "Ух ты, призрак! Хочешь грибок?" },
 	Granny: { Coin: "Худенький какой! Возьми на гостинцы.", Mushroom: "Скушай грибочек, милок!" },
 	Lady: { Coin: "Прогони этих хулиганов! Вот монетки.", Mushroom: "Ты ранен? Возьми грибок!" },
-	Boy: { Coin: "Ты крутой! Держи монетку из копилки!", Mushroom: "Я нашёл грибок! Это тебе!" }
+	Boy: { Coin: "Ты крутой! Держи монетку из копилки!", Mushroom: "Я нашёл грибок! Это тебе!" },
+	Worker: { Coin: "Машины взбесились! Вот монетки, выручай!", Mushroom: "Мой обед! Но тебе грибок нужнее.", Thanks: "Удачи! Директор на площадке." },
+	Engineer: { Coin: "Держи премию! Детали открывают ворота.", Mushroom: "Ракету строишь? Возьми грибок!", Thanks: "Последняя деталь у директора!" }
 };
 const HINTS = { Coin: "E — взять монетки", OneCoin: "E — взять монетку", Mushroom: "E — взять грибок" };
 const THANKS = { Coin: "Береги себя! Мэр где-то у ратуши.", Mushroom: "На здоровье! Мы за тебя!" };
@@ -34,9 +36,10 @@ export function setupCitizens(runtime) {
 	const gifts = runtime.objects.Gift.getAllInstances();
 	citizens = runtime.objects.Citizen.getAllInstances().map(inst => {
 		const gift = gifts.reduce((a, b) => Math.abs(a.x - inst.x) < Math.abs(b.x - inst.x) ? a : b);
-		const isPaid = paid.has(inst.x);
+		const id = `${runtime.layout.name}:${inst.x}`;
+		const isPaid = paid.has(id);
 		gift.isVisible = !isPaid;
-		return { inst, gift, id: inst.x, kind: inst.animationName, what: gift.animationName, state: isPaid ? "done" : "offer", line: isPaid ? EMPTY : null, fly: 0, phase: Math.random() * 6 };
+		return { inst, gift, id, kind: inst.animationName, what: gift.animationName, state: isPaid ? "done" : "offer", line: isPaid ? EMPTY : null, fly: 0, phase: Math.random() * 6 };
 	});
 	talking = null;
 	wasTake = false;
@@ -81,7 +84,7 @@ export function updateCitizens(runtime, ghost, dt) {
 			c.line = FULL;
 		} else {
 			c.state = "flying";
-			c.line = THANKS[c.what];
+			c.line = LINES[c.kind].Thanks ?? THANKS[c.what];
 			sound("pop", 1.3);
 		}
 	}

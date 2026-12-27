@@ -283,6 +283,9 @@ SK={'a':('d9a184','efbf9f','fbd7ba'),'b':('b07a5c','c9956f','deb08a'),'c':('8a5a
 CT={'Postman':('a','8a5a45',('6f86a0','8ba2b8','abc0cf'),('5d6a80','71809a','8c9ab0')),'Baker':('b','6b4a42',('d6c8bc','f1e8dc','ffffff'),('a88474','bf9a86','d3b29c')),
     'Student':('c','4a3538',('c08a4e','dba965','efc88a'),('6d7f92','8496a8','a2b2c0')),'Granny':('a','d9d2d0',('a97f98','c39ab0','dab8c8'),('8f7a92','a58fa8','bba8bd')),
     'Lady':('b','5a3a40',('b9635c','d17e70','e79c88'),('5f5566','766b7e','908597')),'Boy':('a','c98f52',('7f9c74','9cb78c','bacda6'),('8a7360','a38b74','bba58c'))}
+CITIZENS=tuple(CT)                                  # живут в городе, остальные работают на заводе
+CT.update({'Worker':('b','4a3538',('b8743c','dc9a52','f6c684'),('4f6278','657a90','8a9caf')),'Engineer':('a','8a5a45',('6f8f86','8fb0a4','b8d0c4'),('5f5566','766b7e','908597'))})
+WORKERS=('Worker','Engineer')
 def person(kind,i):
     c=C(44,64); sk,hair,top,low=CT[kind]; sk=SK[sk]; O='5b4048'; b=round(math.sin(2*math.pi*i/8)*.8); kid=kind=='Boy'; dy=10 if kid else 0; X=19; H=17+dy+b; G=62
     hp=(hair,hair,'%02x%02x%02x'%tuple(min(255,int(hair[k:k+2],16)+28) for k in(0,2,4)))
@@ -313,6 +316,11 @@ def person(kind,i):
     if kind=='Student':
         part(c,box(X-14,y0+2,5,14),('8a5a5c','a87070','c28a86'),O); c.rect(X-2,y0+1,1,6,'fbeedd'); c.rect(X+3,y0+1,1,6,'fbeedd')
         for a,z in((-7,-8),(-3,-11),(2,-11),(6,-9)): [c.put(*p,hair) for p in disc(X+a,H+z,3)]
+    if kind in WORKERS:                              # каски, жилет, чертёж
+        hat=('c98a2e','ecb548','ffdc86') if kind=='Worker' else ('d9d2cc','f6f0e8','ffffff')
+        part(c,{p for p in disc(X,H-4,11,9) if p[1]<=H-4},hat,O); part(c,box(X-11,H-5,26,3),hat,O); c.rect(X,H-13,3,8,hat[2])
+        if kind=='Worker': c.rect(X-4,y0+3,2,18,'fff0b8'); c.rect(X+3,y0+3,2,18,'fff0b8'); c.rect(X-8,y0+13,17,2,'fff0b8')
+        else: part(c,line(X-15,y0+8,X-6,y0+19,2),('a3c0cf','d8e8ee','ffffff'),O); c.rect(X-1,y0+1,1,9,'c9483e')
     if kind=='Boy': part(c,{p for p in disc(X,H-4,10,7.5) if p[1]<=H-4},('b9635c','d17e70','e79c88'),O); c.rect(X+2,H-5,12,2,'b9635c'); c.rect(X-1,H-12,2,2,'fbeedd')
     # лицо
     for s in(-1,1):
