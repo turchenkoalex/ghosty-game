@@ -1,9 +1,9 @@
 // Босс завода: дух директора и его помощница бухгалтерша.
 // Директор кидает шестерни веером, роняет гайки с потолка, падает прессом и вызывает машины.
-// Бухгалтерша летает рядом и бросает отчёты; подбитая, уходит на обед и возвращается.
+// Бухгалтерша летает рядом и бросает отчёты; подбитая, уходит на обед и возвращается, а её грибок лечит призрака.
 // wait -> intro -> hover -> (throw | rain | aim -> press -> stuck) -> hover ... -> dying -> dead
 
-import { face, hurtGhost, isAlive } from "./ghost.js";
+import { face, heal, hurtGhost, isAlive, isHealthy } from "./ghost.js";
 import { sound, music, vary } from "./audio.js";
 import { say, sayAt, hush } from "./speech.js";
 import { burst } from "./sparks.js";
@@ -12,7 +12,7 @@ import { callCar, fireSpark, clearShots, retreatAll } from "./machines.js";
 import { dropEngine } from "./parts.js";
 import { random, clamp, distanceToSegment } from "./geometry.js";
 
-const HITS = 14;
+const HITS = 12;
 const CAR_CALLS = [6];         // при таком остатке сил вызывает машину
 const HOME_OFFSET = 230;           // директор висит правее центра арены
 const START_DISTANCE = 190;
@@ -22,8 +22,9 @@ const BODY_Y = 55;
 const BODY_RADIUS = 78;
 const BEAM_RADIUS = 92;
 const ATTACKS = ["throw", "press", "rain"];
-const PRESS = { aim: 1.2, top: 125, bottom: 285, speed: 950, stuck: 0.9 };
+const PRESS = { aim: 1.5, lock: 0.7, top: 100, bottom: 285, speed: 950, stuck: 0.9 };
 const RAIN = { half: 380, warning: 1.1, count: 3 };
+const GEARS = { count: 2, spread: 170 };     // на второй половине боя на одну больше
 const INTRO_TIME = 2.7;
 const DYING_TIME = 5;
 const SHOUT_TIME = 1.8;
@@ -37,11 +38,14 @@ const LAST_WORDS = "Мой квартальный план... провалилс
 const HELPER_WORDS = "А я... а я в отпуск!";
 const ENGINE_OFFSET = -60;
 
-const HELPER = { hits: 3, speed: 130, radius: 46, beam: 56, gap: [4, 5.2], toss: 0.45, lunch: 7, floor: 340 };
-const LUNCH = "Обеденный перерыв!";
+const HELPER = { hits: 3, speed: 130, beam: 56, gap: [4, 5.2], toss: 0.45, lunch: 8, floor: 340 };
+const SNACK = { max: 2, y: 345, speed: 190, radius: 62, aside: 110 };   // грибок с обеда бухгалтерши: сколько за бой, где лежит
+const LUNCH = "Обеденный перерыв! Мой грибок не трогать!";
 
 let boss, helper, size, home, center, state, timer, clock, health, lastShot, flash, scale, turn, shout, line;
 let signs = [];
+let snacks = [];
+let snackCount = 0;
 
 const isFighting = () => ["hover", "aim", "press", "stuck"].includes(state);
 export const arenaX = () => center;
@@ -59,6 +63,8 @@ export function setupDirector(runtime) {
 	lastShot = -1;
 	scale = 1;
 	signs = [];
+	snacks = [];
+	snackCount = 0;
 	const inst = runtime.objects.Accountant.getFirstInstance();
 	helper = { inst, state: "work", timer: 2, hits: HELPER.hits, lastShot: -1, flash: 0, shout: 0 };
 	face(inst, -1);
@@ -116,9 +122,11 @@ export function updateDirector(runtime, ghost, dt) {
 		break;
 
 	case "aim":
-		// Висит над призраком и дрожит: пора улетать вбок
-		glide(clamp(ghost.x, center - HALF, center + HALF), PRESS.top, timer > 0.35 ? 5 : 0, dt);
-		boss.x += Math.sin(clock * 60) * 2;
+		// Поднимается над призраком, потом замирает и дрожит: место удара уже выбрано, пора улетать вбок. Сам замах не ранит
+		if (timer > PRESS.lock)
+			glide(clamp(ghost.x, center - HALF, center + HALF), PRESS.top, 6, dt);
+		else
+			boss.x += Math.sin(clock * 60) * 2;
 		if (timer <= 0) {
 			enter("press", 1);
 			sound("charge", 1.2);
@@ -162,7 +170,9 @@ export function updateDirector(runtime, ghost, dt) {
 	for (const s of signs) s.time -= dt;
 	updateHelper(runtime, ghost, dt);
 
-	if (isFighting() && [HEAD_Y, BODY_Y].some(dy => Math.hypot(ghost.x - boss.x, ghost.y - boss.y - dy * scale) < BODY_RADIUS * scale + 25))
+	updateSnacks(ghost, dt);
+
+	if (isFighting() && state !== "aim" && [HEAD_Y, BODY_Y].some(dy => Math.hypot(ghost.x - boss.x, ghost.y - boss.y - dy * scale) < BODY_RADIUS * scale + 25))
 		hurtGhost(ghost, boss);
 }
 
@@ -209,10 +219,10 @@ function glide(x, y, rate, dt) {
 function attack(runtime, ghost) {
 	switch (ATTACKS[turn++ % ATTACKS.length]) {
 	case "throw": {
-		const count = 2 + Math.round(rage() * 2);
+		const count = GEARS.count + (rage() > 0.5 ? 1 : 0);
 		const from = { x: boss.x + Math.sign(boss.width) * 130, y: boss.y };
 		for (let i = 0; i < count; i++)
-			throwAt(runtime, from, ghost, "Gear", (i - (count - 1) / 2) * 160);
+			throwAt(runtime, from, ghost, "Gear", (i - (count - 1) / 2) * GEARS.spread);
 		calmDown(2.7 - rage() * 0.7);
 		break;
 	}
@@ -232,7 +242,7 @@ function attack(runtime, ghost) {
 
 // Значки вверху показывают, куда упадут гайки; один всегда над призраком
 function warnRain(runtime, ghost) {
-	const count = RAIN.count + Math.round(rage() * 2);
+	const count = RAIN.count + Math.round(rage());
 	for (let i = 0; i < count; i++) {
 		const x = i === 0 ? ghost.x : center - RAIN.half + (i - 1 + Math.random()) * RAIN.half * 2 / (count - 1);
 		const inst = runtime.objects.DropSign.createInstance("Boss", x, 78);
@@ -299,18 +309,40 @@ function updateHelper(runtime, ghost, dt) {
 	const step = Math.min(d, HELPER.speed * dt);
 	inst.setPosition(inst.x + (x - inst.x) / d * step, inst.y + (y - inst.y) / d * step);
 
-	if (helper.timer <= 0 && isAlive()) {
+	// Не бросает, пока директор готовит пресс: от двух атак сразу не увернуться
+	if (helper.timer <= 0 && isAlive() && state === "hover") {
 		if (helper.state === "work") {
 			setHelper("toss", HELPER.toss, "Toss");
 		} else {
 			throwAt(runtime, { x: inst.x, y: inst.y - 30 }, ghost, "Paper");
-			if (rage() > 0.5)
-				throwAt(runtime, { x: inst.x, y: inst.y - 30 }, ghost, "Paper", 170);
 			setHelper("work", random(...HELPER.gap), "Count");
 		}
 	}
-	if (Math.hypot(ghost.x - inst.x, ghost.y - inst.y) < HELPER.radius + 10)
-		hurtGhost(ghost, inst);
+}
+
+function dropSnack(runtime, x, y) {
+	if (snackCount++ >= SNACK.max)
+		return;
+	const inst = runtime.objects.Snack.createInstance("Boss", x, y);
+	inst.isVisible = true;
+	// Откатывается к середине арены, чтобы бухгалтерша его не закрывала
+	snacks.push({ inst, x: x + (x < center ? 1 : -1) * SNACK.aside });
+}
+
+// Грибок падает и ждёт, пока призраку понадобится лечение
+function updateSnacks(ghost, dt) {
+	snacks = snacks.filter(({ inst, x }) => {
+		inst.x += clamp(x - inst.x, -SNACK.speed * dt, SNACK.speed * dt);
+		inst.y = Math.min(SNACK.y, inst.y + SNACK.speed * dt);
+		inst.angle = Math.sin(clock * 5) * 0.15;
+		const isTaken = isAlive() && !isHealthy() && Math.hypot(ghost.x - inst.x, ghost.y - inst.y) < SNACK.radius;
+		if (isTaken)
+			heal();
+		if (!isTaken && state !== "dead")
+			return true;
+		inst.destroy();
+		return false;
+	});
 }
 
 // Луч сбивает летящие детали и один раз за выстрел ранит директора и бухгалтершу
@@ -328,6 +360,7 @@ export function hitDirector(runtime, from, to, shot) {
 		if (helper.hits === 0) {
 			setHelper("lunch", HELPER.lunch, "Lunch");
 			helper.shout = SHOUT_TIME;
+			dropSnack(runtime, helper.inst.x, helper.inst.y);
 		}
 	}
 

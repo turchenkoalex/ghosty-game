@@ -1,6 +1,6 @@
-// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (все уровни сразу) или с номером уровня; второй аргумент up даёт призраку все улучшения магазина
+// Прогоняет игру ботами без Construct: проверка баланса и обходных путей. Запуск: node tools/simulate.mjs (все уровни сразу) или с номером уровня; второй аргумент up даёт призраку все улучшения магазина; третий boss начинает у арены с полными жизнями и считает только бой: node tools/simulate.mjs 4 - boss
 import fs from 'fs';import{execFile}from'child_process';import{promisify}from'util';
-const LEVEL=+process.argv[2];
+const LEVEL=+process.argv[2],ONLY_BOSS=process.argv[4]=='boss';
 if(!LEVEL){const out=await Promise.all([1,2,3,4].flatMap(n=>[[n],[n,'up']]).map(a=>promisify(execFile)(process.execPath,[new URL(import.meta.url).pathname,...a])));out.forEach((o,i)=>console.log(`Уровень ${(i>>1)+1}${i%2?', все улучшения':''}\n${o.stdout}`));process.exit()}
 const BOSS=[,'Boss','Mayor','Hunter','Director'][LEVEL],FOES=[,['Spirit','Orb'],['CitySpirit','Trash'],['Robot','Net'],['Machine','Shot','Trash','Accountant']][LEVEL],HELPER=[,'Resident','Citizen','Prisoner','Citizen'][LEVEL];
 const isBeaten=b=>!b.isVisible||b.animationName=='Down';     // охотник после победы остаётся на сцене
@@ -29,6 +29,7 @@ for(;t<max&&!R.restarted;t+=R.dt){R.keys.clear();R.m.down=false;const[dx,dy]=bot
 if(mv.isEnabled){const n=Math.hypot(dx,dy)||1;for(const[a,d]of[['vectorX',dx/n],['vectorY',dy/n]]){if(d)mv[a]+=Math.sign(d*260-mv[a])*Math.min(Math.abs(d*260-mv[a]),500*R.dt*(Math.sign(d)!=Math.sign(mv[a])?1.7:1));else mv[a]-=Math.sign(mv[a])*Math.min(Math.abs(mv[a]),350*R.dt)}
 if(dx<0)R.keys.add('KeyA');if(dx>0)R.keys.add('KeyD');
 g.x=Math.max(48,Math.min(L.width-48,g.x+mv.vectorX*R.dt));g.y=Math.max(48,Math.min(432,g.y+mv.vectorY*R.dt))}
+if(ONLY_BOSS&&t<1){g.x=R.pool[BOSS][0].x-850;for(const q of R.pool.Shutter||[])q.x=1e6}if(ONLY_BOSS&&bossDead)return{won:true,t,hits,bossT:bossDead-bossAt,bossHits:hits.length};
 h.tick();const n=life();if(n<prev)hits.push(Math.round(g.x));prev=n;maxX=Math.max(maxX,g.x);
 const b=R.pool[BOSS][0];if(!bossAt&&g.x>b.x-600)bossAt=t;if(!bossDead&&isBeaten(b))bossDead=t;
 if(R.pool.EndTitle[0].opacity>=1)return{won:true,t,hits,bossT:bossDead-bossAt,bossHits:hits.filter(x=>x>R.pool[BOSS][0].x-700).length}}
@@ -40,7 +41,7 @@ const bottom=(g)=>[1,g.y<425?1:0];
 const middle=(g)=>[1,g.y>215?-1:g.y<195?1:0];
 const shooter=(skill,lane0,ducks=false)=>{let duck=0;let react=0,tgt=null;return(g,R,t)=>{if(ducks&&R.pool.CrowSign?.[0].isVisible)duck=t+3;if(LEVEL==3&&isBeaten(R.pool.Hunter[0])){const q=R.pool.Remote[0];if(t%1<.1)R.keys.add('KeyE');return[Math.abs(q.x-g.x)>30?q.x-g.x:0,g.y<300?1:0]}
 if(LEVEL==4&&isBeaten(R.pool.Director[0])){if(R.pool.Ignite[0].isVisible&&t%1<.1)R.keys.add('KeyE')}
-const part=LEVEL==4&&R.pool.Part.filter(p=>p.hasTags('world')&&p.isVisible).sort((a,b)=>a.x-b.x)[0];      // деталь ракеты открывает ворота
+const part=LEVEL==4&&!ONLY_BOSS&&R.pool.Part.filter(p=>p.hasTags('world')&&p.isVisible).sort((a,b)=>a.x-b.x)[0];      // деталь ракеты открывает ворота
 const lane=part&&Math.abs(part.x-g.x)<500?part.y:t<duck?340:lane0;const boss=R.pool[BOSS][0],atBoss=!isBeaten(boss)&&g.x>boss.x-620;let[b,d]=nearest(g,R,atBoss?140:430);
 if(b!==tgt){tgt=b;react=t+skill}
 const aim=b||(atBoss?boss:null);if(aim&&(t>react||!b)){R.m.down=true;const e=skill*60;R.m.x=aim.x+(Math.random()-.5)*e;R.m.y=aim.y+(Math.random()-.5)*e}
@@ -50,7 +51,7 @@ const r=R.pool[HELPER].find(r=>Math.abs(r.x-g.x)<120&&!r.animationName.endsWith(
 return[dx,dy]}};
 const N=40,stat=(n,mk,k=N)=>{const r=Array.from({length:k},()=>run(mk()));const w=r.filter(x=>x.won);const av=a=>a.length?(a.reduce((p,q)=>p+q,0)/a.length).toFixed(1):'-';
 console.log(n.padEnd(26),'побед',w.length+'/'+k,'| ударов',av(r.map(x=>x.hits.length)),'| до босса',r.filter(x=>x.won||x.reached).length,'| бой, с',av(w.map(x=>x.bossT)),'| удары босса',av(w.map(x=>x.bossHits)),'| время',av(w.map(x=>x.t)),'| гибель x',av(r.filter(x=>!x.won).map(x=>x.maxX)))};
-stat('верхом без стрельбы',()=>top);stat('низом без стрельбы',()=>bottom);stat('серединой без стрельбы',()=>middle);
+if(!ONLY_BOSS){stat('верхом без стрельбы',()=>top);stat('низом без стрельбы',()=>bottom);stat('серединой без стрельбы',()=>middle)}
 stat('слабый стрелок 0.8с',()=>shooter(.8,150));stat('средний 0.45с',()=>shooter(.45,150));stat('хороший 0.2с',()=>shooter(.2,150));stat('хороший, верхом',()=>shooter(.2,55));
 
 stat('слабый, снижается от ворон',()=>shooter(.8,150,true));stat('слабый, по низу',()=>shooter(.8,340));

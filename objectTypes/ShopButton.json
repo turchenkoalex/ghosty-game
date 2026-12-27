@@ -1,7 +1,7 @@
 {
 	"name": "ShopButton",
 	"plugin-id": "Sprite",
-	"sid": 450837356201526,
+	"sid": 291890896761049,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2421071,
+						"imageSpriteId": 308062,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5044349,
+						"imageSpriteId": 4843748,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 964012231494239,
+				"sid": 465480604811685,
 				"name": "Buy",
 				"isLooping": false,
 				"isPingPong": false,
@@ -59,13 +59,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5259194,
+						"imageSpriteId": 5345111,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 477144703990253,
+				"sid": 846141108221427,
 				"name": "Back",
 				"isLooping": false,
 				"isPingPong": false,
@@ -84,7 +84,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1188792,
+						"imageSpriteId": 1619340,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -98,13 +98,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4896887,
+						"imageSpriteId": 1936346,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 583957632654985,
+				"sid": 933263571174865,
 				"name": "Bet",
 				"isLooping": false,
 				"isPingPong": false,

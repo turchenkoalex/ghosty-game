@@ -3,6 +3,7 @@ import copy,random
 from types import SimpleNamespace
 from factory_art import *
 from city_art import CITIZENS,WORKERS,name_plate
+from slots_art import symbol
 
 CHUNKS=11; CHUNK=HALL_W*2       # куски по 1712 px: первый двор у дома, последний стартовая площадка, между ними цеха
 W=CHUNKS*CHUNK; VIEW=854; H=480
@@ -36,7 +37,7 @@ def build(ctx):
     plain=lambda f,speed=0:{'Default':(f,speed)}; mid=(.5,.5); foot=(.5,1)
     for n,a,o in(('Works',plain([works]),mid),('Hall',plain(halls),mid),('FactoryGate',plain([G]),mid),('Yard',plain([Y]),mid),('FactoryProp',plain(props),foot),('Machine',bots,mid),('Part',details,mid),('Halo',plain([halo(i) for i in range(4)],6),mid),
         ('Shutter',gates,foot),('Shot',shots,mid),('Director',boss,mid),('Accountant',helper,mid),('Ufo',ships,mid),('UfoBeam',plain([ufo_beam(i) for i in range(4)],10),(.5,0)),('Present',plain([present()]),mid),('Rocket',plain(rockets),mid),('Flame',plain(fires,14),(.5,0)),
-        ('Smoke',plain([smoke(i) for i in range(3)]),mid),('Ignite',plain(buttons),mid),('Space',plain([space_]),mid),('Star',plain([star_]),mid),('Planet',worlds,mid),('MoonGround',plain([ground]),(.5,1)),('PartPlate',plain([plate]),mid)): g.object_type(n,a,o)
+        ('Smoke',plain([smoke(i) for i in range(3)]),mid),('Ignite',plain(buttons),mid),('Space',plain([space_]),mid),('Star',plain([star_]),mid),('Planet',worlds,mid),('MoonGround',plain([ground]),(.5,1)),('PartPlate',plain([plate]),mid),('Snack',plain([symbol('Mushroom')]),mid)): g.object_type(n,a,o)
 
     # ---- двор, цеха, площадка
     base=[inst('Field',CHUNK/2,H/2,g.F[0])]+[inst('Hall',CHUNK*(i+.5),H/2,halls[0],frame=(i-1)//2%2) for i in range(1,CHUNKS-1)]+[inst('Yard',W-CHUNK/2,H/2,Y)]+[inst('FactoryGate',x,H/2,G) for x in(IN,OUT)]
@@ -81,7 +82,7 @@ def build(ctx):
     ghost=copy.deepcopy(g.ghost); q=inst('Ghost',0,0,g.SIGN); ghost.update(uid=q['uid'],sid=q['sid'],world={**ghost['world'],'x':340,'y':330})
     play=[away('Beam',g.beams[0],origin=(0,.5)),*g.dressed(ghost),away('BeamGlow',g.glows[0]),away('Spark',g.K),away('Trash',big(20,20),anim='Nut'),away('Shot',big(28,28),anim='Spark')]
     arena=[away('Smoke',big(36,36)),away('Flame',fires[0],'pad',origin=(.5,0)),away('Rocket',rockets[1],'pad'),away('UfoBeam',big(96,120),origin=(.5,0)),away('Present',big(28,28)),away('Ufo',big(130,76),'scene',anim='Ufo'),
-        inst('Director',ARENA_X+230,200,big(180,160),anim='Idle',locked=False),inst('Accountant',ARENA_X+70,130,big(84,84),anim='Count',locked=False),away('DropSign',g.SIGN)]
+        inst('Director',ARENA_X+230,200,big(180,160),anim='Idle',locked=False),inst('Accountant',ARENA_X+70,130,big(84,84),anim='Count',locked=False),away('DropSign',g.SIGN),away('Snack',C(32,32))]
     flight=[away('Space',space_)]+[away('Star',star_) for _ in range(26)]+[away('Planet',big(180,180),'earth',anim='Earth'),away('Planet',big(120,120),'moon',anim='Moon'),away('MoonGround',ground,origin=foot),away('Ufo',big(130,76),'flight',anim='Kid'),away('Flame',fires[0],'flight',origin=(.5,0)),away('Rocket',rockets[7],'flight',frame=7)]
     talk=[inst('Bubble',-900,-300,g.BB),inst('BubbleTail',-900,-300,g.TAIL),T('BubbleText',-900,-300,296,62,20,'4a3540'),T('HintText',-900,-300,296,24,16,'a3563f')]
     dim=inst('Dim',VIEW/2,H/2,g.DM); dim['world'].update(width=VIEW,height=H)
@@ -99,4 +100,4 @@ def build(ctx):
     layout['layers']=[tile('Sky',g.S,0),g.layer('Clouds',.1,clouds),tile('Hills',g.HI,.2),tile('Works',works,.4),g.layer('Ground',1,base),g.layer('Props',1,trees+P),g.layer('Residents',1,home+Z),g.layer('Coins',1,M),g.layer('Machines',1,ropes+E),g.layer('Parts',1,Q),g.layer('Boss',1,arena),g.layer('Flight',1,flight),main,g.layer('Talk',1,talk),g.layer('HUD',0,hud)]
     g.save('layouts/Layout 4.json',layout)
     print(f'завод {W}x{H}, машин {len(E)}, рабочих {len(GIFTS)}, монеток {len(M)}, ворота {doors}')
-    return ['Machine','Shot','Part','Halo','Shutter','Director','Accountant','Ufo','UfoBeam','Present','Rocket','Flame','Smoke','Ignite','PartPlate','Star','Planet','MoonGround','Space','FactoryProp','FactoryGate','Hall','Yard','Works']
+    return ['Snack','Machine','Shot','Part','Halo','Shutter','Director','Accountant','Ufo','UfoBeam','Present','Rocket','Flame','Smoke','Ignite','PartPlate','Star','Planet','MoonGround','Space','FactoryProp','FactoryGate','Hall','Yard','Works']

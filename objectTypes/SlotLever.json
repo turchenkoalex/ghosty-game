@@ -1,7 +1,7 @@
 {
 	"name": "SlotLever",
 	"plugin-id": "Sprite",
-	"sid": 530333705085850,
+	"sid": 805143056706175,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3084289,
+						"imageSpriteId": 1814099,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5095362,
+						"imageSpriteId": 4103544,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3772801,
+						"imageSpriteId": 6009531,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1027210,
+						"imageSpriteId": 2055764,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,13 +76,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2942623,
+						"imageSpriteId": 3107056,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 458569204392235,
+				"sid": 693820531331289,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
