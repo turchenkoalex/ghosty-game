@@ -1,9 +1,9 @@
 """Пересобирает все уровни: графику фона, деревья, духов и слои Layout 1 (лес), Layout 2 (город) собирает city.py,
-Layout 3 (лаборатория) собирает lab.py, Layout 4 (завод) собирает factory.py, Shop (магазин) собирает shop.py.
+Layout 3 (лаборатория) собирает lab.py, Layout 4 (завод) собирает factory.py, Shop (магазин) собирает shop.py, Slots (однорукий бандит) собирает slots.py.
 Запуск из корня проекта: python3 tools/build_level.py
 Объект Ghost и его настройки сохраняются, остальное на сцене создаётся заново."""
 import json,random,copy,glob,os
-import city,lab,factory,shop
+import city,lab,factory,shop,slots
 from shop_art import OUTFITS,outfit,shield,plush,pet_gift,shop_sign,plate,button,pause_icon
 from city_art import coin
 from art import *
@@ -210,6 +210,7 @@ LAB_TYPES=lab.build(globals())
 FACTORY_TYPES=factory.build(globals())
 # ---- магазин
 SHOP_TYPES=shop.build(globals())
+SHOP_TYPES+=slots.build(globals())
 
 # ---- глобальные объекты и список проекта
 for n,u in(('Keyboard',1),('Mouse',2)): save(f'objectTypes/{n}.json',{"name":n,"plugin-id":n,"sid":sid(),"singleglobal-inst":{"type":n,"properties":{},"uid":u,"sid":sid(),"tags":""}})
@@ -227,7 +228,7 @@ for i,s in enumerate(scripts):
 for f in sorted(os.listdir('scripts')):
     if f.endswith('.js') and not any(s['name']==f for s in scripts): scripts.append({"name":f,"type":"application/javascript","sid":sid(),"script-info":{"purpose":"none"}})
 p['objectTypes']['items']=['Ghost','Boss','Orb','Family','House','Resident','Offer','Bubble','BubbleTail','BubbleText','HintText','Heart','Dim','EndTitle','EndText','Toast','CrowSign','TitlePanel','TitleName','TitleSub','TitleStart','Keycap','KeyLabel','LevelCard','LevelName','Spirit','Beam','BeamGlow','Spark','Life','PathBar','PathFill','PathGhost','PathHome','Tree','Field','Trees','Hills','Cloud','Sky','SunRays','Rainbow','StormShade','Bolt','Flash','StormCloud','Rain']+CITY_TYPES+LAB_TYPES+FACTORY_TYPES+SHOP_TYPES+['PauseIcon','PauseShade','PausePanel','PauseOption','PauseText','Pet','PetGift','Outfit','Shield','LooseCoin','CoinIcon','CoinText','CoinPlate','ShopSign','ShopSignText']+['Keyboard','Mouse','Audio']
-p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Layout 4','Shop']
+p['layouts']['items']=['Layout 1','Layout 2','Layout 3','Layout 4','Shop','Slots']
 save('project.c3proj',p)
 print('духов по четвертям пути:',[sum(1 for e in E if q<=e['world']['x']*4/W<q+1) for q in range(4)])
 print(f'карта {W}x{H}, деревьев {len(T)}, духов {len(E)}, жителей {len(RESIDENTS)}, облаков {len(CL)}')

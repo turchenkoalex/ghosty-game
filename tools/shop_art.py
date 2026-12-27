@@ -83,6 +83,9 @@ def pet_gift():
 # ---- товары на карточках, 40x30
 def goods(kind):
     c=C(40,30)
+    if kind=='slots':
+        from slots_art import slots_icon
+        return slots_icon()
     if kind=='plush': c.blit(plush(0),5,-1); return c
     if kind in OUTFITS:
         o=outfit(kind,0); pts=[(x,y) for y in range(72) for x in range(72) if o.p[y][x]]

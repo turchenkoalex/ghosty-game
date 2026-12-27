@@ -96,7 +96,11 @@ for(const[t,n]of m){pluck(b,t*beat,n,.17,true);tone(b,(t+32)*beat,beat*.8,f(n-12
 // Космос: медленные аккорды и редкие звёздочки
 space(){const beat=60/72,b=make(32*beat),ch=[[53,60,64,69],[50,57,65,69],[46,58,62,69],[48,55,64,67]];
 for(let r=0;r<8;r++){const c=ch[r%4],t=r*4*beat;c.forEach(n=>pad(b,t,5*beat,n,.07,true));tone(b,t,3.8*beat,f(c[0]-12),.13,{a:.15,p:1,h:[1,.2],loop:true});
-[0,1,2,3,2,1].forEach((k,i)=>pluck(b,t+(i*.66)*beat,c[k]+12,.09,true));[[1.5,24],[3,31]].forEach(([o,d])=>pluck(b,t+o*beat,c[r%3+1]+d-(d>24?12:0),.05,true))}return b}};
+[0,1,2,3,2,1].forEach((k,i)=>pluck(b,t+(i*.66)*beat,c[k]+12,.09,true));[[1.5,24],[3,31]].forEach(([o,d])=>pluck(b,t+o*beat,c[r%3+1]+d-(d>24?12:0),.05,true))}return b},
+// ---- однорукий бандит
+lever(){const b=make(.6);for(let i=0;i<6;i++){noise(b,i*.05,.03,3500,.6,{a:.05});tone(b,i*.05,.04,520-i*40,.18,{a:.02})}noise(b,.34,.12,1400,1,{a:.02});tone(b,.34,.22,u=>170-70*u,.4,{a:.01,h:[1,.6,.3]});return b},
+reel(){const b=make(.25);noise(b,0,.05,2600,.9,{a:.01});tone(b,0,.2,u=>330-130*u,.4,{a:.01,p:3,h:[1,.5,.25]});return b},
+jackpot(){const b=make(2.4);[72,76,79,84,79,84,88,91].forEach((n,i)=>pluck(b,i*.1,n,.26));for(let i=0;i<14;i++)tone(b,.7+i*.09,.25,f(i%2?95:91),.09*(1-i/18),{a:.01,p:3,h:[1,.3]});return b}};
 
 // ---- WAV -> Opus (afconvert, CAF) -> WebM
 function wav(b){const d=Buffer.alloc(44+b.length*2);d.write('RIFF',0);d.writeUInt32LE(36+b.length*2,4);d.write('WAVEfmt ',8);d.writeUInt32LE(16,16);d.writeUInt16LE(1,20);d.writeUInt16LE(1,22);d.writeUInt32LE(SR,24);d.writeUInt32LE(SR*2,28);d.writeUInt16LE(2,32);d.writeUInt16LE(16,34);d.write('data',36);d.writeUInt32LE(b.length*2,40);for(let i=0;i<b.length;i++)d.writeInt16LE(Math.round(Math.max(-1,Math.min(1,b[i]))*32767),44+i*2);return d}

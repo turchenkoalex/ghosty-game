@@ -1,4 +1,5 @@
 // Магазин енота: улучшения, наряды, цвета луча и плюшевый друг за монетки. Мышь, стрелки и Enter; вещь сразу примеряется на призрака.
+// Последняя карточка ведёт к однорукому бандиту (slots.js).
 // Щелчок выбирает карточку, а купленную вещь надевает или снимает
 
 import { GOODS, OUTFIT_SLOTS, has, own, wear, wornIn, isLocked } from "./goods.js";
@@ -10,6 +11,8 @@ import { createMenuInput, isOver } from "./menuinput.js";
 import { sound } from "./audio.js";
 
 const EXIT_LAYOUT = "Layout 1";    // стартовый экран
+const SLOTS = { id: "slots", layout: "Slots", name: "Однорукий бандит", about: "Монетка за попытку. Призы: монетки, наряды, лучи!" };
+const ITEMS = [...GOODS, SLOTS];
 const BUBBLE = { x: 170, y: 62 };
 const KEYS = {
 	left: ["ArrowLeft", "KeyA"], right: ["ArrowRight", "KeyD"], up: ["ArrowUp", "KeyW"], down: ["ArrowDown", "KeyS"],
@@ -62,7 +65,7 @@ export const shop = {
 function setupShop(runtime) {
 	const all = name => runtime.objects[name].getAllInstances();
 	const near = (list, spot) => list.find(q => Math.abs(q.x - spot.x) < 40 && Math.abs(q.y - spot.y) < 50);
-	cards = GOODS.map(item => {
+	cards = ITEMS.map(item => {
 		const icon = all("ShopIcon").find(q => q.animationName === item.id);
 		return { item, icon, card: near(all("ShopCard"), icon), price: near(all("ShopPrice"), icon) };
 	});
@@ -83,8 +86,8 @@ function readInput(runtime) {
 	const pointed = cards.findIndex(c => isOver(c.card, pointer));
 	// Выбирает щелчок, а не наведение: иначе по пути к кнопке выбор перескакивал бы на другие карточки
 	input.pointed = pointed >= 0 && pointer.isClick ? pointed : null;
-	const isWearable = input.pointed !== null && has(GOODS[pointed].id);
-	input.act ||= isWearable || pointer.isClick && isOver(buyButton, pointer);
+	const isUsed = input.pointed !== null && (has(ITEMS[pointed].id) || Boolean(ITEMS[pointed].layout) && pointed === selected);
+	input.act ||= isUsed || pointer.isClick && isOver(buyButton, pointer);
 	input.exit ||= pointer.isClick && isOver(backButton, pointer);
 	return input;
 }
@@ -101,7 +104,7 @@ function move({ left, right, up, down, pointed }) {
 	let next = pointed ?? selected + right - left;
 	if (up || down)
 		next = neighbour(down ? 1 : -1);
-	next = Math.max(0, Math.min(GOODS.length - 1, next));
+	next = Math.max(0, Math.min(ITEMS.length - 1, next));
 	if (next === selected)
 		return;
 	selected = next;
@@ -112,7 +115,10 @@ const isWorn = item => Boolean(item.slot) && wornIn(item.slot) === item.id;
 
 function act(runtime, ghost) {
 	const { item, icon } = cards[selected];
-	if (has(item.id)) {
+	if (item.layout) {
+		sound("pop", 1.2);
+		runtime.goToLayout(item.layout);
+	} else if (has(item.id)) {
 		if (item.slot) {
 			wear(item.slot, isWorn(item) ? null : item.id);
 			sound("pop", 1.2);
@@ -149,17 +155,17 @@ function show() {
 		card.animationFrame = i === selected ? 1 : 0;
 		icon.colorRgb = isShut ? [0.35, 0.3, 0.38] : [1, 1, 1];
 		price.fontColor = isWorn(item) ? WORN_COLOR : PRICE_COLOR;
-		setText(price, has(item.id) ? isWorn(item) ? WORDS[item.slot][2] : "куплено" : isShut ? "трофей" : String(item.price));
+		setText(price, item.layout ? "играть" : has(item.id) ? isWorn(item) ? WORDS[item.slot][2] : "куплено" : isShut ? "трофей" : String(item.price));
 	});
 
 	const { item } = cards[selected];
 	const isOwned = has(item.id);
 	const isShut = isLocked(item) && !isOwned;
 	const lack = item.price - getCoins();
-	const isActive = isOwned ? Boolean(item.slot) : !isShut && lack <= 0;
+	const isActive = item.layout ? true : isOwned ? Boolean(item.slot) : !isShut && lack <= 0;
 	setText(texts.name, item.name);
 	setText(texts.about, isShut ? item.locked : item.about);
-	setText(texts.buy, isOwned
+	setText(texts.buy, item.layout ? "Enter — играть" : isOwned
 		? !item.slot ? "Уже твоё" : `Enter — ${WORDS[item.slot][isWorn(item) ? 1 : 0]}`
 		: isShut ? "Ещё не продаётся" : lack > 0 ? `Не хватает: ${plural(lack)}` : `Enter — купить за ${item.price}`);
 	buyButton.animationFrame = isActive ? 0 : 1;

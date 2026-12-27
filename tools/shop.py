@@ -5,7 +5,7 @@ from art import C,RAYS
 from shop_art import *
 
 VIEW=854; H=480
-ROWS=(('Улучшения',118,('quick','wide','life','bubble','agile')),('Наряды',216,OUTFITS),('Цвет луча и друзья',314,(*RAYS,'plush')))    # подпись, высота ряда, товары
+ROWS=(('Улучшения',118,('quick','wide','life','bubble','agile')),('Наряды',216,OUTFITS),('Луч, друзья и игры',314,(*RAYS,'plush','slots')))    # подпись, высота ряда, товары
 PANEL_X=584; FIRST_X=392; STEP=96
 STALL_X=166; GHOST=(92,268)
 
