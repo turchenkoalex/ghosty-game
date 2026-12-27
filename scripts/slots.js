@@ -1,9 +1,9 @@
-// Однорукий бандит в магазине: бросить монетку, дёрнуть ручку. Выпадают монетки, а три подарка дают наряд или цвет луча.
+// Однорукий бандит в магазине: бросить одну монетку или сразу пять, дёрнуть ручку. Выпадают монетки, а три подарка дают наряд или цвет луча.
 // Исход выбирается сразу по шансам из PAYS, барабаны только показывают его.
 // ready -> coin (монетка летит в щель) -> armed -> pull -> spin -> show -> ready
 
 import { GOODS, OUTFIT_SLOTS, has, own, wornIn } from "./goods.js";
-import { addCoins, spendCoins, setupCoins, updateCoins } from "./coins.js";
+import { addCoins, getCoins, spendCoins, setupCoins, updateCoins } from "./coins.js";
 import { tryOn } from "./outfit.js";
 import { face } from "./ghost.js";
 import { setupSparks, updateSparks, burst } from "./sparks.js";
@@ -13,19 +13,20 @@ import { sound } from "./audio.js";
 import { clamp, pick, random } from "./geometry.js";
 
 const SHOP_LAYOUT = "Shop";
-const BET = 1;
+const BETS = { act: 1, five: 5 };   // ставка для каждой кнопки
 const SYMBOLS = ["Mushroom", "Coin", "Ghost", "Star", "Gift"];
 
-// Шансы и выигрыш в монетках. Монетками возвращается 80% ставок, поэтому копить лучше на уровнях, а здесь ловить удачу.
-// Подарок выпадает примерно раз в 83 попытки; когда выигрывать больше нечего, вместо вещи дают GIFT_COINS (вместе 94%).
-// Числа повторены в таблице на экране: PAYS в tools/slots.py
+// Выигрыш в монетках и шансы для ставок в одну и в пять монеток. Призы одинаковые, но пять монеток сразу дают
+// крупный выигрыш или подарок чаще, чем пять попыток по одной. Монетками возвращается 80% ставок при любой ставке,
+// поэтому копить лучше на уровнях, а здесь ловить удачу. Когда выигрывать больше нечего, вместо вещи дают GIFT_COINS
+// (вместе 94-96%). Выигрыши повторены в таблице на экране: PAYS в tools/slots.py
 export const PAYS = [
-	{ id: "Star", chance: 0.0025, coins: 40 },
-	{ id: "Gift", chance: 0.012, coins: 0 },
-	{ id: "Ghost", chance: 0.01, coins: 12 },
-	{ id: "Coin", chance: 0.03, coins: 6 },
-	{ id: "Mushroom", chance: 0.08, coins: 3 },
-	{ id: "Pair", chance: 0.16, coins: 1 }         // два грибка в любых окнах
+	{ id: "Star", coins: 40, chance: { 1: 0.0025, 5: 0.025 } },
+	{ id: "Gift", coins: 0, chance: { 1: 0.012, 5: 0.065 } },
+	{ id: "Ghost", coins: 12, chance: { 1: 0.01, 5: 0.08 } },
+	{ id: "Coin", coins: 6, chance: { 1: 0.03, 5: 0.2 } },
+	{ id: "Mushroom", coins: 3, chance: { 1: 0.08, 5: 0.25 } },
+	{ id: "Pair", coins: 1, chance: { 1: 0.16, 5: 0.1 } }         // два грибка в любых окнах
 ];
 export const GIFT_COINS = 12;
 
@@ -34,6 +35,7 @@ const HIDE = 88;                   // дальше от середины окн�
 const TURNS = [12, 18, 24];        // сколько картинок пролетает на каждом барабане
 const SPIN_TIME = [0.9, 1.35, 1.8];
 const COIN_TIME = 0.4;
+const COIN_GAP = 0.13;             // между монетками, когда их пять
 const PULL_TIME = 0.45;
 const SHOW_TIME = { lose: 0.35, win: 0.9, gift: 2.8 };
 const SLOT = { x: 436, y: 361 };   // щель для монетки
@@ -43,13 +45,13 @@ const GRIP = { x: 40, y: -4 };     // призрак относительно ш
 const PRIZE = { x: 330, y: 261, scale: 1.1 };       // в среднем окне вместо подарка
 const FOUNTAIN = 14;               // не больше стольких монеток вылетает из лотка
 const BUBBLE = { x: 170, y: 62 };
-const KEYS = { act: ["Enter", "Space", "KeyE"], exit: ["Escape", "KeyQ"] };
+const KEYS = { act: ["Enter", "Space", "KeyE"], five: ["Digit5", "Numpad5"], exit: ["Escape", "KeyQ"] };
 
 const LINES = {
-	hello: "Испытай удачу! Одна монетка — одна попытка.",
-	armed: "Монетка внутри. Дёргай ручку!",
+	hello: "Испытай удачу! С пятью монетками шансы выше!",
+	armed: { 1: "Монетка внутри. Дёргай ручку!", 5: "Пять монеток! Удача уже близко. Дёргай!" },
 	spin: "Крутится, вертится...",
-	poor: "Монетки кончились. Поищи на уровнях!",
+	poor: { 1: "Монетки кончились. Поищи на уровнях!", 5: "На пять не хватает. Попробуй с одной!" },
 	lose: ["Эх, мимо! Ещё разок?", "Почти-почти!", "Не повезло. Бывает!", "Автомат сегодня вредничает!"],
 	Pair: "Монетка вернулась!",
 	Mushroom: "Три грибка! Держи три монетки!",
@@ -58,10 +60,10 @@ const LINES = {
 	Star: "Джекпот! Сорок монеток!",
 	empty: `У тебя уже всё есть! Держи ${GIFT_COINS} монеток.`
 };
-const ACTIONS = { ready: "Enter — бросить монетку", armed: "Enter — дёрнуть ручку!" };
+const ACTIONS = { ready: { act: "Enter — 1 монетка", five: "5 — сразу 5 монеток" }, armed: { act: "Enter — дёрнуть!" } };
 
-let runtime, keeper, machine, lever, leverTop, actButton, backButton, actText, halo, icon, iconSize, readKeys;
-let reels, state, timer, clock, line, outcome, coin, knob;
+let runtime, keeper, machine, lever, leverTop, buttons, backButton, halo, icon, iconSize, readKeys;
+let reels, state, timer, clock, line, outcome, coins, bet, knob;
 let fountain = [];
 
 export const slots = {
@@ -77,16 +79,16 @@ export const slots = {
 		updateCoins(dt);
 		updateFountain(dt);
 
-		const { act, exit } = readInput();
+		const input = readInput();
 		// Пока барабаны крутятся, уйти нельзя: выигрыш пропал бы
-		if (exit && (state === "ready" || state === "armed")) {
+		if (input.exit && (state === "ready" || state === "armed")) {
 			if (state === "armed")
-				addCoins(BET);
+				addCoins(bet);
 			sound("pop", 0.8);
 			runtime.goToLayout(SHOP_LAYOUT);
 			return;
 		}
-		STATES[state](ghost, act);
+		STATES[state](ghost, input);
 		holdLever(ghost, dt);
 		showReels();
 		show();
@@ -101,9 +103,8 @@ function setupSlots(rt) {
 	machine = all("SlotMachine")[0];
 	lever = all("SlotLever")[0];
 	leverTop = { x: lever.x - lever.width / 2, y: lever.y - lever.height / 2 };
-	actButton = all("ShopButton").find(q => q.animationName === "Buy");
+	buttons = Object.keys(BETS).map(id => ({ id, button: all("ShopButton").find(q => q.hasTags(id)), text: all("ShopText").find(q => q.hasTags(id)) }));
 	backButton = all("ShopButton").find(q => q.animationName === "Back");
-	actText = all("ShopText").find(q => q.hasTags("act"));
 	halo = all("Halo")[0];
 	icon = all("ShopIcon")[0];
 	iconSize = { w: icon.width, h: icon.height };
@@ -116,7 +117,9 @@ function setupSlots(rt) {
 	runtime.objects.Ghost.getFirstInstance().behaviors["8Direction"].isEnabled = false;
 	readKeys = createMenuInput(KEYS);
 	fountain = [];
-	coin = outcome = null;
+	coins = [];
+	outcome = null;
+	bet = 1;
 	clock = knob = 0;
 	line = LINES.hello;
 	enter("ready");
@@ -130,40 +133,50 @@ function enter(next) {
 function readInput() {
 	const input = readKeys(runtime);
 	const { pointer } = input;
-	const isHit = [actButton, lever, machine].some(inst => isOver(inst, pointer));
-	input.act ||= pointer.isClick && isHit;
+	for (const { id, button } of buttons) input[id] ||= pointer.isClick && isOver(button, pointer);
+	input.act ||= pointer.isClick && [lever, machine].some(inst => isOver(inst, pointer));
 	input.exit ||= pointer.isClick && isOver(backButton, pointer);
 	return input;
 }
 
 const STATES = {
-	ready(ghost, act) {
-		if (!act)
+	ready(ghost, { act, five }) {
+		if (!act && !five)
 			return;
-		if (!spendCoins(BET)) {
-			line = LINES.poor;
+		const count = five ? BETS.five : BETS.act;
+		if (!spendCoins(count)) {
+			line = LINES.poor[getCoins() > 0 ? count : 1];
 			sound("pop", 0.6);
 			return;
 		}
-		coin = createCoin(ghost.x, ghost.y);
-		coin.from = { x: ghost.x, y: ghost.y };
-		sound("throw", 1.4);
+		bet = count;
+		coins = Array.from({ length: bet }, (_, i) => ({ ...createCoin(ghost.x, ghost.y), from: { x: ghost.x, y: ghost.y }, delay: i * COIN_GAP }));
+		for (const { inst } of coins) inst.isVisible = false;
 		enter("coin");
 	},
 
+	// Монетки по очереди летят в щель
 	coin() {
-		const k = clamp(timer / COIN_TIME);
-		coin.inst.setPosition(coin.from.x + (SLOT.x - coin.from.x) * k, coin.from.y + (SLOT.y - coin.from.y) * k - Math.sin(k * Math.PI) * 70);
-		if (k < 1)
+		coins = coins.filter(({ inst, from, delay }) => {
+			const k = clamp((timer - delay) / COIN_TIME);
+			if (k > 0 && !inst.isVisible) {
+				inst.isVisible = true;
+				sound("throw", 1.4);
+			}
+			inst.setPosition(from.x + (SLOT.x - from.x) * k, from.y + (SLOT.y - from.y) * k - Math.sin(k * Math.PI) * 70);
+			if (k < 1)
+				return true;
+			inst.destroy();
+			sound("coin");
+			return false;
+		});
+		if (coins.length)
 			return;
-		coin.inst.destroy();
-		coin = null;
-		sound("coin");
-		line = LINES.armed;
+		line = LINES.armed[bet];
 		enter("armed");
 	},
 
-	armed(ghost, act) {
+	armed(ghost, { act }) {
 		if (!act)
 			return;
 		sound("lever");
@@ -173,7 +186,7 @@ const STATES = {
 	pull() {
 		if (timer < PULL_TIME)
 			return;
-		outcome = roll();
+		outcome = roll(bet);
 		faces(outcome).forEach((id, r) => spinReel(reels[r], id, TURNS[r]));
 		line = LINES.spin;
 		enter("spin");
@@ -204,9 +217,9 @@ const STATES = {
 };
 
 // null: проигрыш
-export function roll(luck = Math.random()) {
+export function roll(bet, luck = Math.random()) {
 	for (const pay of PAYS) {
-		luck -= pay.chance;
+		luck -= pay.chance[bet];
 		if (luck < 0)
 			return { ...pay };
 	}
@@ -328,10 +341,12 @@ function holdLever(ghost, dt) {
 }
 
 function show() {
-	const text = ACTIONS[state] ?? "";
-	if (actText.text !== text)
-		actText.text = text;
-	actButton.animationFrame = text ? 0 : 1;
+	for (const { id, button, text } of buttons) {
+		const action = ACTIONS[state]?.[id] ?? "";
+		if (text.text !== action)
+			text.text = action;
+		button.animationFrame = action && (state !== "ready" || getCoins() >= BETS[id]) ? 0 : 1;
+	}
 
 	const isWin = state === "show" && outcome.id;
 	machine.colorRgb = isWin && Math.floor(clock * 10) % 2 ? [1, 0.92, 0.7] : [1, 1, 1];

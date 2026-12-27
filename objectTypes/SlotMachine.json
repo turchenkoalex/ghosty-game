@@ -1,7 +1,7 @@
 {
 	"name": "SlotMachine",
 	"plugin-id": "Sprite",
-	"sid": 128131113738003,
+	"sid": 695922637656565,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4707073,
+						"imageSpriteId": 6687727,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6219862,
+						"imageSpriteId": 309577,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 627261587448725,
+				"sid": 405617236552563,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

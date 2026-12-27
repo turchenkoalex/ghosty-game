@@ -31,7 +31,7 @@ def build(ctx):
             q=inst('CoinIcon',PANEL[0]+82,y,C0(18,18)); q['world'].update(width=36,height=36)
             ui+=[label(v,PANEL[0]+42,y,50,25,'a3563f')]; ui.append(tag({**q,'type':'LooseCoin'},'pay'))
     ui+=[inst('CoinPlate',776,33,g.CP),inst('CoinIcon',755,33,C0(18,18)),T('CoinText',805,33,60,34,26,'fff6e4','0',align='left'),
-        inst('ShopButton',80,452,button(66,False),anim='Back'),label('Esc — назад',80,451,130,19),inst('ShopButton',MACHINE[0]+30,452,button(150,True),anim='Buy'),label('',MACHINE[0]+30,451,290,21,name='act')]
+        inst('ShopButton',80,452,button(66,False),anim='Back'),label('Esc — назад',80,451,130,19),*[q for x,k in((286,'act'),(554,'five')) for q in(tag(inst('ShopButton',x,452,button(128,True),anim='Bet'),k),label('',x,451,250,21,name=k))]]
 
     ghost=copy.deepcopy(g.ghost); q=inst('Ghost',0,0,g.SIGN); ghost.update(uid=q['uid'],sid=q['sid'],world={**ghost['world'],'x':585,'y':200})
     away=lambda n,c,**k:inst(n,-900,-300,c,visible=False,**k)

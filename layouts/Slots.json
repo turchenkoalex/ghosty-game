@@ -1,6 +1,6 @@
 {
 	"name": "Slots",
-	"sid": 157637308996386,
+	"sid": 872900213974809,
 	"nonworld-instances": [],
 	"effectTypes": [],
 	"width": 854,
@@ -32,8 +32,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1489,
-					"sid": 145718786030814,
+					"uid": 1491,
+					"sid": 789736104462401,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -57,7 +57,7 @@
 					}
 				}
 			],
-			"sid": 681445308902007,
+			"sid": 287113021995201,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -101,8 +101,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1490,
-					"sid": 789736104462401,
+					"uid": 1492,
+					"sid": 742066637832986,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -126,7 +126,7 @@
 					}
 				}
 			],
-			"sid": 287113021995201,
+			"sid": 914104476061203,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -170,8 +170,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1491,
-					"sid": 742066637832986,
+					"uid": 1493,
+					"sid": 756143415238805,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -195,7 +195,7 @@
 					}
 				}
 			],
-			"sid": 914104476061203,
+			"sid": 388585705703831,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -239,8 +239,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1492,
-					"sid": 756143415238805,
+					"uid": 1494,
+					"sid": 864881024161114,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -264,7 +264,7 @@
 					}
 				}
 			],
-			"sid": 388585705703831,
+			"sid": 977178500710895,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -308,8 +308,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1472,
-					"sid": 594400646966249,
+					"uid": 1474,
+					"sid": 957975595044373,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -671,8 +671,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1473,
-					"sid": 758441323720186,
+					"uid": 1475,
+					"sid": 455513910578460,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -704,8 +704,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1474,
-					"sid": 957975595044373,
+					"uid": 1476,
+					"sid": 985715582011960,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -729,7 +729,7 @@
 					}
 				}
 			],
-			"sid": 864881024161114,
+			"sid": 539997417265413,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -2116,22 +2116,22 @@
 					"type": "ShopButton",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Buy",
+						"initial-animation": "Bet",
 						"initial-frame": 0,
 						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 1469,
 					"sid": 426971807333704,
-					"tags": "",
+					"tags": "act",
 					"instanceVariables": {},
 					"behaviors": {},
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 360,
+						"x": 286,
 						"y": 452,
-						"width": 300,
+						"width": 256,
 						"height": 38,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -2178,9 +2178,91 @@
 					"showing": true,
 					"locked": true,
 					"world": {
-						"x": 360,
+						"x": 286,
 						"y": 451,
-						"width": 290,
+						"width": 250,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopButton",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Bet",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 1471,
+					"sid": 881916048620803,
+					"tags": "five",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 554,
+						"y": 452,
+						"width": 256,
+						"height": 38,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ShopText",
+					"properties": {
+						"text": "",
+						"enable-bbcode": false,
+						"font": "Handjet",
+						"size": 21,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.35294117647058826,
+							0.2549019607843137,
+							0.2823529411764706,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 1472,
+					"sid": 594400646966249,
+					"tags": "five",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 554,
+						"y": 451,
+						"width": 250,
 						"height": 30,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -2195,7 +2277,7 @@
 					}
 				}
 			],
-			"sid": 977178500710895,
+			"sid": 563897671316057,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,
@@ -2239,8 +2321,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1479,
-					"sid": 872900213974809,
+					"uid": 1481,
+					"sid": 576857752082400,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2272,8 +2354,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1471,
-					"sid": 881916048620803,
+					"uid": 1473,
+					"sid": 758441323720186,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2324,8 +2406,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1480,
-					"sid": 832634191154163,
+					"uid": 1482,
+					"sid": 928384971819712,
 					"tags": "neck",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2357,8 +2439,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1481,
-					"sid": 576857752082400,
+					"uid": 1483,
+					"sid": 119713389021112,
 					"tags": "eyes",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2390,8 +2472,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1482,
-					"sid": 928384971819712,
+					"uid": 1484,
+					"sid": 972646878080948,
 					"tags": "hat",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2423,8 +2505,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1483,
-					"sid": 119713389021112,
+					"uid": 1485,
+					"sid": 770640060899648,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2456,8 +2538,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1484,
-					"sid": 972646878080948,
+					"uid": 1486,
+					"sid": 958217824421515,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2489,8 +2571,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1485,
-					"sid": 770640060899648,
+					"uid": 1487,
+					"sid": 492083150093365,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2522,8 +2604,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1486,
-					"sid": 958217824421515,
+					"uid": 1488,
+					"sid": 555426201269060,
 					"tags": "flying",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2555,8 +2637,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1487,
-					"sid": 492083150093365,
+					"uid": 1489,
+					"sid": 145718786030814,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2588,8 +2670,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1488,
-					"sid": 555426201269060,
+					"uid": 1490,
+					"sid": 681445308902007,
 					"tags": "prize",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2613,7 +2695,7 @@
 					}
 				}
 			],
-			"sid": 602862001949216,
+			"sid": 832634191154163,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2657,8 +2739,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1475,
-					"sid": 455513910578460,
+					"uid": 1477,
+					"sid": 881754451126451,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2690,8 +2772,8 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 1476,
-					"sid": 985715582011960,
+					"uid": 1478,
+					"sid": 954560815805051,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2739,8 +2821,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1477,
-					"sid": 881754451126451,
+					"uid": 1479,
+					"sid": 157637308996386,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2788,8 +2870,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 1478,
-					"sid": 954560815805051,
+					"uid": 1480,
+					"sid": 602862001949216,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2813,7 +2895,7 @@
 					}
 				}
 			],
-			"sid": 539997417265413,
+			"sid": 264900602120056,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": false,

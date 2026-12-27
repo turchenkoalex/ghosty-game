@@ -1,7 +1,7 @@
 {
 	"name": "SlotBack",
 	"plugin-id": "Sprite",
-	"sid": 631813713790724,
+	"sid": 334035523754419,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 585685,
+						"imageSpriteId": 4062322,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 157751296099921,
+				"sid": 935082900303526,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

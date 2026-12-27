@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2533025,
+						"imageSpriteId": 5584177,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 358093529587400,
+				"sid": 426556624509628,
 				"name": "Mushroom",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,7 +45,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6957975,
+						"imageSpriteId": 793039,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""

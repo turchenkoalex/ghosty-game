@@ -12,7 +12,7 @@ STALL_X=166; GHOST=(92,268)
 def build(ctx):
     g=SimpleNamespace(**ctx); inst=g.inst; T=g.text_inst
     cards=[card(a) for a in(False,True)]; icons={k:([goods(k)],0) for _,_,r in ROWS for k in r}; panel=shop_panel(); stalls={'Back':([stall_back()],0),'Front':([stall_front()],0)}
-    buttons={'Buy':([button(150,a) for a in(True,False)],0),'Back':([button(66,False)],0)}
+    buttons={'Buy':([button(150,a) for a in(True,False)],0),'Back':([button(66,False)],0),'Bet':([button(128,a) for a in(True,False)],0)}    # Bet: ставки у однорукого бандита
     for n,a in(('ShopCard',{'Default':(cards,0)}),('ShopIcon',icons),('ShopPanel',{'Default':([panel],0)}),('Stall',stalls),('ShopButton',buttons)): g.object_type(n,a)
 
     ui=[inst('ShopPanel',PANEL_X,240,panel)]
