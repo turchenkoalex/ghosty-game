@@ -11,6 +11,7 @@ html, body { margin: 0; height: 100%; background: #1d1626; overflow: hidden; }
 body { display: grid; place-items: center; }
 canvas { display: block; grid-area: 1 / 1; }
 #loading { grid-area: 1 / 1; width: 240px; color: #e9dcc9; font: 16px system-ui, sans-serif; text-align: center; }
+#loading a { display: inline-block; margin-top: 16px; color: #a393b5; font-size: 13px; }
 #track { margin-top: 12px; height: 8px; border-radius: 4px; background: #3a2f47; overflow: hidden; }
 #bar { height: 100%; width: 0; background: #8fd694; }
 </style>
@@ -18,7 +19,7 @@ canvas { display: block; grid-area: 1 / 1; }
 </head>
 <body>
 <canvas width="1" height="1"></canvas>
-<div id="loading"><div id="note">Ghosty загружается…</div><div id="track"><div id="bar"></div></div></div>
+<div id="loading"><div id="note">Ghosty загружается…</div><div id="track"><div id="bar"></div></div><a href="OFL-Handjet.txt">Шрифт Handjet, лицензия SIL OFL 1.1</a></div>
 <script type="module" src="{{root}}engine/boot.js"></script>
 </body>
 </html>

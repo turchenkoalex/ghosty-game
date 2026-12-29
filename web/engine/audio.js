@@ -1,5 +1,8 @@
 // Звук на Web Audio: громкость в дБ, метки, затухание
 
+const WAKE_TIME = 1;           // с: звук самого первого нажатия успевает прозвучать, пока включается вывод
+const WAKE_EVENTS = ["pointerdown", "mousedown", "pointerup", "click", "touchend", "keydown"];
+
 const gainOf = db => 10 ** (db / 20);
 
 export class AudioPlayer {
@@ -9,12 +12,18 @@ export class AudioPlayer {
 	#playing = new Set();
 	#last = null;
 	#isSilent = false;
+	#wokeAt = -Infinity;
 
 	constructor() {
 		this.#master.connect(this.#context.destination);
 		// Браузер разрешает звук только после нажатия
-		const wake = () => { if (!document.hidden && this.#context.state !== "running") this.#context.resume(); };
-		for (const name of ["pointerdown", "pointerup", "keydown"]) window.addEventListener(name, wake, true);
+		const wake = () => {
+			if (document.hidden || this.#context.state === "running")
+				return;
+			this.#wokeAt = performance.now();
+			this.#context.resume();
+		};
+		for (const name of WAKE_EVENTS) window.addEventListener(name, wake, true);
 		document.addEventListener("visibilitychange", () => document.hidden ? this.#context.suspend() : this.#context.resume());
 	}
 
@@ -31,7 +40,8 @@ export class AudioPlayer {
 		this.#last = null;
 		const buffer = this.#buffers.get(name.toLowerCase());
 		// До первого нажатия короткие звуки пропускаются, иначе потом прозвучали бы разом
-		if (!buffer || (!loop && this.#context.state !== "running"))
+		const isAwake = this.#context.state === "running" || performance.now() - this.#wokeAt < WAKE_TIME * 1000;
+		if (!buffer || (!loop && !isAwake))
 			return;
 		const source = this.#context.createBufferSource();
 		const gain = this.#context.createGain();

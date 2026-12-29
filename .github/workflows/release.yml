@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Build ghosty.c3p
         run: |
-          git archive --format=zip -o ghosty.c3p HEAD -- . ':!.github' ':!web'
+          git archive --format=zip -o ghosty.c3p HEAD -- . ':!.github' ':!web' ':!docs'
           unzip -tq ghosty.c3p
           unzip -p ghosty.c3p project.c3proj | jq -e .name
       - name: Publish release
