@@ -8,6 +8,7 @@
 - Проверка: упаковать копию в `.c3p` (zip) и открыть в editor.construct.net через отдельный headless Chrome (CDP, drop файла), запустить Preview.
 - Версия Construct бесплатная (лимит 2 слоя), у нас их больше. Решено слои не ужимать: все правки делаем в файлах здесь, редактор только для просмотра и Preview.
 - Пуш в main обновляет релиз `play` с файлом `ghosty.c3p` (`.github/workflows/release.yml`), ссылка на него в `README.md`.
+- Основное направление: проект Construct. Веб-версия (`web/`) подстраивается под него, а не наоборот: ради неё сцены, объекты и `scripts/` не меняем.
 - `*.uistate.json` не трогать. Общее описание формата: `llm-context.md`.
 
 ## Формат
@@ -15,6 +16,12 @@
 - Новый объект: `objectTypes/Name.json`, имя в `objectTypes.items` и плагин или поведение в `usedAddons` (`project.c3proj`), экземпляр в layout.
 - Кадры: `images/<объект>-<анимация>-<000>.png`, имена в нижнем регистре, размер совпадает с `width`/`height` кадра.
 - Незнакомые структуры сверять с примерами: github.com/Scirra/Construct-Example-Projects.
+
+## Веб-версия (`web/`)
+Свой движок, кода Construct в нём нет. Пуш в main выкладывает игру на https://turchenkoalex.github.io/ghosty-game/ (`.github/workflows/pages.yml`).
+- `engine/runtime.js`: ядро без браузера: объекты, сцены, анимации, поведения, лист событий. `render.js`: WebGL и текст, `audio.js`: звук, `boot.js`: загрузка, ввод, цикл.
+- `build.mjs` собирает `_site/` и падает со списком, если в проекте появился плагин, поведение, действие листа событий, эффект или свойство слоя, которого движок не умеет. Новые методы и свойства API в `scripts/` он не замечает: их надо добавлять в `runtime.js`.
+- `node web/check.mjs`: прогон всех сцен в Node, запускать перед пушем. Посмотреть: `node web/build.mjs && python3 -m http.server -d _site`.
 
 ## Графика
 - Пиксель-арт, на сцене всегда ×2, sampling `nearest`.

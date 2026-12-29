@@ -14,10 +14,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build ghosty.c3p
         run: |
-          git archive --format=zip -o ghosty.c3p HEAD -- . ':!.github'
+          git archive --format=zip -o ghosty.c3p HEAD -- . ':!.github' ':!web'
           unzip -tq ghosty.c3p
           unzip -p ghosty.c3p project.c3proj | jq -e .name
       - name: Publish release
