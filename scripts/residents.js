@@ -1,14 +1,18 @@
 // Лесные жители: здороваются и предлагают один грибок.
 // Добрые лечат, заколдованные (зелёные глаза, анимация *Evil) дают отраву. E — взять, Q — отказаться.
+// За отказ любой житель даёт монетки, один раз за прохождение: после гибели второй раз не платит
 
 import { face, isAlive, isHealthy, heal, poison } from "./ghost.js";
 import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
+import { addCoins } from "./coins.js";
+import { isPaid, markPaid } from "./citizens.js";
 
 const TALK_DISTANCE = 190;
 const LEAVE_DISTANCE = 260;
 const FLY_TIME = 0.35;            // полёт грибка к призраку
 const PAW = { x: 28, y: -4 };     // грибок над лапой, относительно центра жителя
+const REFUSE_COINS = 3;
 const HINT = "E — взять        Q — отказаться";
 
 const LINES = {
@@ -20,6 +24,7 @@ const LINES = {
 };
 const THANKS = ["На здоровье! Дом уже близко, лети на восток.", "Хе-хе-хе... Попался!"];
 const REFUSED = ["Ну хорошо. Счастливого пути!", "Р-р-р... Догадался!"];
+const REWARD = ["Ну хорошо. Тогда вот три монетки в дорогу!", "Р-р-р... Догадался! Забирай три монетки!"];
 const FULL = "Ты и так полон сил! Приберегу его для тебя.";
 
 let residents = [];
@@ -32,7 +37,7 @@ export function setupResidents(runtime) {
 	residents = runtime.objects.Resident.getAllInstances().map(inst => {
 		const isEvil = inst.animationName.endsWith("Evil");
 		const offer = offers.reduce((a, b) => Math.abs(a.x - inst.x) < Math.abs(b.x - inst.x) ? a : b);
-		return { inst, offer, isEvil, kind: inst.animationName.replace("Evil", ""), state: "offer", line: null, fly: 0, phase: Math.random() * 6 };
+		return { id: `${runtime.layout.name}:${inst.x}`, inst, offer, isEvil, kind: inst.animationName.replace("Evil", ""), state: "offer", line: null, fly: 0, phase: Math.random() * 6 };
 	});
 	talking = null;
 	wasTake = wasRefuse = false;
@@ -81,7 +86,11 @@ export function updateResidents(runtime, ghost, dt) {
 		} else if (refusePressed) {
 			r.state = "refused";
 			sound("pop");
-			r.line = REFUSED[+r.isEvil];
+			r.line = (isPaid(r.id) ? REFUSED : REWARD)[+r.isEvil];
+			if (!isPaid(r.id)) {
+				markPaid(r.id);
+				addCoins(REFUSE_COINS);
+			}
 		}
 	}
 	say(runtime, r.inst, r.line, ghost, r.state === "offer" ? HINT : "");

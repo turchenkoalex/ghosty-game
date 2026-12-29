@@ -39,9 +39,9 @@ export function setupCitizens(runtime) {
 	citizens = runtime.objects.Citizen.getAllInstances().map(inst => {
 		const gift = gifts.reduce((a, b) => Math.abs(a.x - inst.x) < Math.abs(b.x - inst.x) ? a : b);
 		const id = `${runtime.layout.name}:${inst.x}`;
-		const isPaid = paid.has(id);
-		gift.isVisible = !isPaid;
-		return { inst, gift, id, kind: inst.animationName, what: gift.animationName, state: isPaid ? "done" : "offer", line: isPaid ? EMPTY : null, fly: 0, phase: Math.random() * 6 };
+		const isDone = isPaid(id);
+		gift.isVisible = !isDone;
+		return { inst, gift, id, kind: inst.animationName, what: gift.animationName, state: isDone ? "done" : "offer", line: isDone ? EMPTY : null, fly: 0, phase: Math.random() * 6 };
 	});
 	talking = null;
 	wasTake = false;
@@ -49,6 +49,9 @@ export function setupCitizens(runtime) {
 
 export const getPaid = runtime => [...paid].filter(id => id.startsWith(`${runtime.layout.name}:`));
 export const restorePaid = ids => { for (const id of ids) paid.add(id); };
+
+export const isPaid = id => paid.has(id);
+export const markPaid = id => { paid.add(id); };
 
 // Новое прохождение: горожане снова щедрые
 export function forgetGifts() {
@@ -116,7 +119,7 @@ function animate(c, ghost, dt) {
 		if (c.what === "Mushroom") {
 			heal();
 		} else {
-			paid.add(c.id);
+			markPaid(c.id);
 			addCoins(COINS[c.kind]);
 		}
 	}

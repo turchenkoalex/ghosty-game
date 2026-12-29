@@ -7,6 +7,7 @@ import { hideBeam } from "./beam.js";
 import { retreatAll } from "./spirits.js";
 import { passLevel } from "./checkpoint.js";
 import { forgetPickups } from "./pickups.js";
+import { forgetGifts } from "./citizens.js";
 import { stopTalking } from "./residents.js";
 
 const TRIGGER = 440;                  // px до дома, где начинается сцена
@@ -82,6 +83,7 @@ export function updateEnding(runtime, ghost, dt) {
 	if (t > 1.4 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
 		forgetPickups(runtime);
+		forgetGifts();
 		runtime.goToLayout("Layout 2");
 	}
 }
