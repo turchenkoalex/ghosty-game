@@ -1,7 +1,7 @@
 {
 	"name": "NamePlate",
 	"plugin-id": "Sprite",
-	"sid": 213880554535123,
+	"sid": 410820006952412,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 168659,
+						"imageSpriteId": 3954807,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 823881584406620,
+				"sid": 977320215073864,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1212139,
+						"imageSpriteId": 3723491,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 941033535935473,
+				"sid": 864768742483938,
 				"name": "Wide",
 				"isLooping": false,
 				"isPingPong": false,

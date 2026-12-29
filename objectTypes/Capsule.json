@@ -1,7 +1,7 @@
 {
 	"name": "Capsule",
 	"plugin-id": "Sprite",
-	"sid": 923804071295717,
+	"sid": 400837427672716,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3813419,
+						"imageSpriteId": 4368276,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2926952,
+						"imageSpriteId": 6622301,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4837606,
+						"imageSpriteId": 4359783,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 300587,
+						"imageSpriteId": 6212205,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 631983575509954,
+				"sid": 801413272827940,
 				"name": "Default",
 				"isLooping": true,
 				"isPingPong": false,

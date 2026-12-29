@@ -47,6 +47,9 @@ export function setupCitizens(runtime) {
 	wasTake = false;
 }
 
+export const getPaid = runtime => [...paid].filter(id => id.startsWith(`${runtime.layout.name}:`));
+export const restorePaid = ids => { for (const id of ids) paid.add(id); };
+
 // Новое прохождение: горожане снова щедрые
 export function forgetGifts() {
 	paid = new Set();

@@ -1,7 +1,7 @@
 {
 	"name": "Jar",
 	"plugin-id": "Sprite",
-	"sid": 667651897928024,
+	"sid": 619540603185830,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3536485,
+						"imageSpriteId": 4329323,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5195551,
+						"imageSpriteId": 6390116,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,13 +48,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2958670,
+						"imageSpriteId": 4915421,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 130632705644620,
+				"sid": 511838576156978,
 				"name": "Glass",
 				"isLooping": false,
 				"isPingPong": false,
@@ -73,7 +73,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5502692,
+						"imageSpriteId": 2637681,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -87,7 +87,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5976667,
+						"imageSpriteId": 2564166,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -101,7 +101,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5885110,
+						"imageSpriteId": 3271025,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -115,13 +115,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1634983,
+						"imageSpriteId": 3626877,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 962686081075811,
+				"sid": 692679404110708,
 				"name": "Fluid",
 				"isLooping": true,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "Gift",
 	"plugin-id": "Sprite",
-	"sid": 735502583609926,
+	"sid": 160727114361061,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6174717,
+						"imageSpriteId": 4089501,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1156125,
+						"imageSpriteId": 4834865,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5184841,
+						"imageSpriteId": 3612487,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,7 +62,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2373982,
+						"imageSpriteId": 4594297,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -76,7 +76,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3498753,
+						"imageSpriteId": 3403188,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -90,13 +90,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 863975,
+						"imageSpriteId": 2625769,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 749243057659596,
+				"sid": 347016017379936,
 				"name": "Coin",
 				"isLooping": true,
 				"isPingPong": false,
@@ -115,13 +115,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5306281,
+						"imageSpriteId": 5407718,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 694177481122147,
+				"sid": 718257547255871,
 				"name": "Mushroom",
 				"isLooping": false,
 				"isPingPong": false,

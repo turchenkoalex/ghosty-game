@@ -6,7 +6,8 @@ import { loadGame } from "./build.mjs";
 
 const SECONDS = 90;
 const audio = { play() {}, setRate() {}, stop() {}, fadeOut() {}, toggle() {} };
-const storage = { getItem: async () => null, setItem: async () => {} };
+const stored = new Map();
+const storage = { getItem: async key => stored.get(key) ?? null, setItem: async (key, value) => { stored.set(key, structuredClone(value)); } };
 
 const { game } = loadGame();
 const runtime = new Runtime(game, { storage, audio });
@@ -25,13 +26,19 @@ const press = (...codes) => {
 };
 const fail = text => { throw new Error(text); };
 
+// С уровня на стартовый экран через паузу
+const leave = () => {
+	press("Escape");
+	press("ArrowDown");
+	press("ArrowDown");
+	press("Enter");
+	if (!runtime.objects.TitleName.getFirstInstance().isVisible || runtime.layout.name !== "Layout 1")
+		fail("Не вышли на стартовый экран");
+};
+
 for (let i = 0; i < 6; i++) {
-	// С любой сцены выходим на стартовый экран через паузу, оттуда выбираем уровень цифрой
-	if (i > 0) {
-		press("Escape");
-		press("ArrowDown");
-		press("Enter");
-	}
+	if (i > 0)
+		leave();
 	press(`Digit${i + 1}`);
 	const name = i < 5 ? `Layout ${i + 1}` : "Shop";
 	if (runtime.layout.name !== name)
@@ -50,6 +57,17 @@ for (let i = 0; i < 6; i++) {
 	}
 	if (name !== "Shop" && far - from < 500)
 		fail(`${name}: призрак почти не сдвинулся (${Math.round(far - from)})`);
+	// Выходим и возвращаемся: призрак на том же месте или у арены
+	if (name !== "Shop" && runtime.layout.name === name) {
+		for (let t = 0; t < 4; t += 1 / 60) press();
+		leave();
+		const place = stored.get("places")[name];
+		press(`Digit${i + 1}`);
+		const { x } = runtime.objects.Ghost.getFirstInstance();
+		if (place.spot && !place.isReached && Math.abs(x - place.spot.x) > 5)
+			fail(`${name}: сохранилось ${place.spot.x}, а продолжили с ${Math.round(x)}`);
+		console.log(`${name}: продолжили с ${Math.round(x)}${place.isReached ? ", у арены" : ""}`);
+	}
 	console.log(`${name}: ок, пролетел ${Math.round(far - from)}`);
 }
 runtime.goToLayout("Slots");

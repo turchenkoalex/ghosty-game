@@ -1,7 +1,7 @@
 {
 	"name": "Mound",
 	"plugin-id": "Sprite",
-	"sid": 534897031894021,
+	"sid": 804465303820117,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2279736,
+						"imageSpriteId": 610278,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 554952750671982,
+				"sid": 958632588368224,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

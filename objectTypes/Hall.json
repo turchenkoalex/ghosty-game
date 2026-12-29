@@ -1,7 +1,7 @@
 {
 	"name": "Hall",
 	"plugin-id": "Sprite",
-	"sid": 536353809140857,
+	"sid": 303118767111886,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 814473,
+						"imageSpriteId": 6443017,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,13 +34,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6156662,
+						"imageSpriteId": 1555618,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 209547896774207,
+				"sid": 773162430157166,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

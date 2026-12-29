@@ -83,8 +83,8 @@ def pause_ui():
     """Кнопка паузы и меню, последними в слое HUD; показывает их pause.js"""
     shade=inst('PauseShade',VIEW/2,H/2,DM,visible=False); shade['world'].update(width=VIEW,height=H,color=[1,1,1,.6])
     t=lambda y,size,color,v,h=40:text_inst('PauseText',VIEW/2,y,360,h,size,color,v)
-    return [inst('PauseIcon',830,456,PI_),shade,inst('PausePanel',VIEW/2,236,PP,visible=False),t(150,42,'a3563f','Пауза',56)]+[inst('PauseOption',VIEW/2,y,PO[0],visible=False) for y in(212,264)]+[
-        t(211,21,'5a4148','Продолжить'),t(263,21,'5a4148','Выйти в меню'),t(320,17,'5a4148','Монетки и покупки сохранятся,\nуровень начнётся сначала',62)]
+    return [inst('PauseIcon',830,456,PI_),shade,inst('PausePanel',VIEW/2,236,PP,visible=False),t(144,42,'a3563f','Пауза',56)]+[inst('PauseOption',VIEW/2,y,PO[0],visible=False) for y in(192,238,284)]+[
+        t(191,21,'5a4148','Продолжить'),t(237,21,'5a4148','Начать сначала'),t(283,21,'5a4148','Выйти в меню'),t(331,17,'5a4148','При выходе место сохранится,\nпотом продолжишь отсюда',50)]
 
 # ---- графика
 PP=plate(190,124,cut=4); PO=[button(150,a) for a in(True,False)]; PI_=pause_icon()

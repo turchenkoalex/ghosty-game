@@ -1,7 +1,7 @@
 {
 	"name": "Space",
 	"plugin-id": "Sprite",
-	"sid": 909105032004150,
+	"sid": 331872068132866,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3457803,
+						"imageSpriteId": 3187399,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 217992766863426,
+				"sid": 718118661383226,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

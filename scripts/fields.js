@@ -19,6 +19,9 @@ let fields = [];
 let broken = new Set();            // переживает перезапуск уровня
 let isHinting = false;
 
+export const getBroken = () => [...broken];
+export const restoreBroken = ids => { broken = new Set(ids); };
+
 export function setupFields(rt) {
 	runtime = rt;
 	if (!isAfterDeath())

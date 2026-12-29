@@ -1,7 +1,7 @@
 {
 	"name": "Shot",
 	"plugin-id": "Sprite",
-	"sid": 985704758925776,
+	"sid": 460573720198799,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5086927,
+						"imageSpriteId": 2730149,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2157971,
+						"imageSpriteId": 3433969,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 533091,
+						"imageSpriteId": 5960350,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6648395,
+						"imageSpriteId": 3326077,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 955375463156457,
+				"sid": 971048014298442,
 				"name": "Spark",
 				"isLooping": true,
 				"isPingPong": false,
@@ -87,7 +87,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 616217,
+						"imageSpriteId": 1573268,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -101,7 +101,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2853822,
+						"imageSpriteId": 170321,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -115,7 +115,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3621119,
+						"imageSpriteId": 3360633,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -129,13 +129,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 349244,
+						"imageSpriteId": 5563696,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 504780671496596,
+				"sid": 494247760794830,
 				"name": "Puff",
 				"isLooping": true,
 				"isPingPong": false,
@@ -154,7 +154,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3133030,
+						"imageSpriteId": 5168607,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -168,7 +168,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5135210,
+						"imageSpriteId": 6673650,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -182,7 +182,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5093560,
+						"imageSpriteId": 6644101,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -196,13 +196,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5642159,
+						"imageSpriteId": 5264130,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 560312573791446,
+				"sid": 363351169032806,
 				"name": "Plasma",
 				"isLooping": true,
 				"isPingPong": false,

@@ -4,7 +4,7 @@ import { setupBeam } from "./beam.js";
 import { setupSpeech } from "./speech.js";
 import { setupSparks } from "./sparks.js";
 import { setupProgress } from "./progress.js";
-import { setupCheckpoint } from "./checkpoint.js";
+import { setupCheckpoint, loadPlaces, resumePlace } from "./checkpoint.js";
 import { setupCamera } from "./camera.js";
 import { forest } from "./forest.js";
 import { city } from "./city.js";
@@ -28,13 +28,15 @@ runOnStartup(runtime => {
 		for (const [name, next] of Object.entries(LEVELS))
 			runtime.getLayout(name).addEventListener("beforelayoutstart", () => setup(runtime, next));
 		runtime.addEventListener("tick", () => tick(runtime));
-		await Promise.all([loadCoins(runtime), loadGoods(runtime)]);
+		await Promise.all([loadCoins(runtime), loadGoods(runtime), loadPlaces(runtime)]);
 	});
 });
 
 // Порядок важен: сохранение ставит призрака к арене, камера и остальное берут его новое место
 function setup(runtime, next) {
 	level = next;
+	if (!level.isScreen)
+		resumePlace(runtime);
 	// Экрану без игры (магазину) не нужны жизни, луч и полоска пути
 	const play = level.isScreen ? [[], []] : [[setupGhost, setupBeam, setupSparks], [setupProgress, setupCheckpoint, setupCamera, setupPause]];
 	for (const init of [setupAudio, setupSpeech, ...play[0], ...level.before, ...play[1], setupOutfit, ...level.after])

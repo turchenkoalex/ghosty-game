@@ -1,7 +1,7 @@
 {
 	"name": "Worm",
 	"plugin-id": "Sprite",
-	"sid": 847498962583815,
+	"sid": 637461631551629,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 779512,
+						"imageSpriteId": 4200070,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1529727,
+						"imageSpriteId": 4818811,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,7 +48,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3920978,
+						"imageSpriteId": 799312,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -62,13 +62,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3220320,
+						"imageSpriteId": 5723775,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 816909064265125,
+				"sid": 166658038577144,
 				"name": "Worm",
 				"isLooping": true,
 				"isPingPong": false,
@@ -87,7 +87,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6925207,
+						"imageSpriteId": 257223,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -101,7 +101,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6620740,
+						"imageSpriteId": 2438336,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -115,7 +115,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3898599,
+						"imageSpriteId": 405323,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -129,13 +129,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6881001,
+						"imageSpriteId": 2354337,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 631483640493807,
+				"sid": 298519018842140,
 				"name": "WormAct",
 				"isLooping": true,
 				"isPingPong": false,

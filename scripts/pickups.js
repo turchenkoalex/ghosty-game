@@ -24,6 +24,9 @@ export function setupPickups(runtime) {
 	}
 }
 
+export const getPicked = runtime => [...picked].filter(id => id.startsWith(prefix(runtime)));
+export const restorePicked = ids => { for (const id of ids) picked.add(id); };
+
 // Новое прохождение: монетки этого уровня снова на местах
 export function forgetPickups(runtime) {
 	picked = new Set([...picked].filter(id => !id.startsWith(prefix(runtime))));

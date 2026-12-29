@@ -1,7 +1,7 @@
 {
 	"name": "Planet",
 	"plugin-id": "Sprite",
-	"sid": 563179511141306,
+	"sid": 161010420068336,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5695680,
+						"imageSpriteId": 274881,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 260684521759816,
+				"sid": 853746320850941,
 				"name": "Earth",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3716957,
+						"imageSpriteId": 3401520,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 829639229594623,
+				"sid": 983266281163442,
 				"name": "EarthNight",
 				"isLooping": false,
 				"isPingPong": false,
@@ -70,13 +70,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3026758,
+						"imageSpriteId": 5272832,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 945129014359538,
+				"sid": 739230465751542,
 				"name": "Moon",
 				"isLooping": false,
 				"isPingPong": false,

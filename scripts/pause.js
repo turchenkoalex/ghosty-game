@@ -1,7 +1,7 @@
-// Пауза: Esc, P или кнопка в правом нижнем углу. Отсюда можно продолжить или выйти на стартовый экран
+// Пауза: Esc, P или кнопка в правом нижнем углу. Отсюда можно продолжить, начать уровень сначала или выйти на стартовый экран
 
 import { isTitle, resetTitle } from "./title.js";
-import { clearCheckpoint } from "./checkpoint.js";
+import { clearCheckpoint, leaveLevel } from "./checkpoint.js";
 import { delayBeam } from "./beam.js";
 import { sound, music, ambience } from "./audio.js";
 import { createMenuInput, isOver } from "./menuinput.js";
@@ -13,7 +13,8 @@ const KEYS = {
 };
 const MENU_TYPES = ["PauseShade", "PausePanel", "PauseOption", "PauseText"];
 const RESUME = 0;
-const EXIT = 1;
+const RESTART = 1;
+const EXIT = 2;
 
 let icon, menu, options, readInput;
 let isPaused = false;
@@ -50,7 +51,7 @@ export function updatePause(runtime) {
 		setPaused(runtime, true);
 	} else {
 		const pointed = options.findIndex(option => isOver(option, pointer));
-		const next = pointed >= 0 && (pointer.isMoved || pointer.isClick) ? pointed : up ? RESUME : down ? EXIT : selected;
+		const next = pointed >= 0 && (pointer.isMoved || pointer.isClick) ? pointed : Math.max(RESUME, Math.min(EXIT, selected + down - up));
 		if (next !== selected)
 			sound("pop", 1.5);
 		selected = next;
@@ -58,6 +59,10 @@ export function updatePause(runtime) {
 		const isChosen = act || (pointer.isClick && pointed >= 0);
 		if (isChosen && selected === EXIT) {
 			leave(runtime);
+			return true;
+		}
+		if (isChosen && selected === RESTART) {
+			restart(runtime);
 			return true;
 		}
 		if (toggle || isChosen) {
@@ -72,11 +77,20 @@ export function updatePause(runtime) {
 }
 
 function leave(runtime) {
+	leaveLevel();                   // место запоминается
+	resetTitle();
+	open(runtime, EXIT_LAYOUT);
+}
+
+function restart(runtime) {
+	clearCheckpoint();
+	open(runtime, runtime.layout.name);
+}
+
+function open(runtime, layout) {
 	sound("pop", 0.6);
 	music("");
 	ambience("");
-	clearCheckpoint();              // иначе следующий уровень начался бы у арены
-	resetTitle();
 	runtime.timeScale = 1;
-	runtime.goToLayout(EXIT_LAYOUT);
+	runtime.goToLayout(layout);
 }

@@ -1,7 +1,7 @@
 {
 	"name": "MoonBase",
 	"plugin-id": "Sprite",
-	"sid": 171434857881000,
+	"sid": 357644635525185,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4850504,
+						"imageSpriteId": 3489659,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 846043826000014,
+				"sid": 534897031894021,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

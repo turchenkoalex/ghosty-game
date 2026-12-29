@@ -1,7 +1,7 @@
 {
 	"name": "Remote",
 	"plugin-id": "Sprite",
-	"sid": 800166471174485,
+	"sid": 600206095874563,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5382725,
+						"imageSpriteId": 6339564,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 374148726958709,
+				"sid": 101646519084713,
 				"name": "Ready",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6082337,
+						"imageSpriteId": 6078287,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 527123307819648,
+				"sid": 873977607255515,
 				"name": "Pressed",
 				"isLooping": false,
 				"isPingPong": false,

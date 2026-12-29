@@ -1,7 +1,7 @@
 {
 	"name": "CityHall",
 	"plugin-id": "Sprite",
-	"sid": 852891118786399,
+	"sid": 542574497330996,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 831425,
+						"imageSpriteId": 5820689,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 538781875074046,
+				"sid": 660654326981356,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

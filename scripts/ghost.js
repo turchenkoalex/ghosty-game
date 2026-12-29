@@ -21,14 +21,25 @@ let bubble = false;           // пузырь из магазина, гасит 
 let isHelpUsed = false;       // плюшевый друг уже отдал грибок на этом уровне
 let afterDeath = false;
 let isRetry = false;          // уровень перезапущен после гибели: помощь не возвращается
+let resumeLives = null;       // сколько жизней было при выходе из уровня
 
 // Уровень начат заново после гибели, а не с начала
 export const isAfterDeath = () => afterDeath;
+export const isRetrying = () => isRetry;
+export const getLives = () => lives;
+export const wasHelpUsed = () => isHelpUsed;
 export const hasBubble = () => bubble;
 // Плюшевый друг летит рядом и ещё не отдал свой грибок
 export const canPetHelp = () => wornIn("pet") !== null && !isHelpUsed;
 export const isAlive = () => death === 0;
 export const isHealthy = () => lives === slots.length;
+
+// Продолжение после выхода: как перезапуск после гибели, но с прежними жизнями (null: с полными)
+export function continueAs(count, isUsed) {
+	isRetry = true;
+	isHelpUsed = isUsed;
+	resumeLives = count ?? Infinity;
+}
 
 export function setupGhost(runtime) {
 	slots = runtime.objects.Life.getAllInstances().sort((a, b) => a.x - b.x);
@@ -38,10 +49,12 @@ export function setupGhost(runtime) {
 	isHelpUsed = isHelpUsed && isRetry;
 	afterDeath = isRetry;
 	isRetry = false;
-	lives = slots.length;
+	lives = Math.min(resumeLives ?? Infinity, slots.length);
+	for (const lost of slots.slice(lives)) lost.opacity = 0;
 	lifeSize = slots[0].width;
 	poisoned = 0;
-	invulnerable = 0;
+	invulnerable = resumeLives === null ? 0 : INVULNERABLE_TIME;      // рядом может оказаться враг
+	resumeLives = null;
 	knock = { x: 0, y: 0 };
 	death = 0;
 }

@@ -1,7 +1,7 @@
 {
 	"name": "Shard",
 	"plugin-id": "Sprite",
-	"sid": 619540603185830,
+	"sid": 902936591856244,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,7 +20,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6390116,
+						"imageSpriteId": 6900500,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -34,7 +34,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4915421,
+						"imageSpriteId": 722481,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -48,13 +48,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5475152,
+						"imageSpriteId": 1769243,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 440601067551608,
+				"sid": 784386853492758,
 				"name": "Glass",
 				"isLooping": false,
 				"isPingPong": false,
@@ -73,7 +73,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2564166,
+						"imageSpriteId": 454195,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -87,7 +87,7 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3271025,
+						"imageSpriteId": 5280215,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -101,13 +101,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3626877,
+						"imageSpriteId": 2119627,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 692679404110708,
+				"sid": 352825954634458,
 				"name": "Drop",
 				"isLooping": false,
 				"isPingPong": false,

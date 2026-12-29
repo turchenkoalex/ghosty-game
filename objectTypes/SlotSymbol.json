@@ -1,7 +1,7 @@
 {
 	"name": "SlotSymbol",
 	"plugin-id": "Sprite",
-	"sid": 142082880832123,
+	"sid": 421402590106792,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1216327,
+						"imageSpriteId": 4824868,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 797336130480909,
+				"sid": 307429571175968,
 				"name": "Mushroom",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 903999,
+						"imageSpriteId": 413548,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 490540056029622,
+				"sid": 323413476973965,
 				"name": "Coin",
 				"isLooping": false,
 				"isPingPong": false,
@@ -70,13 +70,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 2810759,
+						"imageSpriteId": 5803160,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 594790994580995,
+				"sid": 959050367434718,
 				"name": "Ghost",
 				"isLooping": false,
 				"isPingPong": false,
@@ -95,13 +95,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6892980,
+						"imageSpriteId": 1201804,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 526048586912050,
+				"sid": 408147236867991,
 				"name": "Star",
 				"isLooping": false,
 				"isPingPong": false,
@@ -120,13 +120,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 5391529,
+						"imageSpriteId": 4772429,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 645194312405004,
+				"sid": 105519089113293,
 				"name": "Gift",
 				"isLooping": false,
 				"isPingPong": false,

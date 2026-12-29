@@ -1,7 +1,7 @@
 {
 	"name": "PartPlate",
 	"plugin-id": "Sprite",
-	"sid": 263058713820021,
+	"sid": 149898962627880,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3759100,
+						"imageSpriteId": 1545493,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 320268282287190,
+				"sid": 693662486617861,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

@@ -1,7 +1,7 @@
 {
 	"name": "Sun",
 	"plugin-id": "Sprite",
-	"sid": 303637740774421,
+	"sid": 495353692339860,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6829927,
+						"imageSpriteId": 5535825,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 357644635525185,
+				"sid": 363706458318747,
 				"name": "Default",
 				"isLooping": false,
 				"isPingPong": false,

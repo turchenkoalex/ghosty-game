@@ -1,7 +1,7 @@
 {
 	"name": "Shutter",
 	"plugin-id": "Sprite",
-	"sid": 325359238522967,
+	"sid": 352882980377734,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -20,13 +20,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3406271,
+						"imageSpriteId": 5135210,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 703777155527214,
+				"sid": 335434683246121,
 				"name": "Closed",
 				"isLooping": false,
 				"isPingPong": false,
@@ -45,13 +45,13 @@
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 1929846,
+						"imageSpriteId": 6699031,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
 					}
 				],
-				"sid": 371365337017312,
+				"sid": 424944311020305,
 				"name": "Open",
 				"isLooping": false,
 				"isPingPong": false,

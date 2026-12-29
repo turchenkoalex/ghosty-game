@@ -20,6 +20,8 @@ let found = new Set();             // переживает перезапуск 
 let items, gates, icons, engine, drop;
 let isHinting = false;
 
+export const getParts = () => [...found];
+export const restoreParts = ids => { found = new Set(ids); };
 export const hasAllParts = () => PARTS.every(id => found.has(id));
 
 export function setupParts(runtime) {
