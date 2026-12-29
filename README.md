@@ -4,20 +4,13 @@
 
 ## Как запустить
 
-Нужны git и браузер, лучше Chrome.
+Нужен только браузер, лучше Chrome.
 
-1. Скачай игру и собери файл проекта:
-
-   ```
-   git clone https://github.com/turchenkoalex/ghosty-game.git
-   cd ghosty-game
-   git archive --format=zip -o ../ghosty.c3p HEAD
-   ```
-
-2. Открой [editor.construct.net](https://editor.construct.net) и перетащи в окно файл `ghosty.c3p` (он появится рядом с папкой `ghosty-game`).
+1. Скачай [ghosty.c3p](https://github.com/turchenkoalex/ghosty-game/releases/latest/download/ghosty.c3p).
+2. Открой [editor.construct.net](https://editor.construct.net) и перетащи файл в окно редактора.
 3. Нажми Preview.
 
-Чтобы обновить игру, выполни в папке `git pull` и повтори команду `git archive`.
+По этой ссылке всегда лежит последняя версия: чтобы обновить игру, скачай файл ещё раз.
 
 Монетки и покупки хранятся в браузере, на другой компьютер они не переносятся.
 

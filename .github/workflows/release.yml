@@ -1,0 +1,29 @@
+# При каждом пуше в main собирает ghosty.c3p и обновляет единственный релиз play
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ghosty.c3p
+        run: |
+          git archive --format=zip -o ghosty.c3p HEAD -- . ':!.github'
+          unzip -tq ghosty.c3p
+          unzip -p ghosty.c3p project.c3proj | jq -e .name
+      - name: Publish release
+        run: |
+          if gh release view play >/dev/null 2>&1; then
+            gh release delete play --yes --cleanup-tag
+          fi
+          gh release create play ghosty.c3p --latest --target "$GITHUB_SHA" --title "Ghosty" \
+            --notes "Скачай ghosty.c3p, перетащи его в editor.construct.net и нажми Preview."
