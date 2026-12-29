@@ -8,11 +8,13 @@ import { getParts, restoreParts } from "./parts.js";
 import { getBroken, restoreBroken } from "./fields.js";
 import { getPicked, restorePicked } from "./pickups.js";
 import { getPaid, restorePaid } from "./citizens.js";
+import { loseCoins } from "./coins.js";
 
 const KEY = "places";
 const SAVE_EVERY = 3;         // с
 const BEFORE_ARENA = 620;     // точка возрождения, px до центра арены
 const TOAST_TIME = 2.5;
+const DEATH_PRICE = 5;        // монеток за гибель
 const REACHED = "Путь сохранён";
 const RESUMED = "Продолжаем путь";
 
@@ -22,6 +24,7 @@ let resumed = null;           // место, с которого продолж�
 let hero = null;              // призрак, пока уровень идёт, а не сцена
 let nextSave = 0;
 let isReached = false;        // переживает перезапуск уровня
+let isPaidOff = false;        // за эту гибель монетки уже сняты
 let toast, arenaX;
 let toastTime = 0;
 
@@ -55,6 +58,7 @@ export function setupCheckpoint(rt, level) {
 	toast.opacity = 0;
 	toastTime = 0;
 	hero = null;
+	isPaidOff = false;
 	nextSave = SAVE_EVERY;
 	if (resumed) {
 		toast.text = RESUMED;
@@ -109,6 +113,14 @@ export function passLevel() {
 // Вызывается, только пока уровень идёт: в сценах место не меняется
 export function updateCheckpoint(ghost, dt) {
 	hero = ghost;
+	if (!isAlive() && !isPaidOff) {
+		isPaidOff = true;
+		const lost = loseCoins(DEATH_PRICE);
+		if (lost > 0) {
+			toast.text = `−${lost} ${lost === 1 ? "монетка" : lost < 5 ? "монетки" : "монеток"}`;
+			toastTime = TOAST_TIME;
+		}
+	}
 	if (!isReached && ghost.x > arenaX - BEFORE_ARENA) {
 		isReached = true;
 		nextSave = 0;

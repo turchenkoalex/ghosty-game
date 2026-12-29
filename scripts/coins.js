@@ -46,6 +46,14 @@ export function spendCoins(count) {
 	return true;
 }
 
+// Забирает сколько есть, но не больше count. Возвращает, сколько забрал
+export function loseCoins(count) {
+	const lost = Math.min(count, total);
+	if (lost > 0)
+		spendCoins(lost);
+	return lost;
+}
+
 function change(delta) {
 	total += delta;
 	show();
