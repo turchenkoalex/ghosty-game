@@ -6,8 +6,7 @@
 import { face, isAlive, isHealthy, heal, poison, hurtGhost } from "./ghost.js";
 import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
-import { addCoins } from "./coins.js";
-import { isPaid, markPaid } from "./citizens.js";
+import { payRefusal } from "./citizens.js";
 import { distance } from "./geometry.js";
 import { burst } from "./sparks.js";
 
@@ -15,7 +14,6 @@ const TALK_DISTANCE = 190;
 const LEAVE_DISTANCE = 260;
 const FLY_TIME = 0.35;            // полёт грибка к призраку
 const PAW = { x: 28, y: -4 };     // грибок над лапой, относительно центра жителя
-const REFUSE_COINS = 3;
 // Бросок: летит по прямой туда, где призрак был в конце замаха
 const THROW = { windup: 0.9, lift: 46, speed: 260, spin: 9, radius: 46, ground: 425, reach: 800 };
 const HINT = "E — взять        Q — отказаться";
@@ -99,11 +97,7 @@ export function updateResidents(runtime, ghost, dt) {
 		} else if (refusePressed) {
 			r.state = "refused";
 			sound("pop");
-			r.line = isPaid(r.id) ? REFUSED : REWARD;
-			if (!isPaid(r.id)) {
-				markPaid(r.id);
-				addCoins(REFUSE_COINS);
-			}
+			r.line = payRefusal(r.id) ? REWARD : REFUSED;
 		}
 	}
 	say(runtime, r.inst, r.line, ghost, r.state === "offer" ? HINT : "");

@@ -1,4 +1,4 @@
-// Горожане, рабочие завода и лунные зверушки: помогают призраку. Дают грибок (лечит) или монетки. E — взять.
+// Горожане, рабочие завода и лунные зверушки: помогают призраку. Дают грибок (лечит) или монетки. E — взять, Q — отказаться от грибка.
 
 import { face, isAlive, isHealthy, heal } from "./ghost.js";
 import { sound } from "./audio.js";
@@ -24,7 +24,10 @@ const LINES = {
 	MoonHare: { Coin: "Эти пришельцы топчут мои кратеры! Держи.", Mushroom: "Лунный грибок! Сам вырастил, угощайся!", Thanks: "Их тарелка за последним полем!" },
 	MoonMouse: { Coin: "Нашла под камнем! Тебе нужнее.", Mushroom: "Пи! Возьми грибок, он из лунного сыра!", Thanks: "Поле гаснет, если сломать генератор!" }
 };
-const HINTS = { Coin: "E — взять монетки", OneCoin: "E — взять монетку", Mushroom: "E — взять грибок" };
+const HINTS = { Coin: "E — взять монетки", OneCoin: "E — взять монетку", Mushroom: "E — взять        Q — отказаться" };
+const REFUSE_COINS = 3;            // за отказ от грибка, в лесу и лаборатории тоже
+const REFUSED = "Тогда вот три монетки. Удачи!";
+const REFUSED_AGAIN = "Ну хорошо. Удачи!";
 const THANKS = { Coin: "Береги себя! Мэр где-то у ратуши.", Mushroom: "На здоровье! Мы за тебя!" };
 const FULL = "Ты и так полон сил! Приберегу его для тебя.";
 const EMPTY = "Монеток больше нет. Удачи!";
@@ -32,6 +35,7 @@ const EMPTY = "Монеток больше нет. Удачи!";
 let citizens = [];
 let talking = null;
 let wasTake = false;
+let wasRefuse = false;
 let paid = new Set();              // кто уже отдал монетки: после гибели второй раз не платят
 
 export function setupCitizens(runtime) {
@@ -39,19 +43,26 @@ export function setupCitizens(runtime) {
 	citizens = runtime.objects.Citizen.getAllInstances().map(inst => {
 		const gift = gifts.reduce((a, b) => Math.abs(a.x - inst.x) < Math.abs(b.x - inst.x) ? a : b);
 		const id = `${runtime.layout.name}:${inst.x}`;
-		const isDone = isPaid(id);
+		const isDone = paid.has(id);
 		gift.isVisible = !isDone;
 		return { inst, gift, id, kind: inst.animationName, what: gift.animationName, state: isDone ? "done" : "offer", line: isDone ? EMPTY : null, fly: 0, phase: Math.random() * 6 };
 	});
 	talking = null;
-	wasTake = false;
+	wasTake = wasRefuse = false;
 }
 
 export const getPaid = runtime => [...paid].filter(id => id.startsWith(`${runtime.layout.name}:`));
 export const restorePaid = ids => { for (const id of ids) paid.add(id); };
 
-export const isPaid = id => paid.has(id);
-export const markPaid = id => { paid.add(id); };
+// Плата за отказ от грибка, один раз за прохождение. Возвращает false, если уже платили
+export function payRefusal(id) {
+	const key = `${id}:refuse`;
+	if (paid.has(key))
+		return false;
+	paid.add(key);
+	addCoins(REFUSE_COINS);
+	return true;
+}
 
 // Новое прохождение: горожане снова щедрые
 export function forgetGifts() {
@@ -67,6 +78,9 @@ export function updateCitizens(runtime, ghost, dt) {
 	const take = runtime.keyboard.isKeyDown("KeyE");
 	const isPressed = take && !wasTake;
 	wasTake = take;
+	const refuse = runtime.keyboard.isKeyDown("KeyQ");
+	const isRefusing = refuse && !wasRefuse;
+	wasRefuse = refuse;
 
 	for (const c of citizens) animate(c, ghost, dt);
 
@@ -87,6 +101,12 @@ export function updateCitizens(runtime, ghost, dt) {
 		return;
 
 	const c = talking;
+	if (c.state === "offer" && c.what === "Mushroom" && isRefusing) {
+		c.state = "done";
+		c.gift.isVisible = false;
+		sound("pop");
+		c.line = payRefusal(c.id) ? REFUSED : REFUSED_AGAIN;
+	}
 	if (c.state === "offer" && isPressed) {
 		if (c.what === "Mushroom" && isHealthy()) {
 			c.line = FULL;
@@ -119,7 +139,7 @@ function animate(c, ghost, dt) {
 		if (c.what === "Mushroom") {
 			heal();
 		} else {
-			markPaid(c.id);
+			paid.add(c.id);
 			addCoins(COINS[c.kind]);
 		}
 	}

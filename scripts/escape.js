@@ -9,6 +9,7 @@ import { passLevel } from "./checkpoint.js";
 import { arenaX, isDefeated, getHunter } from "./huntboss.js";
 import { getPrisoners, stopTalking } from "./prisoners.js";
 import { forgetPickups } from "./pickups.js";
+import { forgetGifts } from "./citizens.js";
 import { clamp } from "./geometry.js";
 
 const NEXT_LAYOUT = "Layout 4";
@@ -196,6 +197,7 @@ export function updateEscape(runtime, ghost, dt) {
 	if (end > 1.3 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
 		forgetPickups(runtime);
+		forgetGifts();
 		runtime.goToLayout(NEXT_LAYOUT);
 	}
 }

@@ -1,8 +1,9 @@
-// Призраки в клетках: над ними ставят опыты. Кто-то отдаёт свой грибок (E — взять), остальные просят о помощи
+// Призраки в клетках: над ними ставят опыты. Кто-то отдаёт свой грибок (E — взять, Q — отказаться), остальные просят о помощи
 
 import { face, isAlive, isHealthy, heal } from "./ghost.js";
 import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
+import { payRefusal } from "./citizens.js";
 
 const TALK_DISTANCE = 160;
 const LEAVE_DISTANCE = 230;
@@ -14,13 +15,16 @@ const LINES = {
 	Lilac: { gift: "Из меня варят газировку! Держи грибок, беги!", plea: "Буль... Пульт от клеток у охотника!" },
 	Peach: { gift: "Не трогай датчики! Лучше возьми грибок.", plea: "Найди красную кнопку, она откроет клетки!" }
 };
-const HINT = "E — взять грибок";
+const HINT = "E — взять        Q — отказаться";
+const REFUSED = "Тогда вот три монетки. Удачи!";
+const REFUSED_AGAIN = "Ну хорошо. Удачи!";
 const THANKS = "Удачи! И возвращайся за нами!";
 const FULL = "Ты и так полон сил! Приберегу его для тебя.";
 
 let prisoners = [];
 let talking = null;
 let wasTake = false;
+let wasRefuse = false;
 
 export const getPrisoners = () => prisoners.map(p => p.inst);
 
@@ -29,10 +33,10 @@ export function setupPrisoners(runtime) {
 	prisoners = runtime.objects.Prisoner.getAllInstances().map(inst => {
 		const gift = gifts.find(q => Math.abs(q.x - inst.x) < 100) ?? null;
 		const kind = inst.animationName;
-		return { inst, gift, home: { x: inst.x, y: inst.y }, state: gift ? "offer" : "plea", line: LINES[kind][gift ? "gift" : "plea"], giftY: gift?.y, fly: 0, phase: Math.random() * 6 };
+		return { id: `${runtime.layout.name}:${inst.x}`, inst, gift, home: { x: inst.x, y: inst.y }, state: gift ? "offer" : "plea", line: LINES[kind][gift ? "gift" : "plea"], giftY: gift?.y, fly: 0, phase: Math.random() * 6 };
 	});
 	talking = null;
-	wasTake = false;
+	wasTake = wasRefuse = false;
 }
 
 export function stopTalking() {
@@ -45,6 +49,9 @@ export function updatePrisoners(runtime, ghost, dt, isQuiet) {
 	const take = runtime.keyboard.isKeyDown("KeyE");
 	const isPressed = take && !wasTake;
 	wasTake = take;
+	const refuse = runtime.keyboard.isKeyDown("KeyQ");
+	const isRefusing = refuse && !wasRefuse;
+	wasRefuse = refuse;
 
 	for (const p of prisoners) animate(p, ghost, dt);
 
@@ -62,6 +69,12 @@ export function updatePrisoners(runtime, ghost, dt, isQuiet) {
 		return;
 
 	const p = talking;
+	if (p.state === "offer" && isRefusing) {
+		p.state = "done";
+		p.gift.isVisible = false;
+		sound("pop");
+		p.line = payRefusal(p.id) ? REFUSED : REFUSED_AGAIN;
+	}
 	if (p.state === "offer" && isPressed) {
 		if (isHealthy()) {
 			p.line = FULL;
