@@ -155,8 +155,8 @@ export function release(ghost) {
 	stop(ghost).isEnabled = true;
 }
 
-// Возвращает true, если удар засчитан
-export function hurtGhost(ghost, from) {
+// Возвращает true, если удар засчитан. isPoison: призрак ещё и зеленеет
+export function hurtGhost(ghost, from, isPoison = false) {
 	if (!isAlive() || invulnerable > 0)
 		return false;
 
@@ -164,7 +164,9 @@ export function hurtGhost(ghost, from) {
 		bubble = false;
 		sound("pop", 0.7);
 	} else {
-		sound("hurt");
+		if (isPoison)
+			poisoned = POISON_TIME;
+		sound(isPoison ? "poison" : "hurt");
 		loseLife(ghost);
 		if (!isAlive())
 			return true;
