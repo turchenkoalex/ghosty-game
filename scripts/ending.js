@@ -5,7 +5,7 @@ import { sound } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { retreatAll } from "./spirits.js";
-import { clearCheckpoint } from "./checkpoint.js";
+import { passLevel } from "./checkpoint.js";
 import { forgetPickups } from "./pickups.js";
 import { stopTalking } from "./residents.js";
 
@@ -77,9 +77,10 @@ export function updateEnding(runtime, ghost, dt) {
 	runtime.objects.Dim.getFirstInstance().opacity = Math.min(0.6, t * 0.5);
 	runtime.objects.EndTitle.getFirstInstance().opacity = clamp(t - 0.6);
 	runtime.objects.EndText.getFirstInstance().opacity = clamp(t - 1.4);
+	if (t > 0)
+		passLevel();
 	if (t > 1.4 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
-		clearCheckpoint();
 		forgetPickups(runtime);
 		runtime.goToLayout("Layout 2");
 	}

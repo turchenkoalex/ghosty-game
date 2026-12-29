@@ -6,7 +6,7 @@ import { sound, music } from "./audio.js";
 import { say, sayAt, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { burst } from "./sparks.js";
-import { clearCheckpoint } from "./checkpoint.js";
+import { passLevel } from "./checkpoint.js";
 import { resetTitle } from "./title.js";
 import { forgetPickups } from "./pickups.js";
 import { forgetGifts, stopTalking } from "./citizens.js";
@@ -365,9 +365,9 @@ const SCENES = {
 		dim.opacity = clamp(time * 0.5, 0, 0.55);
 		title.opacity = clamp(time - 0.6);
 		note.opacity = clamp(time - 1.4);
+		passLevel();
 		if (time > 1.6 && runtime.keyboard.isKeyDown("Enter")) {
 			active = false;
-			clearCheckpoint();
 			forgetPickups(runtime);
 			forgetGifts();
 			resetTitle();

@@ -13,6 +13,7 @@ const { game } = loadGame();
 const runtime = new Runtime(game, { storage, audio });
 globalThis.runOnStartup = f => f(runtime);
 await import(`../scripts/${game.mainScript}`);
+const { markPassed } = await import("../scripts/title.js");
 await runtime.start(game.firstLayout);
 
 // Клавиши, зажатые с первого кадра сцены, игра пропускает, поэтому сначала пустой кадр
@@ -39,8 +40,15 @@ const leave = () => {
 for (let i = 0; i < 6; i++) {
 	if (i > 0)
 		leave();
-	press(`Digit${i + 1}`);
 	const name = i < 5 ? `Layout ${i + 1}` : "Shop";
+	if (i > 0 && i < 5) {
+		press(`Digit${i + 1}`);
+		if (runtime.layout.name === name)
+			fail(`${name}: открылся, хотя предыдущий не пройден`);
+		markPassed(`Layout ${i}`);
+		runtime.goToLayout("Layout 1");
+	}
+	press(`Digit${i + 1}`);
 	if (runtime.layout.name !== name)
 		fail(`Ждали сцену ${name}, а открыта ${runtime.layout.name}`);
 	const from = runtime.objects.Ghost.getFirstInstance().x;

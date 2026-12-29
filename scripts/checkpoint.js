@@ -2,7 +2,7 @@
 // При выходе из уровня (и на ходу, если игру просто закрыли) место запоминается в хранилище, и уровень потом продолжается оттуда
 
 import { sound } from "./audio.js";
-import { isTitle } from "./title.js";
+import { isTitle, markPassed } from "./title.js";
 import { isAlive, isRetrying, continueAs, getLives, wasHelpUsed } from "./ghost.js";
 import { getParts, restoreParts } from "./parts.js";
 import { getBroken, restoreBroken } from "./fields.js";
@@ -90,7 +90,7 @@ export function leaveLevel() {
 	hero = null;
 }
 
-// Уровень пройден или начинается сначала
+// Уровень начинается сначала
 export function clearCheckpoint() {
 	isReached = false;
 	hero = null;
@@ -98,6 +98,12 @@ export function clearCheckpoint() {
 		return;
 	delete places[runtime.layout.name];
 	store();
+}
+
+// Уровень пройден: следующий открывается, а этот снова начнётся сначала. Можно звать каждый кадр
+export function passLevel() {
+	markPassed(runtime.layout.name);
+	clearCheckpoint();
 }
 
 // Вызывается, только пока уровень идёт: в сценах место не меняется

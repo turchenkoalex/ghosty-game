@@ -1,15 +1,24 @@
 // Стартовый экран: название, управление, выбор уровня и вход в магазин (мышь, клавиши 1–6, стрелки и Enter).
-// Показывается при запуске игры и после финала последнего уровня
+// Показывается при запуске игры и после финала последнего уровня. Уровень открывается, когда пройден предыдущий
 
 import { sound } from "./audio.js";
+import { hasTrophy } from "./goods.js";
 
 const TITLE_TYPES = ["TitlePanel", "TitleName", "TitleSub", "TitleStart", "Keycap", "KeyLabel", "LevelCard", "LevelName", "ShopSign", "ShopSignText"];
 const HUD_TYPES = ["Life", "PathBar", "PathFill", "PathGhost", "PathHome", "CoinPlate", "CoinIcon", "CoinText"];
 const GHOST_SPOT = { x: 190, y: 82 };          // рядом с названием, чтобы не закрывать карточки
 const SHOP = "Shop";
 const LAYOUTS = ["Layout 1", "Layout 2", "Layout 3", "Layout 4", "Layout 5", SHOP];      // карточки слева направо и вывеска магазина
+const NAMES = ["Лес", "Город", "Лаборатория", "Завод", "Луна"];
 const LAYER = "HUD";
+const KEY = "passed";
+const SHUT_COLOR = [0.35, 0.3, 0.38];
+const SHUT_OPACITY = 0.5;
 
+let runtime;
+let passed = new Set();       // пройденные уровни, имена сцен
+let names = [];               // подписи карточек
+let help = "";                // подсказка внизу, пока выбран открытый уровень
 let isStarted = false;        // переживает перезапуск уровня
 let clock = 0;
 let cards = [];
@@ -20,6 +29,22 @@ let wasPressed = true;        // клавиша, зажатая до показ�
 
 export const isTitle = () => !isStarted;
 
+// Вызывается после загрузки трофеев: до появления этой записи пройденное видно только по ним
+export async function loadPassed(rt) {
+	runtime = rt;
+	const byTrophies = hasTrophy("hunter") ? 3 : hasTrophy("mayor") ? 2 : 0;
+	passed = new Set([...LAYOUTS.slice(0, byTrophies), ...await runtime.storage.getItem(KEY).catch(() => null) ?? []]);
+}
+
+export function markPassed(layout) {
+	if (passed.has(layout))
+		return;
+	passed.add(layout);
+	runtime.storage.setItem(KEY, [...passed]).catch(() => {});
+}
+
+const isOpen = i => i === 0 || LAYOUTS[i] === SHOP || passed.has(LAYOUTS[i - 1]);
+
 // Снова показать стартовый экран при следующем запуске первого уровня
 export function resetTitle() {
 	isStarted = false;
@@ -29,6 +54,12 @@ export function resetTitle() {
 export function setupTitle(runtime) {
 	cards = runtime.objects.LevelCard.getAllInstances().sort((a, b) => a.x - b.x);
 	cards.push(runtime.objects.ShopSign.getFirstInstance());
+	names = runtime.objects.LevelName.getAllInstances().sort((a, b) => a.x - b.x);
+	names.forEach((name, i) => {
+		cards[i].colorRgb = isOpen(i) ? [1, 1, 1] : SHUT_COLOR;
+		name.opacity = isOpen(i) ? 1 : SHUT_OPACITY;
+	});
+	help = runtime.objects.TitleStart.getFirstInstance().text;
 	toggle(runtime, TITLE_TYPES, !isStarted);
 	toggle(runtime, HUD_TYPES, isStarted);
 	runtime.objects.Ghost.getFirstInstance().behaviors["8Direction"].isEnabled = isStarted;
@@ -70,8 +101,16 @@ export function updateTitle(runtime, ghost, dt) {
 		selected = digit >= 0 ? digit : isClick ? pointed : selected;
 
 	cards.forEach((card, i) => { card.animationFrame = i === selected ? 1 : 0; });
+	const note = isOpen(selected) ? help : `Закрыто: сначала пройди уровень «${NAMES[selected - 1]}»`;
+	const start = runtime.objects.TitleStart.getFirstInstance();
+	if (start.text !== note)
+		start.text = note;
 	if (!isStarting)
 		return null;
+	if (!isOpen(selected)) {
+		sound("pop", 0.5);
+		return null;
+	}
 
 	isStarted = LAYOUTS[selected] !== SHOP;
 	sound(isStarted ? "start" : "pop");

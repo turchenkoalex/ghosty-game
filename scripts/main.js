@@ -15,6 +15,7 @@ import { shop } from "./shop.js";
 import { slots } from "./slots.js";
 import { loadCoins } from "./coins.js";
 import { loadGoods } from "./goods.js";
+import { loadPassed } from "./title.js";
 import { setupPause, updatePause } from "./pause.js";
 import { setupOutfit, updateOutfit } from "./outfit.js";
 
@@ -29,6 +30,7 @@ runOnStartup(runtime => {
 			runtime.getLayout(name).addEventListener("beforelayoutstart", () => setup(runtime, next));
 		runtime.addEventListener("tick", () => tick(runtime));
 		await Promise.all([loadCoins(runtime), loadGoods(runtime), loadPlaces(runtime)]);
+		await loadPassed(runtime);
 	});
 });
 

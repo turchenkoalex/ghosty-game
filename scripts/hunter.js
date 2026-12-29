@@ -6,7 +6,7 @@ import { sound, music, ambience } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
 import { stopTalking, forgetGifts } from "./citizens.js";
-import { clearCheckpoint } from "./checkpoint.js";
+import { passLevel } from "./checkpoint.js";
 import { arenaX, isDefeated } from "./mayor.js";
 import { clamp } from "./geometry.js";
 
@@ -181,9 +181,10 @@ export function updateHunter(runtime, ghost, dt) {
 	runtime.objects.Dim.getFirstInstance().opacity = clamp(end * 0.35, 0, 0.7);
 	runtime.objects.EndTitle.getFirstInstance().opacity = clamp(end - 0.8);
 	runtime.objects.EndText.getFirstInstance().opacity = clamp(end - 1.5);
+	if (end > 0)
+		passLevel();
 	if (end > 1.6 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
-		clearCheckpoint();
 		forgetGifts();
 		runtime.goToLayout(NEXT_LAYOUT);
 	}

@@ -5,7 +5,7 @@ import { face, freeze, isAlive } from "./ghost.js";
 import { sound, music } from "./audio.js";
 import { say, hush } from "./speech.js";
 import { hideBeam } from "./beam.js";
-import { clearCheckpoint } from "./checkpoint.js";
+import { passLevel } from "./checkpoint.js";
 import { arenaX, isDefeated, getHunter } from "./huntboss.js";
 import { getPrisoners, stopTalking } from "./prisoners.js";
 import { forgetPickups } from "./pickups.js";
@@ -191,9 +191,10 @@ export function updateEscape(runtime, ghost, dt) {
 	one("Dim").opacity = clamp(end * 0.5, 0, 0.6);
 	one("EndTitle").opacity = clamp(end - 0.5);
 	one("EndText").opacity = clamp(end - 1.2);
+	if (end > 0)
+		passLevel();
 	if (end > 1.3 && runtime.keyboard.isKeyDown("Enter")) {
 		active = false;
-		clearCheckpoint();
 		forgetPickups(runtime);
 		runtime.goToLayout(NEXT_LAYOUT);
 	}

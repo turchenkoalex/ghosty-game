@@ -31,6 +31,7 @@ let worn = { neck: null, eyes: null, hat: null, beam: null, pet: null };
 
 export const has = id => owned.has(id);
 export const wornIn = slot => worn[slot];
+export const hasTrophy = trophy => trophies.has(trophy);
 export const isLocked = item => Boolean(item.trophy) && !trophies.has(item.trophy);
 
 export async function loadGoods(rt) {
