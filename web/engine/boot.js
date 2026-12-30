@@ -3,6 +3,7 @@
 import { Runtime } from "./runtime.js";
 import { Renderer } from "./render.js";
 import { AudioPlayer } from "./audio.js";
+import { TouchControls } from "./touch.js";
 
 const ROOT = new URL("../", import.meta.url);
 const STORAGE_PREFIX = "ghosty.";
@@ -66,12 +67,10 @@ function listen(runtime) {
 	});
 }
 
-function fit(runtime) {
-	const { viewportWidth: w, viewportHeight: h } = runtime;
-	const scale = Math.min(window.innerWidth / w, window.innerHeight / h);
-	canvas.style.width = `${w * scale}px`;
-	canvas.style.height = `${h * scale}px`;
-	const width = Math.round(w * scale * devicePixelRatio), height = Math.round(h * scale * devicePixelRatio);
+function fit(runtime, touch) {
+	const box = touch.arrange(window.innerWidth, window.innerHeight, runtime.viewportWidth / runtime.viewportHeight);
+	Object.assign(canvas.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.width}px`, height: `${box.height}px` });
+	const width = Math.round(box.width * devicePixelRatio), height = Math.round(box.height * devicePixelRatio);
 	if (canvas.width !== width || canvas.height !== height)
 		Object.assign(canvas, { width, height });
 }
@@ -96,6 +95,7 @@ async function start() {
 	await Promise.all(startups.map(f => f(runtime)));
 	const renderer = new Renderer(canvas, runtime, images);
 	listen(runtime);
+	const touch = new TouchControls();
 	await runtime.start(game.firstLayout);
 	globalThis.game = { runtime };     // для отладки из консоли
 
@@ -103,7 +103,9 @@ async function start() {
 	let last = performance.now();
 	const frame = now => {
 		requestAnimationFrame(frame);
-		fit(runtime);
+		fit(runtime, touch);
+		touch.update(runtime);
+		touch.showSound(audio.isSilent);
 		runtime.tick(Math.max(0, now - last) / 1000);
 		last = now;
 		renderer.draw();

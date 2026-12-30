@@ -79,6 +79,8 @@ export class AudioPlayer {
 		}
 	}
 
+	get isSilent() { return this.#isSilent; }
+
 	toggle() {
 		this.#isSilent = !this.#isSilent;
 		this.#master.gain.value = this.#isSilent ? 0 : 1;

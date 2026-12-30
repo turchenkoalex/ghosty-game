@@ -101,6 +101,12 @@ function build() {
 	}
 	const preload = Object.keys(output).filter(f => f.endsWith(".js")).map(f => `<link rel="modulepreload" href="${root}${f}">`).join("\n");
 	fs.writeFileSync(path.join(OUT, "index.html"), fs.readFileSync(path.join(WEB, "index.html"), "utf8").replaceAll("{{root}}", root).replace("{{preload}}", preload));
+	// Значок и манифест для «На экран «Домой»»: оттуда игра открывается без панелей браузера
+	fs.copyFileSync(path.join(ROOT, "icons/icon-512.png"), path.join(OUT, "touch-icon.png"));
+	fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({
+		name: "Ghosty", lang: "ru", start_url: ".", display: "fullscreen", background_color: "#1d1626", theme_color: "#1d1626",
+		icons: [{ src: "touch-icon.png", sizes: "512x512", type: "image/png" }]
+	}));
 	fs.copyFileSync(path.join(ROOT, "tools/OFL-Handjet.txt"), path.join(OUT, "OFL-Handjet.txt"));
 	console.log(`_site готов: ${Object.keys(files.images).length} кадров, ${Object.keys(files.sounds).length} звуков, ${(game.packSize / 2 ** 20).toFixed(1)} МБ`);
 }
