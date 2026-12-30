@@ -226,12 +226,8 @@ export class TouchControls {
 		// Касания управления не должны двигать указатель игры
 		for (const name of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
 			this.#root.addEventListener(name, e => e.stopPropagation());
-		// Свайп от края в Safari листает историю
-		this.#root.addEventListener("touchstart", e => {
-			const { clientX } = e.changedTouches[0];
-			if (clientX < 32 || clientX > innerWidth - 32)
-				e.preventDefault();
-		}, { passive: false });
+		// Без жестов Safari: свайп от края листает историю, двойное касание приближает
+		this.#root.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
 		// Планшет с клавиатурой: печатают — управление прячется, коснулись экрана — возвращается
 		window.addEventListener("keydown", () => { this.isActive = false; });
 		window.addEventListener("pointerdown", e => { this.isActive ||= e.pointerType === "touch"; }, true);

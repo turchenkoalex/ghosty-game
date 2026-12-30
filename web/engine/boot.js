@@ -38,6 +38,21 @@ async function download(path, size, onProgress) {
 	return bytes.buffer;
 }
 
+// Safari приближает страницу двойным касанием и щипком даже при touch-action: none, а назад уже не уменьшить.
+// Работает с самой загрузки; ссылка на экране загрузки должна нажиматься
+function blockZoom() {
+	const block = e => {
+		if (e.cancelable && !e.target.closest?.("a"))
+			e.preventDefault();
+	};
+	for (const name of ["touchend", "touchmove", "gesturestart", "gesturechange", "gestureend", "dblclick"])
+		document.addEventListener(name, block, { passive: false });
+	document.addEventListener("touchstart", e => {
+		if (e.touches.length > 1)
+			block(e);
+	}, { passive: false });
+}
+
 function listen(runtime) {
 	window.addEventListener("keydown", e => {
 		if (GAME_KEYS.test(e.code) && !e.metaKey && !e.ctrlKey && !e.altKey)
@@ -113,6 +128,7 @@ async function start() {
 	requestAnimationFrame(frame);
 }
 
+blockZoom();
 start().catch(error => {
 	console.error(error);
 	note.textContent = "Не получилось загрузить игру. Обнови страницу.";
